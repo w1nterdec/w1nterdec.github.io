@@ -2,19 +2,19 @@
 
 # w1nterdec.github.io
 
-**zhixing 的个人博客 —— 零服务器、零追踪，克制地写**
+**zhixing 的个人博客 —— 零服务器、零追踪，克制地写，慢慢长**
 
 ![Astro](https://img.shields.io/badge/Astro-5-FF5D01?logo=astro&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white) ![Static](https://img.shields.io/badge/100%25%20Static-2E7D32) ![No Trackers](https://img.shields.io/badge/Trackers-0-5aa9d6)
 
 纯静态 · 三主题 · Ctrl+K 搜索 · RSS · llms.txt
 
-[功能](#功能) · [目录结构](#目录结构) · [核心技术](#核心技术) · [快速开始](#快速开始) · [写文章](#写文章) · [部署](#部署) · [已知缺口](#已知缺口)
+[功能](#功能) · [目录结构](#目录结构) · [核心技术](#核心技术) · [快速开始](#快速开始) · [写文章](#写文章) · [部署](#部署) · [展望](#展望)
 
 </div>
 
 ---
 
-信息与计算科学大三在读，业余做独立开发。这个博客写 LLM 应用、local-first 软件和个人 Agent，也记录项目踩坑。版式借鉴 eugeneyan.com 的克制单栏结构，身份层是自己的：**w1nter 冰蓝 marker**、雪花标识、一条 local-first 原则 —— 能留在设备上的，不上云；能静态生成的，不养服务器。
+信息与计算科学大三在读，业余做独立开发。这个博客是长期记录的地方：写构建过程与判断，不追热点。眼下它记录 LLM 应用、local-first 软件和个人 Agent 的摸索；往远看，它想陪着一个方向慢慢长 —— 让 Agent 真正跑起日程、日常与娱乐，而不只是推信息；让睡眠、健康、营养、写作这组小工具在设备上连成个人数据闭环。版式借鉴 eugeneyan.com 的克制单栏结构，身份层是自己的：**w1nter 冰蓝 marker**、雪花标识、一条 local-first 原则 —— 能留在设备上的，不上云；能静态生成的，不养服务器。
 
 > **零服务器。** 全站构建为纯静态文件，托管在 GitHub Pages，push 到 `main` 后 GitHub Actions 自动构建部署。没有数据库、没有评论系统、没有统计脚本，访客不被追踪。
 
@@ -94,12 +94,15 @@ draft: false               # true 不发布
 - `.github/workflows/deploy.yml`：checkout → Node 22 → `npm ci && npm run build` → upload-pages-artifact → deploy-pages。
 - 注意：Muse GitHub App 无 Workflows 权限，workflow 文件的修改需在 GitHub 网页端手动编辑；普通内容推送不受影响。
 
-## 已知缺口
+## 展望
 
-- 文章还少（3 篇），Themes 里有 0 篇主题，Speaking 为空 —— 内容问题，不是代码问题。
-- 评论未启用：utterances 需安装 GitHub App 且引入第三方脚本，与零追踪原则冲突，暂不加。
-- 邮件订阅无服务商：Subscribe 页只提供 RSS + 邮箱联系，不做假表单。
-- 旧目录 `src/pages/tags/` 为历史遗留，需在网页端删除（snapshot 推送不能删文件）。
+这个站不打算长成门户，它的方向是**陪跑**：
+
+- **内容生长**：文章还少（3 篇），Themes 里有 0 篇主题，Speaking 为空 —— 这是时间问题。写法不变：构建过程与判断优先，devlog 与学习笔记并行，慢，但每篇都算数。
+- **个人数据闭环的一环**：博客与 guimian（睡眠）、FortressLife（健康养成）、营养方向的本地工具、Lumen（个人 Agent）是同一组 local-first 小工具；写作记录判断，工具沉淀数据，数据不出设备。远期希望它们互相喂养，而不是各活各的。
+- **Agent 工程的公开笔记本**：从微调 / RAG / 评估的实验，走向能落地的应用与 Agent 工程；重要决策用证据说话，过程写在这里。
+- **克制的取舍不变**：评论暂不启用（utterances 需第三方脚本，与零追踪冲突）；邮件订阅无服务商，Subscribe 页只提供 RSS + 邮箱，不做假表单。等有不违背原则的方案，再加。
+- **小清理**：旧目录 `src/pages/tags/` 为历史遗留，需在网页端删除（snapshot 推送不能删文件）。
 
 ## License
 
