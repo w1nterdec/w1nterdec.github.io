@@ -59,13 +59,13 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="author" content={identity.name} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#a5d6f2" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={identity.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={identity.ogImage} />
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
