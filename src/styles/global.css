@@ -234,6 +234,23 @@ a { color: var(--ink); text-decoration: none; }
   margin: 0 0 1.2rem;
   color: var(--ink);
 }
+/* Vision line: the outlook, scannable before the lede (ice-blue marker) */
+.intro .vision {
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 1.1rem;
+}
+.intro .vision mark {
+  background: var(--marker-soft);
+  color: var(--marker-ink);
+  padding: 0.08em 0.35em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .intro .lede {
   font-family: var(--serif);
   font-size: 26px;
@@ -1046,3 +1063,7 @@ html[data-font="mono"] .article-body { font-size: 17px; line-height: 1.7; }
 /* Search match highlight uses the same ice-blue marker. */
 .search-results mark { background: var(--marker-soft); color: var(--marker-ink); padding: 0 1px; border-radius: 2px; }
 body.search-locked { overflow: hidden; }
+
+/* Article-end cross-links to projects / GitHub / start-here */
+.article-crosslink { font-family: var(--sans); font-size: 15px; color: var(--muted); margin: 2rem 0 0; }
+.article-crosslink a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

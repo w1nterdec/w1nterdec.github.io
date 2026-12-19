@@ -12,7 +12,7 @@ import { projects, contact } from '../data/site';
         <span class={`status-dot ${p.statusKind}`} aria-hidden="true"></span><a class="item-title" href={p.url}>{p.name}</a>
         <span class="item-date">{p.status}</span>
         <div class="item-desc">{p.detail}</div>
-        <div class="item-tags">{p.stack}</div>
+        <div class="item-tags">{p.stack}{p.url === contact.github && ' · no public repo yet'}</div>
       </li>
     ))}
   </ul>

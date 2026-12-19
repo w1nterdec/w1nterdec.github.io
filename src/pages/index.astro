@@ -8,6 +8,8 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const latest = posts.slice(0, 5);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const themeCount = (slug: string) => posts.filter((p) => p.data.themes.includes(slug)).length;
 
 ---
 
@@ -32,19 +34,20 @@ const latest = posts.slice(0, 5);
 >
   <div class="intro">
     <h1>Hi, I'm zhixing.</h1>
+    <p class="vision"><mark>{identity.vision}</mark></p>
     <p class="lede">
       I'm a junior studying Information and Computing Science in Wuhan, and an
-      indie developer the rest of the time. I'm building toward a local-first
-      personal agent — one that runs my schedule, daily life, and entertainment,
-      not just pushes information — starting from small tools for sleep, habits,
-      and writing, on one rule: if it can stay on the device, it doesn't go to
-      the cloud. Like winter, I prefer things quiet, spare, and built to last
-      the cold.
+      indie developer the rest of the time — building an agent that runs my
+      schedule, daily life, and entertainment, not just pushes information,
+      starting from small tools for sleep, habits, and writing, on one rule:
+      if it can stay on the device, it doesn't go to the cloud. Like winter,
+      I prefer things quiet, spare, and built to last the cold.
     </p>
     <p class="sub">
       This blog is the long-term record of that direction: build logs and
-      judgment calls, no trend-chasing. I <a href="/writing/">write</a> here and
-      share the <a href="/projects/">projects</a> along the way. Code lives on
+      judgment calls, no trend-chasing. New here? <a href="/start-here/">Start
+      here</a>. I <a href="/writing/">write</a> here and share the
+      <a href="/projects/">projects</a> along the way. Code lives on
       <a href={contact.github}>GitHub</a>; you can also reach me by
       <a href={`mailto:${contact.email}`}>email</a>.
     </p>
@@ -59,7 +62,24 @@ const latest = posts.slice(0, 5);
       {latest.map((post) => (
         <li>
           <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+          <span class="item-date"><time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time></span>
           {post.data.description && <div class="item-desc">{post.data.description}</div>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a class="all" href="/projects/">All →</a>
+    </div>
+    <ul class="items">
+      {projects.map((p) => (
+        <li>
+          <span class={`status-dot ${p.statusKind}`} aria-hidden="true"></span><a class="item-title" href={p.url}>{p.name}</a>
+          <span class="item-meta">{p.status}</span>
+          <div class="item-desc">{p.desc}</div>
         </li>
       ))}
     </ul>
@@ -87,8 +107,9 @@ const latest = posts.slice(0, 5);
     </div>
     <ul class="items">
       {themes.map((t) => (
-        <li>
+        <li class={themeCount(t.slug) === 0 ? 'empty' : undefined}>
           <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
+          <span class="item-date">{themeCount(t.slug) === 0 ? 'no posts yet' : `${themeCount(t.slug)} ${themeCount(t.slug) === 1 ? 'post' : 'posts'}`}</span>
           <div class="item-desc">{t.desc}</div>
         </li>
       ))}
@@ -96,21 +117,6 @@ const latest = posts.slice(0, 5);
   </section>
   </div>
 
-  <section id="projects">
-    <div class="section-head">
-      <h2>Projects</h2>
-      <a class="all" href="/projects/">All →</a>
-    </div>
-    <ul class="items">
-      {projects.map((p) => (
-        <li>
-          <span class={`status-dot ${p.statusKind}`} aria-hidden="true"></span><a class="item-title" href={p.url}>{p.name}</a>
-          <span class="item-meta">{p.status}</span>
-          <div class="item-desc">{p.desc}</div>
-        </li>
-      ))}
-    </ul>
-  </section>
 
   <SubscribeCard />
 </Base>

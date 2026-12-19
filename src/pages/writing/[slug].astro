@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SubscribeCard from '../../components/SubscribeCard.astro';
-import { identity, personJsonLd } from '../../data/site';
+import { contact, identity, personJsonLd } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -140,6 +140,11 @@ const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=$
       </section>
     )}
 
+    <p class="article-crosslink">
+      More from zhixing: <a href="/projects/">projects</a> ·
+      <a href={contact.github}>code on GitHub</a> ·
+      <a href="/start-here/">start here</a> · <a href="/about/">about</a>
+    </p>
     <SubscribeCard />
     <a class="back-link" href="/writing/">← All posts</a>
   </article>
