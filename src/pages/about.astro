@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { contact, experience, footprints, principles } from '../data/site';
+import { avatarDataUri } from '../data/avatar';
 ---
 
 <Base title="About — zhixing">
   <h1 class="page-title">About</h1>
   <div class="about-grid">
     <aside class="about-side">
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/187599463?v=4" alt="zhixing" width="120" height="120" />
+      <img class="avatar" src={avatarDataUri} alt="zhixing" width="120" height="120" />
       <p class="side-name">zhixing</p>
       <p class="side-role">indie developer<br />Information and Computing Science, junior year<br />Wuhan, China<br />on GitHub since 2024-11</p>
       <div class="side-links">
