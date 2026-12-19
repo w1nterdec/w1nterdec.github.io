@@ -60,13 +60,62 @@ export const themeName = (slug: string) =>
 // Talks (none yet; structure reserved: { title, event, date, url?, desc? })
 export const talks: { title: string; event: string; date: string; url?: string; desc?: string }[] = [];
 
+// Experience timeline on /about/ (real project work only; no invented employers)
+export const experience = [
+  {
+    when: '2026 —',
+    title: 'guimian — CBT-I sleep coach',
+    url: 'https://github.com/w1nterdec/guimian',
+    desc: 'Local-first insomnia therapy app: sleep diary, restriction titration, ISI scale, reminders. Data never leaves the phone.',
+  },
+  {
+    when: '2026 —',
+    title: 'Lumen — personal LLM chat app',
+    url: 'https://github.com/w1nterdec/lumen',
+    desc: 'Self-hosted backend unifying model access, with a mobile client. Keeping AI capability on infrastructure I control.',
+  },
+  {
+    when: '2026 —',
+    title: 'FortressLife — offline-first habit builder',
+    url: 'https://github.com/w1nterdec',
+    desc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline, no account.',
+  },
+  {
+    when: '2026 —',
+    title: 'OpenNutriTracker fork',
+    url: 'https://github.com/w1nterdec',
+    desc: 'Purely local food database; multimodal AI identifies dishes but never reports nutrition numbers.',
+  },
+  {
+    when: 'Ongoing',
+    title: 'Studying LLM & deep-learning fundamentals',
+    url: undefined as string | undefined,
+    desc: 'PyTorch training, model evaluation, LoRA/QLoRA fine-tuning, plus Python and software-engineering basics.',
+  },
+];
+
+// Static pages, also fed into the Ctrl+K search index
+export const pages = [
+  { title: 'Writing', url: '/writing/', desc: 'All posts, newest first' },
+  { title: 'Explore by theme', url: '/themes/', desc: 'LLM applications, local-first software, personal agents, devlog' },
+  { title: 'Projects', url: '/projects/', desc: 'Small tools built in my spare time' },
+  { title: 'Speaking', url: '/speaking/', desc: 'Talks and invitations' },
+  { title: 'About', url: '/about/', desc: 'Who I am and how to reach me' },
+  { title: 'Start here', url: '/start-here/', desc: 'New reader? Start with these' },
+  { title: 'Subscribe', url: '/subscribe/', desc: 'Follow via RSS' },
+  { title: 'Readme', url: '/readme/', desc: 'How to work and communicate with me' },
+  { title: 'Now', url: '/now/', desc: 'What I am doing now' },
+  { title: 'How I can help', url: '/how-i-can-help/', desc: 'LLM apps, local-first software, agent workflows' },
+  { title: 'Tags', url: '/tag/', desc: 'Browse posts by tag' },
+];
+
 // /now/ page (maintained by hand)
 export const now = {
   updated: '2026-12-19',
   items: [
     { title: 'guimian', desc: 'Iterating on the CBT-I sleep coach; fixing reminder and scale details.' },
     { title: 'OpenNutriTracker fork', desc: 'Landing the purely local food database and multimodal recognition design.' },
-    { title: 'This blog', desc: 'Migrated from the old site to pure static hosting: restrained, low-resource, zero JS. Slowly filling it with writing.' },
+    { title: 'This blog', desc: 'Migrated from the old site to pure static hosting: restrained and low-resource, with just a few KB of JS. Slowly filling it with writing.' },
     { title: 'Studying systematically', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
   ],
 };

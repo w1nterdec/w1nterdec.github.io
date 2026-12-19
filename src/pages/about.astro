@@ -1,29 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact } from '../data/site';
+import { contact, experience } from '../data/site';
 ---
 
 <Base title="About — zhixing">
   <h1 class="page-title">About</h1>
-  <div class="article-body">
-    <p>Hi, I'm <strong>zhixing</strong> (w1nter), an indie developer and university student.</p>
-    <p><em>Attention Is All You Need.</em></p>
-    {/* TODO: school / major to be added; do not invent */}
-    <p>
-      I work on LLM applications, local-first software, and personal agents, and
-      build small tools in my spare time: guimian, a CBT-I sleep coach I wrote for
-      myself; Lumen, an LLM chat app; and FortressLife, an offline-first habit
-      builder. My rule of thumb: if it can stay local, it doesn't go to the cloud;
-      if it can be restrained, it doesn't get bloated. This blog follows the same
-      rule — pure static Astro, zero JS.
-    </p>
-    <h2>Contact</h2>
-    <ul>
-      <li>GitHub: <a href={contact.github}>w1nterdec</a></li>
-      <li>X: <a href={contact.x}>{contact.xHandle}</a></li>
-      <li>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-    </ul>
-    <h2>Footprints</h2>
-    <p>Wuhan · Yanjiang · Luoyang · Hefei · Anyang</p>
+  <div class="about-grid">
+    <aside class="about-side">
+      <div class="avatar" aria-hidden="true">z</div>
+      <p class="side-name">zhixing</p>
+      <p class="side-role">indie developer<br />university student<br />w1nter</p>
+      <div class="side-links">
+        <a href={contact.github}>GitHub</a>
+        <a href={contact.x}>X {contact.xHandle}</a>
+        <a href={`mailto:${contact.email}`}>Email</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </aside>
+    <div>
+      <div class="article-body">
+        <p>Hi, I'm <strong>zhixing</strong> (w1nter), an indie developer and university student.</p>
+        <p><em>Attention Is All You Need.</em></p>
+        {/* TODO: school / major to be added; do not invent */}
+        <p>
+          I work on LLM applications, local-first software, and personal agents, and
+          build small tools in my spare time: guimian, a CBT-I sleep coach I wrote for
+          myself; Lumen, an LLM chat app; and FortressLife, an offline-first habit
+          builder. My rule of thumb: if it can stay local, it doesn't go to the cloud;
+          if it can be restrained, it doesn't get bloated. This blog follows the same
+          rule — pure static Astro, a few KB of JS, no tracking.
+        </p>
+        <p>Footprints: Wuhan · Yanjiang · Luoyang · Hefei · Anyang</p>
+      </div>
+
+      <section>
+        <div class="section-head"><h2>Experience</h2></div>
+        <ul class="timeline">
+          {experience.map((e) => (
+            <li>
+              <span class="when">{e.when}</span>
+              <div class="what">
+                {e.url
+                  ? <a class="item-title" href={e.url}>{e.title}</a>
+                  : <span class="item-title">{e.title}</span>}
+                <div class="item-desc">{e.desc}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </Base>

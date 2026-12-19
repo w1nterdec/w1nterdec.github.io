@@ -1,26 +1,47 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import SubscribeCard from '../../components/SubscribeCard.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  return posts.map((post, i) => ({
-    params: { slug: post.id },
-    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
-  }));
+  return posts.map((post, i) => {
+    const related = posts.filter(
+      (p) => p.id !== post.id && p.data.themes.some((t) => post.data.themes.includes(t)),
+    );
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        newer: posts[i - 1] ?? null,
+        older: posts[i + 1] ?? null,
+        related: related.slice(0, 3),
+      },
+    };
+  });
 }
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, related } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 220));
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const url = `https://w1nterdec.github.io/writing/${post.id}/`;
+const year = post.data.date.getFullYear();
+const bibtex = `@misc{zhixing${year}${post.id.replace(/-/g, '')},
+  author = {zhixing},
+  title  = {${post.data.title}},
+  year   = {${year}},
+  url    = {${url}}
+}`;
+const plainCite = `zhixing. "${post.data.title}." ${fmt(post.data.date)}. ${url}`;
+const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(url)}`;
 ---
 
-<Base title={`${post.data.title} — zhixing`} description={post.data.description}>
+<Base title={`${post.data.title} — zhixing`} description={post.data.description} reader>
   {toc.length > 1 && (
     <aside class="toc">
       <div class="toc-title">CONTENTS</div>
@@ -40,10 +61,41 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     <div class="article-body">
       <Content />
     </div>
-    <nav class="prev-next">
-      {older && <a href={`/writing/${older.id}/`}>← Older: {older.data.title}</a>}
-      {newer && <a href={`/writing/${newer.id}/`}>Newer: {newer.data.title} →</a>}
-    </nav>
+
+    <div class="article-end">
+      <div class="section-head"><h2>Cite this post</h2></div>
+      <div class="cite-box">{plainCite}{'\n\n'}{bibtex}</div>
+      <div class="share-row">
+        <a href={shareX} target="_blank" rel="noopener">Share on X</a>
+        <button type="button" data-copy={url}>Copy link</button>
+        <button type="button" data-copy={bibtex}>Copy BibTeX</button>
+      </div>
+    </div>
+
+    {(related.length > 0 || older || newer) && (
+      <section>
+        <div class="section-head">
+          <h2>Keep reading</h2>
+          <a class="all" href="/writing/">All posts →</a>
+        </div>
+        {related.length > 0 && (
+          <ul class="items">
+            {related.map((p) => (
+              <li>
+                <a class="item-title" href={`/writing/${p.id}/`}>{p.data.title}</a>
+                {p.data.description && <div class="item-desc">{p.data.description}</div>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <nav class="prev-next">
+          {older && <a href={`/writing/${older.id}/`}>← Older: {older.data.title}</a>}
+          {newer && <a href={`/writing/${newer.id}/`}>Newer: {newer.data.title} →</a>}
+        </nav>
+      </section>
+    )}
+
+    <SubscribeCard />
     <a class="back-link" href="/writing/">← All posts</a>
   </article>
 </Base>

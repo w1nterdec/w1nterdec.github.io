@@ -1,13 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import { contact, projects } from '../data/site';
+import { contact, projects, pages, themes } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
+  reader?: boolean; // show the Aa reading-font toggle (article pages)
 }
-const { title, description = 'zhixing — indie developer and university student, working on LLM applications, local-first software, and personal agents.' } = Astro.props;
+const {
+  title,
+  description = 'zhixing — indie developer and university student, working on LLM applications, local-first software, and personal agents.',
+  reader = false,
+} = Astro.props;
 
 const path = Astro.url.pathname;
 const nav = [
@@ -21,12 +26,27 @@ const nav = [
 const isCurrent = (href: string) =>
   href !== '/rss.xml' && (path === href || path.startsWith(href));
 
-const posts = await getCollection('writing', ({ data }) => !data.draft);
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
 const totalWords = posts.reduce(
   (n, p) => n + (p.body ?? '').split(/\s+/).filter(Boolean).length,
   0,
 );
 const year = new Date().getFullYear();
+
+// Static search index for the Ctrl+K overlay, built at build time.
+const searchIndex = [
+  ...posts.map((p) => ({
+    t: p.data.title,
+    d: p.data.description ?? '',
+    u: `/writing/${p.id}/`,
+    k: 'post',
+  })),
+  ...projects.map((p) => ({ t: p.name, d: p.desc, u: p.url, k: 'project' })),
+  ...themes.map((t) => ({ t: t.name, d: t.desc, u: `/themes/${t.slug}/`, k: 'theme' })),
+  ...pages.map((p) => ({ t: p.title, d: p.desc, u: p.url, k: 'page' })),
+];
 ---
 
 <!doctype html>
@@ -38,6 +58,16 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="alternate" type="application/rss+xml" title="zhixing" href="/rss.xml" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe45e'/%3E%3Ctext x='50' y='.82em' font-size='78' font-family='Georgia,serif' font-weight='bold' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
+    <script is:inline>
+      // Apply saved theme/font before first paint; fall back to OS preference.
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t && t !== 'light') document.documentElement.dataset.theme = t;
+        var f = localStorage.getItem('font');
+        if (f && f !== 'serif') document.documentElement.dataset.font = f;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div class="wrap">
@@ -48,6 +78,22 @@ const year = new Date().getFullYear();
             <a href={item.href} class={isCurrent(item.href) ? 'current' : undefined}>{item.label}</a>
           ))}
         </nav>
+        <div class="topbar-tools">
+          {reader && (
+            <button class="tool-btn" id="font-toggle" type="button" title="Reading font" aria-label="Toggle reading font">
+              Aa <span id="font-name">Serif</span>
+            </button>
+          )}
+          <button class="tool-btn" id="theme-toggle" type="button" title="Theme: light / paper / dark" aria-label="Toggle theme">
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18z"></path>
+            </svg>
+          </button>
+          <button class="tool-btn" id="search-open" type="button" aria-label="Search">
+            ⌕ <span class="kbd-hint">Ctrl K</span>
+          </button>
+        </div>
       </header>
       <main>
         <slot />
@@ -61,7 +107,10 @@ const year = new Date().getFullYear();
             </p>
             <p class="footer-intro">
               Indie developer and university student, working on LLM applications,
-              local-first software, and personal agents. Zero JS, pure static.
+              local-first software, and personal agents. Pure static, a few KB of JS.
+            </p>
+            <p class="footer-shortcuts">
+              <kbd>Ctrl</kbd> <kbd>K</kbd> search &nbsp;·&nbsp; <kbd>Esc</kbd> close
             </p>
           </div>
           <div class="footer-social">
@@ -69,6 +118,7 @@ const year = new Date().getFullYear();
             <a href={contact.github}>GitHub</a>
             <a href={contact.x}>X {contact.xHandle}</a>
             <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
           </div>
         </div>
         <div class="footer-links">
@@ -81,5 +131,124 @@ const year = new Date().getFullYear();
         <p class="copyright">© zhixing {year}</p>
       </footer>
     </div>
+
+    <div class="search-overlay" id="search-overlay" hidden>
+      <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+        <input class="search-input" id="search-input" type="text" placeholder="Search posts, projects, pages…" autocomplete="off" spellcheck="false" />
+        <ul class="search-results" id="search-results"></ul>
+        <div class="search-empty" id="search-empty" hidden>No results. Try another keyword.</div>
+        <div class="search-foot">
+          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+          <span><kbd>Enter</kbd> open</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ searchIndex }}>
+      (function () {
+        var root = document.documentElement;
+        function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+        // Theme: light -> paper -> dark
+        var themes = ['light', 'paper', 'dark'];
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+          var cur = root.dataset.theme || 'light';
+          var next = themes[(themes.indexOf(cur) + 1) % themes.length];
+          if (next === 'light') delete root.dataset.theme; else root.dataset.theme = next;
+          store('theme', next);
+        });
+
+        // Reading font: serif -> sans -> mono (article pages only)
+        var fontBtn = document.getElementById('font-toggle');
+        if (fontBtn) {
+          var fonts = ['serif', 'sans', 'mono'];
+          var label = document.getElementById('font-name');
+          var show = function () {
+            var f = root.dataset.font || 'serif';
+            label.textContent = f.charAt(0).toUpperCase() + f.slice(1);
+          };
+          show();
+          fontBtn.addEventListener('click', function () {
+            var cur = root.dataset.font || 'serif';
+            var next = fonts[(fonts.indexOf(cur) + 1) % fonts.length];
+            if (next === 'serif') delete root.dataset.font; else root.dataset.font = next;
+            store('font', next);
+            show();
+          });
+        }
+
+        // Copy-link buttons (article share row)
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var done = function () {
+              var old = btn.textContent;
+              btn.textContent = 'Copied ✓';
+              setTimeout(function () { btn.textContent = old; }, 1600);
+            };
+            if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, done);
+            else done();
+          });
+        });
+
+        // Ctrl+K search overlay over the static index
+        var overlay = document.getElementById('search-overlay');
+        var input = document.getElementById('search-input');
+        var list = document.getElementById('search-results');
+        var empty = document.getElementById('search-empty');
+        var results = [];
+        var sel = 0;
+
+        function render() {
+          var q = input.value.trim().toLowerCase();
+          results = searchIndex.filter(function (it) {
+            return !q || (it.t + ' ' + it.d + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
+          }).slice(0, 12);
+          sel = 0;
+          list.innerHTML = results.map(function (it, i) {
+            return '<li' + (i === sel ? ' class="selected"' : '') + '><a href="' + it.u + '">' +
+              '<span class="r-main"><span class="r-title"></span><span class="r-desc"></span></span>' +
+              '<span class="r-type">' + it.k + '</span></a></li>';
+          }).join('');
+          // Fill text via textContent to avoid HTML injection from titles.
+          list.querySelectorAll('li').forEach(function (li, i) {
+            li.querySelector('.r-title').textContent = results[i].t;
+            li.querySelector('.r-desc').textContent = results[i].d;
+            li.addEventListener('mouseenter', function () { select(i); });
+          });
+          empty.hidden = results.length > 0;
+        }
+        function select(i) {
+          sel = Math.max(0, Math.min(i, results.length - 1));
+          list.querySelectorAll('li').forEach(function (li, j) {
+            li.classList.toggle('selected', j === sel);
+          });
+          var el = list.children[sel];
+          if (el) el.scrollIntoView({ block: 'nearest' });
+        }
+        function open() {
+          overlay.hidden = false;
+          input.value = '';
+          render();
+          input.focus();
+        }
+        function close() { overlay.hidden = true; }
+
+        document.getElementById('search-open').addEventListener('click', open);
+        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+        input.addEventListener('input', render);
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            overlay.hidden ? open() : close();
+          } else if (!overlay.hidden) {
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+            else if (e.key === 'Enter' && results[sel]) location.href = results[sel].u;
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

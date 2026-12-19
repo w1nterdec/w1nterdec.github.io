@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TagCloud from '../../components/TagCloud.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -19,7 +20,8 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
 <Base title={`#${tag} — zhixing`}>
   <h1 class="page-title">#{tag}</h1>
-  <p class="page-lead">{posts.length} posts · <a href="/tag/">all tags</a></p>
+  <TagCloud current={tag} />
+  <p class="page-lead">{posts.length} posts tagged #{tag}</p>
   <ul class="items">
     {posts.map((post) => (
       <li>

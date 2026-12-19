@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TagCloud from '../../components/TagCloud.astro';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft));
 const counts = new Map<string, number>();
@@ -10,6 +11,7 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
 
 <Base title="Tags — zhixing">
   <h1 class="page-title">Tags</h1>
+  <TagCloud />
   <p class="page-lead">{tags.length} tags. You can also browse by <a href="/themes/">theme</a>.</p>
   <ul class="items">
     {tags.map(([tag, n]) => (

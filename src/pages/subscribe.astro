@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { contact } from '../data/site';
+import SubscribeCard from '../components/SubscribeCard.astro';
 ---
 
 <Base title="Subscribe — zhixing">
@@ -18,4 +19,5 @@ import { contact } from '../data/site';
       notes on <a href={contact.x}>X {contact.xHandle}</a>.
     </p>
   </div>
+  <SubscribeCard />
 </Base>
