@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SubscribeCard from '../../components/SubscribeCard.astro';
+import { identity, personJsonLd } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -45,7 +46,28 @@ const plainCite = `zhixing. "${post.data.title}." ${fmt(post.data.date)}. ${url}
 const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=${encodeURIComponent(url)}`;
 ---
 
-<Base title={`${post.data.title} — zhixing`} description={post.data.description} reader>
+<Base
+  title={`${post.data.title} — zhixing`}
+  description={post.data.description}
+  reader
+  ogType="article"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#blogposting`,
+    headline: post.data.title,
+    description: post.data.description,
+    url,
+    mainEntityOfPage: url,
+    image: identity.ogImage,
+    inLanguage: 'en',
+    datePublished: post.data.date.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
+    author: personJsonLd,
+    keywords: post.data.tags.join(', '),
+    isPartOf: { '@type': 'WebSite', '@id': `${identity.url}/#website`, name: identity.name, url: `${identity.url}/` },
+  }}
+>
   <div class="article-wrap">
   {toc.length > 1 && (
     <nav class="toc" aria-label="Table of contents">

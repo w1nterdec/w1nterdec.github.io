@@ -1,10 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, experience, footprints, principles } from '../data/site';
+import { contact, experience, footprints, principles, identity, personJsonLd } from '../data/site';
 import { avatarDataUri } from '../data/avatar';
 ---
 
-<Base title="About — zhixing">
+<Base
+  title="About — zhixing"
+  description="About zhixing (w1nter): indie developer and Information and Computing Science junior in Wuhan, building toward a local-first personal agent."
+  ogType="profile"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${identity.url}/about/#profilepage`,
+    url: `${identity.url}/about/`,
+    name: 'About — zhixing',
+    inLanguage: 'en',
+    mainEntity: personJsonLd,
+  }}
+>
   <h1 class="page-title">About</h1>
   <div class="about-grid">
     <aside class="about-side">

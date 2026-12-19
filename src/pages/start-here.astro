@@ -9,7 +9,7 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
 const featured = posts.filter((p) => p.data.featured);
 ---
 
-<Base title="Start here — zhixing">
+<Base title="Start here — zhixing" description="New to zhixing's blog? Start here: featured posts on local-first software and personal agents, on a pure-static site with zero tracking.">
   <h1 class="page-title">Start here</h1>
   <div class="article-body">
     <p>

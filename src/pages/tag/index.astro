@@ -9,7 +9,7 @@ for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t)
 const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<Base title="Tags — zhixing">
+<Base title="Tags — zhixing" description="Browse zhixing's posts by tag — guimian, CBT-I, blog, devlog, and essays on local-first software and personal agents.">
   <h1 class="page-title">Tags</h1>
   <TagCloud />
   <p class="page-lead">{tags.length} tags. You can also browse by <a href="/themes/">theme</a>.</p>

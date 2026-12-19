@@ -169,3 +169,36 @@ export const principles = [
 
 // Footprints (from the old blog's about page)
 export const footprints = ['Wuhan', 'Yanjiang', 'Luoyang', 'Hefei', 'Anyang'];
+
+// Site identity for SEO / sharing metadata (single source for Base.astro,
+// JSON-LD, llms.txt). No school name, no X account — by the owner's choice.
+export const identity = {
+  name: 'zhixing',
+  alternateName: 'w1nter',
+  url: 'https://w1nterdec.github.io',
+  vision: 'Building toward a local-first personal agent.',
+  description:
+    'zhixing — indie developer building toward a local-first personal agent. Writing and projects on LLM applications, local-first software, and agents.',
+  ogImage: 'https://w1nterdec.github.io/og.svg',
+  ogImageAlt: 'zhixing — building toward a local-first personal agent',
+};
+
+// schema.org Person, reused by the homepage, About, and article JSON-LD.
+export const personJsonLd = {
+  '@type': 'Person',
+  '@id': `${identity.url}/about/#person`,
+  name: identity.name,
+  alternateName: identity.alternateName,
+  url: `${identity.url}/about/`,
+  email: `mailto:${contact.email}`,
+  jobTitle: 'Indie developer',
+  description: identity.description,
+  knowsAbout: [
+    'LLM applications',
+    'Local-first software',
+    'Personal agents',
+    'LoRA/QLoRA fine-tuning',
+    'Retrieval-augmented generation',
+  ],
+  sameAs: [contact.github],
+};

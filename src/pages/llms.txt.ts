@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { contact, projects, themes, pages } from '../data/site';
+import { contact, projects, themes, pages, identity } from '../data/site';
 
 export async function GET() {
   const site = 'https://w1nterdec.github.io';
@@ -9,16 +9,17 @@ export async function GET() {
   const lines = [
     '# zhixing',
     '',
-    '> Indie developer and university student, working on LLM applications,',
+    `> ${identity.vision} Indie developer and university student (Information`,
+    '> and Computing Science, junior year, Wuhan) working on LLM applications,',
     '> local-first software, and personal agents. Devlogs and study notes.',
     '',
-    '## Writing',
+    `## Writing (${posts.length} posts)`, 
     '',
     ...posts.map(
       (p) => `- [${p.data.title}](${site}/writing/${p.id}/)${p.data.description ? `: ${p.data.description}` : ''}`,
     ),
     '',
-    '## Projects',
+    `## Projects (${projects.length})`,
     '',
     ...projects.map((p) => `- [${p.name}](${p.url}): ${p.desc}`),
     '',
@@ -28,6 +29,7 @@ export async function GET() {
     '',
     '## Pages',
     '',
+    `- [Home](${site}/): ${identity.vision}`,
     ...pages.map((p) => `- [${p.title}](${site}${p.url}): ${p.desc}`),
     '',
     '## Contact',

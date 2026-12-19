@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { projects, themes, contact, principles } from '../data/site';
+import { projects, themes, contact, principles, identity, personJsonLd } from '../data/site';
 import SubscribeCard from '../components/SubscribeCard.astro';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -11,7 +11,25 @@ const latest = posts.slice(0, 5);
 
 ---
 
-<Base title="zhixing">
+<Base
+  title="zhixing"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${identity.url}/#website`,
+        url: `${identity.url}/`,
+        name: identity.name,
+        alternateName: identity.alternateName,
+        description: identity.description,
+        inLanguage: 'en',
+        author: { '@id': personJsonLd['@id'] },
+      },
+      personJsonLd,
+    ],
+  }}
+>
   <div class="intro">
     <h1>Hi, I'm zhixing.</h1>
     <p class="lede">

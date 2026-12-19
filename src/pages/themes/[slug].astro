@@ -17,7 +17,7 @@ const { theme, posts } = Astro.props;
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<Base title={`${theme.name} — zhixing`} description={theme.desc}>
+<Base title={`${theme.name} — zhixing`} description={`${theme.desc} Posts by zhixing on ${theme.name.toLowerCase()}, part of building toward a local-first personal agent.`}>
   <h1 class="page-title">{theme.name}</h1>
   <p class="page-lead">{theme.desc}. {posts.length} posts.</p>
   {posts.length === 0 ? (
