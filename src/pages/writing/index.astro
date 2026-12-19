@@ -1,18 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { themeName } from '../../data/site';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="Writing — zhixing">
   <h1 class="page-title">Writing</h1>
-  <p class="page-lead">{posts.length} posts. Browse by <a href="/themes/">theme</a> or <a href="/tag/">tag</a>, or subscribe via <a href="/rss.xml">RSS</a>.</p>
+  <div class="tag-cloud">
+    {tags.map((t) => <a href={`/tag/${t}/`}>#{t}</a>)}
+  </div>
   {years.map((year) => (
     <section class="year-group">
       <h2 class="year">{year}</h2>
@@ -20,14 +21,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
         {posts.filter((p) => p.data.date.getFullYear() === year).map((post) => (
           <li>
             <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-            <span class="item-date">{fmt(post.data.date)}</span>
             {post.data.description && <div class="item-desc">{post.data.description}</div>}
-            {(post.data.themes.length > 0 || post.data.tags.length > 0) && (
-              <div class="item-tags">
-                {post.data.themes.map((t) => <a href={`/themes/${t}/`}>{themeName(t)}</a>)}
-                {post.data.tags.map((t) => <a href={`/tag/${t}/`}>#{t}</a>)}
-              </div>
-            )}
           </li>
         ))}
       </ul>

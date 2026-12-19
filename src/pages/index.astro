@@ -9,25 +9,20 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
 const latest = posts.slice(0, 5);
 const featured = posts.filter((p) => p.data.featured).slice(0, 5);
 
-const totalWords = posts.reduce(
-  (n, p) => n + (p.body ?? '').split(/\s+/).filter(Boolean).length,
-  0,
-);
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="zhixing">
   <div class="intro">
     <h1>Hi, I'm zhixing.</h1>
     {/* TODO: school / major to be added; do not invent */}
-    <p>
+    <p class="lede">
       I'm an indie developer and university student working on LLM applications,
       local-first software, and personal agents. I build small tools in my spare
       time, and I believe in a simple rule: if it can stay local, it doesn't go
       to the cloud; if it can be restrained, it doesn't get bloated.
       Attention Is All You Need.
     </p>
-    <p>
+    <p class="sub">
       I <a href="/writing/">write</a> devlogs and study notes here, and share the
       <a href="/projects/">projects</a> I build. Code lives on
       <a href={contact.github}>GitHub</a>; you can also reach me by
@@ -44,13 +39,13 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       {latest.map((post) => (
         <li>
           <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-          <span class="item-date">{fmt(post.data.date)}</span>
           {post.data.description && <div class="item-desc">{post.data.description}</div>}
         </li>
       ))}
     </ul>
   </section>
 
+  <div class="two-col">
   {featured.length > 0 && (
     <section id="featured">
       <div class="section-head">
@@ -82,6 +77,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
       ))}
     </ul>
   </section>
+  </div>
 
   <section id="projects">
     <div class="section-head">
@@ -98,8 +94,4 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     </ul>
   </section>
 
-  <p class="stats">
-    <strong>{posts.length}</strong> posts · <strong>{projects.length}</strong> projects ·
-    about <strong>{totalWords.toLocaleString()}</strong> words · zero JS, pure static
-  </p>
 </Base>

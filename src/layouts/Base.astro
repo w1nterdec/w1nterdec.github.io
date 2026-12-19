@@ -1,12 +1,32 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import { contact } from '../data/site';
+import { contact, projects } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
 }
 const { title, description = 'zhixing — indie developer and university student, working on LLM applications, local-first software, and personal agents.' } = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/themes/', label: 'Themes' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/speaking/', label: 'Speaking' },
+  { href: '/about/', label: 'About' },
+  { href: '/rss.xml', label: 'RSS' },
+];
+const isCurrent = (href: string) =>
+  href !== '/rss.xml' && (path === href || path.startsWith(href));
+
+const posts = await getCollection('writing', ({ data }) => !data.draft);
+const totalWords = posts.reduce(
+  (n, p) => n + (p.body ?? '').split(/\s+/).filter(Boolean).length,
+  0,
+);
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -17,31 +37,48 @@ const { title, description = 'zhixing — indie developer and university student
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="alternate" type="application/rss+xml" title="zhixing" href="/rss.xml" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='Georgia,serif'%3Ez%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe45e'/%3E%3Ctext x='50' y='.82em' font-size='78' font-family='Georgia,serif' font-weight='bold' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
   </head>
   <body>
     <div class="wrap">
       <header class="topbar">
         <a class="site-name" href="/">zhixing</a>
         <nav>
-          <a href="/writing/">Writing</a>
-          <a href="/themes/">Themes</a>
-          <a href="/projects/">Projects</a>
-          <a href="/speaking/">Speaking</a>
-          <a href="/about/">About</a>
-          <a href="/rss.xml">RSS</a>
+          {nav.map((item) => (
+            <a href={item.href} class={isCurrent(item.href) ? 'current' : undefined}>{item.label}</a>
+          ))}
         </nav>
       </header>
       <main>
         <slot />
       </main>
       <footer>
-        <a href="/start-here/">Start here</a> · <a href="/subscribe/">Subscribe</a> ·
-        <a href="/readme/">Readme</a> · <a href="/now/">Now</a> ·
-        <a href="/how-i-can-help/">How I can help</a>
-        <br />
-        <a href={`mailto:${contact.email}`}>Email</a> · <a href={contact.github}>GitHub</a> ·
-        <a href={contact.x}>X {contact.xHandle}</a> · <a href="/rss.xml">RSS</a>
+        <div class="footer-main">
+          <div>
+            <p class="footer-stats">
+              <strong>{posts.length}</strong> posts, <strong>{projects.length}</strong> projects,
+              about <strong>{totalWords.toLocaleString()}</strong> words.
+            </p>
+            <p class="footer-intro">
+              Indie developer and university student, working on LLM applications,
+              local-first software, and personal agents. Zero JS, pure static.
+            </p>
+          </div>
+          <div class="footer-social">
+            <a href={`mailto:${contact.email}`}>Email</a>
+            <a href={contact.github}>GitHub</a>
+            <a href={contact.x}>X {contact.xHandle}</a>
+            <a href="/rss.xml">RSS</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="/start-here/">Start here</a>
+          <a href="/subscribe/">Subscribe</a>
+          <a href="/readme/">Readme</a>
+          <a href="/now/">Now</a>
+          <a href="/how-i-can-help/">How I can help</a>
+        </div>
+        <p class="copyright">© zhixing {year}</p>
       </footer>
     </div>
   </body>
