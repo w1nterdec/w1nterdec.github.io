@@ -94,6 +94,8 @@
   var input = document.getElementById('search-input');
   var list = document.getElementById('search-results');
   var empty = document.getElementById('search-empty');
+  var status = document.getElementById('search-status');
+  var closeBtn = document.getElementById('search-close');
   var results = [];
   var sel = 0;
   var searchIndex = null;
@@ -115,6 +117,7 @@
           if (!overlay.hidden) {
             empty.textContent = 'Search index failed to load. Close and try again.';
             empty.hidden = false;
+            status.textContent = empty.textContent;
           }
         });
     }
@@ -127,6 +130,7 @@
       list.innerHTML = '';
       empty.textContent = 'Loading search index…';
       empty.hidden = false;
+      status.textContent = 'Loading search index.';
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
       return;
@@ -181,6 +185,9 @@
     });
     empty.textContent = q ? 'No results for \u201c' + input.value.trim() + '\u201d. Try fewer or different keywords.' : 'No results. Try another keyword.';
     empty.hidden = results.length > 0;
+    status.textContent = results.length
+      ? results.length + (results.length === 1 ? ' result' : ' results') + (q ? ' for \u201c' + input.value.trim() + '\u201d' : '') + '.'
+      : empty.textContent;
     input.setAttribute('aria-expanded', results.length > 0 ? 'true' : 'false');
     if (results.length) input.setAttribute('aria-activedescendant', 'search-result-' + sel);
     else input.removeAttribute('aria-activedescendant');
@@ -211,6 +218,9 @@
     overlay.hidden = true;
     document.body.classList.remove('search-locked');
     searchBtn.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    status.textContent = '';
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
@@ -223,6 +233,7 @@
     btn.addEventListener('click', open);
   });
   overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  closeBtn.addEventListener('click', close);
   input.addEventListener('input', render);
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -230,7 +241,12 @@
       overlay.hidden ? open() : close();
     } else if (!overlay.hidden) {
       if (e.key === 'Escape') close();
-      else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
+      else if (e.key === 'Tab') {
+        e.preventDefault();
+        var closeVisible = closeBtn.offsetParent !== null;
+        if (closeVisible && document.activeElement === input && !e.shiftKey) closeBtn.focus();
+        else input.focus();
+      }
       else if (e.key === 'ArrowDown') { e.preventDefault(); if (results.length) select((sel + 1) % results.length); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (results.length) select((sel - 1 + results.length) % results.length); }
       // isComposing: Enter confirming an IME candidate must not navigate.
