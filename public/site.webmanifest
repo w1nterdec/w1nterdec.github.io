@@ -1,0 +1,19 @@
+{
+  "name": "zhixing",
+  "short_name": "zhixing",
+  "description": "zhixing — indie developer building toward a local-first personal agent. Writing and projects on LLM applications, local-first software, and agents.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#a5d6f2",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/images/w1nter-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

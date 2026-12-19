@@ -20,7 +20,7 @@
 
 ## 功能
 
-- **克制版式**：单栏窄版心（约 736px），衬线正文 + 无衬线标题 + 等宽元信息，系统字体栈，零 webfont 请求；单文件 CSS 内联进 HTML，零额外样式请求。
+- **克制版式**：单栏窄版心（约 736px），衬线正文 + 无衬线标题 + 等宽元信息，系统字体栈，零 webfont 请求；CSS/JS 外置为 hashed 文件供浏览器缓存，HTML 只留极小主题预置脚本。
 - **冰蓝 marker**：链接高亮是近全字高、不规则边缘的荧光笔涂抹，Light / Paper / Dark 三主题分别校准；波浪分隔线、引用边框、favicon、搜索选中项同色系。
 - **三主题**：Light / Paper（奶油纸面）/ Dark（冷炭灰），选择存 localStorage，刷新不闪烁。
 - **Ctrl+K 搜索**：静态索引全站页面与文章，键盘上下选择、回车跳转；页脚有快捷键提示。
@@ -28,7 +28,8 @@
 - **完整页面集**：Writing / Themes / Tag / Projects / About / Speaking / Start here / Subscribe / Readme / How I can help / Now，外加样式化 404。
 - **订阅与机器可读**：RSS（`/rss.xml`）、sitemap、robots.txt、`/llms.txt`（给 LLM 读的站点摘要）。
 - **文章页细节**：居中标题、粘性目录（TOC）、文末引用（BibTeX）/ 邮件分享 / 复制链接 / 继续阅读。
-- **极小 JS**：全站约 8KB 内联脚本（主题、搜索、字体切换），无第三方请求（About 头像外链 GitHub 头像图除外）。
+- **极小 JS**：全站约 7.6KB 外置脚本（gzip 约 2.8KB，主题、搜索、字体切换），无第三方请求；About 头像为内嵌 data URI（360px，2 倍显示尺寸）。
+- **打印与清单**：文章打印自动隐藏导航/页脚/搜索/订阅卡，黑白友好并展开外链 URL；带 `site.webmanifest` 与随主题变化的 theme-color。
 
 ## 目录结构
 
@@ -45,7 +46,7 @@ blog-academic/
 │   │                          how-i-can-help、now、404、rss.xml、sitemap、llms.txt
 │   └── styles/global.css      全部样式：三主题变量、marker、排版层级
 ├── public/                    robots.txt、images（雪花标识、文章封面 SVG）
-├── astro.config.mjs           site 地址 + CSS 内联配置
+├── astro.config.mjs           site 地址 + CSS/JS 外置缓存配置
 └── package.json               唯一依赖：astro
 ```
 
@@ -53,11 +54,26 @@ blog-academic/
 
 | 技术 | 体现 |
 |---|---|
-| Astro 5 | 内容集合管理文章，构建输出纯静态 HTML，`dist/` 约 900KB、30 页 |
-| 零框架 CSS | 原生 CSS 变量驱动三主题，`inlineStylesheets: 'always'` 单文件内联 |
-| 极小内联 JS | 主题切换、Ctrl+K 静态搜索、Aa 字体切换，无打包器、无第三方脚本 |
+| Astro 5 | 内容集合管理文章，构建输出纯静态 HTML，`dist/` 约 310KB、30 页 |
+| 零框架 CSS | 原生 CSS 变量驱动三主题，`inlineStylesheets: 'never'` 外置为 hashed 文件缓存 |
+| 极小 JS | 主题切换、Ctrl+K 静态搜索、Aa 字体切换，外置 hashed 文件，无第三方脚本 |
 | GitHub Actions + Pages | push `main` 自动构建部署，约 1 分钟上线，零成本免维护 |
 | 系统字体栈 | 衬线 / 无衬线 / 等宽全走系统字体，零 webfont 下载 |
+
+## 性能预算（2026-12-19 实测）
+
+| 指标 | 预算 | 实测 |
+|---|---|---|
+| 首页 HTML | ≤ 20KB | 13.3KB（gzip 4.3KB） |
+| 文章页 HTML | ≤ 20KB | 约 12.7–14.3KB（gzip 约 4.2KB） |
+| 全站 CSS（单文件，hashed 缓存） | ≤ 32KB | 24.2KB（gzip 5.7KB） |
+| 全站 JS（单文件，hashed 缓存） | ≤ 12KB | 7.6KB（gzip 2.8KB） |
+| 最大页 About（含内嵌头像） | ≤ 40KB | 27.7KB（gzip 16.3KB） |
+| 每页请求 | ≤ 4 | HTML + CSS + JS（+ manifest 按需） |
+| 第三方请求 / webfont | 0 | 0（系统字体栈） |
+
+缓存：GitHub Pages 不可控响应头，靠 hashed CSS/JS 文件名让浏览器长缓存、HTML 短缓存自动更新。
+**不做 service worker**：全站仅约 310KB、离线价值低；SW 有陈旧缓存风险，且当前 snapshot 推送无法删除已上线文件，SW 一旦出问题难以回滚——克制优先。
 
 ## 快速开始
 

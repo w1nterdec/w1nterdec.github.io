@@ -8,7 +8,7 @@ themes: ["devlog"]
 featured: true
 ---
 
-![hello, w1nter cover](/images/hello-w1nter/cover-v2.svg)
+<img src="/images/hello-w1nter/cover-v2.svg" alt="hello, w1nter cover" width="1200" height="630" />
 
 *HELLO, WORLD / 001*
 

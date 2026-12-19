@@ -1067,3 +1067,36 @@ body.search-locked { overflow: hidden; }
 /* Article-end cross-links to projects / GitHub / start-here */
 .article-crosslink { font-family: var(--sans); font-size: 15px; color: var(--muted); margin: 2rem 0 0; }
 .article-crosslink a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Print: articles should come out as clean black-on-white documents.
+   Hide all chrome/interactive UI, force the light palette whatever the
+   screen theme is, expand external link URLs (paper can't be clicked),
+   and keep headings with the text they introduce. */
+@media print {
+  @page { margin: 2cm; }
+  :root, html[data-theme="paper"], html[data-theme="dark"] {
+    --bg: #fff; --ink: #000; --body: #111; --muted: #444; --faint: #555;
+    --line: #ccc; --accent: #000; --quote: #333;
+    --code-bg: #f4f4f4; --pre-bg: #f7f7f7; --pre-line: #ddd;
+    --card-bg: #fff; --card-line: #ccc; --panel-bg: #fff;
+  }
+  body { background: #fff; color: #111; font-size: 12pt; }
+  .topbar, footer, .search-overlay, .read-progress, .subscribe-card,
+  .toc, .share-row, .prev-next, .back-link, .article-crosslink,
+  .skip-link, .code-copy, .heading-anchor, .wave,
+  .article > section { display: none !important; }
+  .wrap, .article-wrap, .article { max-width: none; width: auto; margin: 0; padding: 0; }
+  /* Marker highlights are screen ink; on paper use a plain underline. */
+  .hl, .site-name, a { background: none !important; box-shadow: none !important; }
+  .article-body a, .page-lead a, .intro a { color: #000; text-decoration: underline; }
+  .article-body a[href^="http"]::after,
+  .article-body a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.82em; color: #444; overflow-wrap: anywhere;
+  }
+  h1, h2, h3, h4 { break-after: avoid; color: #000; }
+  p, li { orphans: 3; widows: 3; }
+  pre, table, img, blockquote, .cite-box { break-inside: avoid; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .article-body table { display: table; width: 100%; }
+}
