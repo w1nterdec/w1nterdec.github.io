@@ -1,15 +1,74 @@
-# zhixing — 个人博客
+<div align="center">
 
-Astro 纯静态，GitHub Actions 构建部署到 GitHub Pages（w1nterdec.github.io）。
-克制低资源：零客户端 JS、系统字体栈、单文件 CSS 内联、无图片依赖。
-版式：单栏窄版心，自我介绍 + Latest / 精选 / Explore by theme / Projects 分节列表（借鉴 eugeneyan.com 结构）。
+# w1nterdec.github.io
 
-## 本地开发
+**zhixing 的个人博客 —— 零服务器、零追踪，克制地写**
+
+![Astro](https://img.shields.io/badge/Astro-5-FF5D01?logo=astro&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white) ![Static](https://img.shields.io/badge/100%25%20Static-2E7D32) ![No Trackers](https://img.shields.io/badge/Trackers-0-5aa9d6)
+
+纯静态 · 三主题 · Ctrl+K 搜索 · RSS · llms.txt
+
+[功能](#功能) · [目录结构](#目录结构) · [核心技术](#核心技术) · [快速开始](#快速开始) · [写文章](#写文章) · [部署](#部署) · [已知缺口](#已知缺口)
+
+</div>
+
+---
+
+信息与计算科学大三在读，业余做独立开发。这个博客写 LLM 应用、local-first 软件和个人 Agent，也记录项目踩坑。版式借鉴 eugeneyan.com 的克制单栏结构，身份层是自己的：**w1nter 冰蓝 marker**、雪花标识、一条 local-first 原则 —— 能留在设备上的，不上云；能静态生成的，不养服务器。
+
+> **零服务器。** 全站构建为纯静态文件，托管在 GitHub Pages，push 到 `main` 后 GitHub Actions 自动构建部署。没有数据库、没有评论系统、没有统计脚本，访客不被追踪。
+
+## 功能
+
+- **克制版式**：单栏窄版心（约 736px），衬线正文 + 无衬线标题 + 等宽元信息，系统字体栈，零 webfont 请求；单文件 CSS 内联进 HTML，零额外样式请求。
+- **冰蓝 marker**：链接高亮是近全字高、不规则边缘的荧光笔涂抹，Light / Paper / Dark 三主题分别校准；波浪分隔线、引用边框、favicon、搜索选中项同色系。
+- **三主题**：Light / Paper（奶油纸面）/ Dark（冷炭灰），选择存 localStorage，刷新不闪烁。
+- **Ctrl+K 搜索**：静态索引全站页面与文章，键盘上下选择、回车跳转；页脚有快捷键提示。
+- **字体切换**：文章页 Aa 按钮在 Serif / Sans / Mono 间切换正文字体。
+- **完整页面集**：Writing / Themes / Tag / Projects / About / Speaking / Start here / Subscribe / Readme / How I can help / Now，外加样式化 404。
+- **订阅与机器可读**：RSS（`/rss.xml`）、sitemap、robots.txt、`/llms.txt`（给 LLM 读的站点摘要）。
+- **文章页细节**：居中标题、粘性目录（TOC）、文末引用（BibTeX）/ 邮件分享 / 复制链接 / 继续阅读。
+- **极小 JS**：全站约 8KB 内联脚本（主题、搜索、字体切换），无第三方请求（About 头像外链 GitHub 头像图除外）。
+
+## 目录结构
+
+```
+blog-academic/
+├── src/
+│   ├── content/writing/       文章 Markdown（frontmatter 见「写文章」）
+│   ├── content.config.ts      内容集合 schema（title/date/tags/themes/…）
+│   ├── data/site.ts           全站单一数据源：项目、主题、联系方式、Now
+│   ├── layouts/Base.astro     页眉 / 页脚 / 主题 / Ctrl+K 搜索浮层
+│   ├── components/            SubscribeCard、TagCloud
+│   ├── pages/                 首页、writing、themes、tag、about、projects、
+│   │                          speaking、start-here、subscribe、readme、
+│   │                          how-i-can-help、now、404、rss.xml、sitemap、llms.txt
+│   └── styles/global.css      全部样式：三主题变量、marker、排版层级
+├── public/                    robots.txt、images（雪花标识、文章封面 SVG）
+├── astro.config.mjs           site 地址 + CSS 内联配置
+└── package.json               唯一依赖：astro
+```
+
+## 核心技术
+
+| 技术 | 体现 |
+|---|---|
+| Astro 5 | 内容集合管理文章，构建输出纯静态 HTML，`dist/` 约 900KB、30 页 |
+| 零框架 CSS | 原生 CSS 变量驱动三主题，`inlineStylesheets: 'always'` 单文件内联 |
+| 极小内联 JS | 主题切换、Ctrl+K 静态搜索、Aa 字体切换，无打包器、无第三方脚本 |
+| GitHub Actions + Pages | push `main` 自动构建部署，约 1 分钟上线，零成本免维护 |
+| 系统字体栈 | 衬线 / 无衬线 / 等宽全走系统字体，零 webfont 下载 |
+
+## 快速开始
 
 ```bash
 npm install
-npm run dev
+npm run dev       # 本地开发，http://localhost:4321
+npm run build     # 构建到 dist/
+npm run preview   # 本地预览构建产物
 ```
+
+环境：Node 22（与 Actions 一致）。唯一依赖是 `astro`，`npm install` 一次装完。
 
 ## 写文章
 
@@ -19,20 +78,29 @@ npm run dev
 ---
 title: "标题"
 date: 2026-12-19
-description: "一句话摘要（可选，进 RSS）"
-tags: ["随笔"]            # 可选，生成 /tags/<tag>/ 页
-themes: ["devlog"]       # llm / local-first / agent / devlog，见 src/data/site.ts
-featured: false          # true 进首页「精选」
-draft: false
+description: "一句话摘要（可选，进 RSS 与搜索索引）"
+tags: ["随笔"]              # 可选，生成 /tag/<tag>/ 页
+themes: ["devlog"]         # llm / local-first / agent / devlog，见 src/data/site.ts
+featured: false            # true 进首页精选
+draft: false               # true 不发布
 ---
 ```
 
-push 到 main 后 Actions 自动构建部署。仓库名须为 `w1nterdec.github.io`，
-且 Settings → Pages → Source 选 **GitHub Actions**。
+正文用普通 Markdown。项目、主题、Now 等站点数据改 `src/data/site.ts` 一处，全站同步。写完 push 到 `main`，Actions 自动部署。
 
-## TODO
+## 部署
 
-- [ ] 首页介绍补学校 / 专业（`src/pages/index.astro`）
-- [x] 页脚邮箱换真实地址（已从旧博客关于页迁入 `src/data/site.ts`）
-- [ ] FortressLife、OpenNutriTracker 二开换仓库直达链接（`src/pages/index.astro`）
-- [ ] `hello.md`（guimian 一文）扩写为完整正文；旧博客文章已迁入 `hello-w1nter.md`
+- 仓库名须为 `w1nterdec.github.io`，Settings → Pages → Source 选 **GitHub Actions**。
+- `.github/workflows/deploy.yml`：checkout → Node 22 → `npm ci && npm run build` → upload-pages-artifact → deploy-pages。
+- 注意：Muse GitHub App 无 Workflows 权限，workflow 文件的修改需在 GitHub 网页端手动编辑；普通内容推送不受影响。
+
+## 已知缺口
+
+- 文章还少（3 篇），Themes 里有 0 篇主题，Speaking 为空 —— 内容问题，不是代码问题。
+- 评论未启用：utterances 需安装 GitHub App 且引入第三方脚本，与零追踪原则冲突，暂不加。
+- 邮件订阅无服务商：Subscribe 页只提供 RSS + 邮箱联系，不做假表单。
+- 旧目录 `src/pages/tags/` 为历史遗留，需在网页端删除（snapshot 推送不能删文件）。
+
+## License
+
+代码供参考学习；文章内容版权归作者所有，转载请注明出处并链接原文。
