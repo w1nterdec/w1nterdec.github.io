@@ -1,23 +1,23 @@
 ---
-title: "给自己写了一个睡眠教练"
+title: "I built myself a sleep coach"
 date: 2026-12-18
-description: "为什么做 guimian，以及本地优先的设计取舍。"
+description: "Why I made guimian, and the local-first trade-offs behind it."
 tags: ["guimian", "CBT-I"]
 themes: ["local-first", "devlog"]
 featured: true
 ---
 
-失眠的人最怕的不是睡不着，而是躺在床上数时间。市面上的睡眠应用大多要注册账号、把数据传上云，而睡眠日记恰恰是最私人的数据之一。
+What people with insomnia fear most is not being unable to sleep — it is lying in bed counting the hours. Most sleep apps on the market demand an account and upload your data to the cloud, yet a sleep diary is about as personal as data gets.
 
-所以我给自己写了 [guimian](https://github.com/w1nterdec/guimian)：一个基于 CBT-I（失眠认知行为治疗）的本地优先应用。
+So I built [guimian](https://github.com/w1nterdec/guimian) for myself: a local-first app based on CBT-I (cognitive behavioral therapy for insomnia).
 
-## 先收紧，再放宽
+## Tighten first, then loosen
 
-CBT-I 的核心手段之一是睡眠限制：先把在床时间收紧到接近实际睡眠时长，让睡眠效率升回来，再逐步放宽窗口。
+One of CBT-I's core techniques is sleep restriction: first compress time in bed toward actual sleep duration so sleep efficiency recovers, then gradually widen the window.
 
-> 把睡眠当成可以训练的事，而不是靠意志力硬撑。
+> Treat sleep as something trainable, not something to force through willpower.
 
-核心逻辑只有几十行纯函数，可以离线跑、可以单测：
+The core logic is a few dozen lines of pure functions — it runs offline and is easy to unit-test:
 
 ```js
 function titrate(se, curMin, floorMin) {
@@ -27,4 +27,4 @@ function titrate(se, curMin, floorMin) {
 }
 ```
 
-数据全部存在手机本地，没有账号，没有服务器。这是我做工具的一贯取舍：**能本地的，就不要上云。**
+All data stays on the phone. No account, no server. This is my consistent trade-off when building tools: **if it can stay local, it doesn't go to the cloud.**

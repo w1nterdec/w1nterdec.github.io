@@ -1,4 +1,4 @@
-// 站点共享数据：项目、主题、联系方式（联系方式来自旧博客关于页）
+// Shared site data: projects, themes, contact (contact from the old blog's about page)
 export const contact = {
   github: 'https://github.com/w1nterdec',
   x: 'https://x.com/chencz08',
@@ -8,35 +8,65 @@ export const contact = {
 
 export const projects = [
   {
-    name: 'guimian 归眠',
+    name: 'guimian',
     url: 'https://github.com/w1nterdec/guimian',
-    desc: 'CBT-I 睡眠教练，本地优先的失眠认知行为治疗应用',
+    desc: 'A CBT-I sleep coach: local-first cognitive behavioral therapy for insomnia',
+    status: 'Actively iterating',
+    stack: 'Vanilla JS · Capacitor · Dexie (local storage)',
+    detail:
+      'A sleep coach I built for myself: sleep diary, sleep-restriction titration, ISI scale, and reminders. All data stays on the phone — no account, no server.',
   },
   {
     name: 'Lumen',
     url: 'https://github.com/w1nterdec/lumen',
-    desc: 'LLM 对话应用，个人 AI 后端与移动端探索',
+    desc: 'An LLM chat app: personal AI backend and mobile client',
+    status: 'Backend done, still polishing',
+    stack: 'FastAPI · React · Capacitor',
+    detail:
+      'A personal LLM chat app: a self-hosted backend that unifies model access, with a mobile client for everyday use. An exploration of keeping AI capability on infrastructure I control.',
   },
   {
     name: 'FortressLife',
-    // TODO: 换成仓库直达链接
+    // TODO: link directly to the repo
     url: 'https://github.com/w1nterdec',
-    desc: '离线优先的健康习惯养成，温和的游戏化打卡',
+    desc: 'Offline-first healthy habit building, gentle gamified check-ins',
+    status: 'In development',
+    stack: 'Offline-first · No account · No network requests',
+    detail:
+      'Healthy habits as a gentle game: one visible living thing that grows, instead of punitive check-ins. Fully offline; data never leaves the device.',
   },
   {
-    name: 'OpenNutriTracker 二开',
-    // TODO: fork 仓库建好后换链接
+    name: 'OpenNutriTracker fork',
+    // TODO: link to the fork once it exists
     url: 'https://github.com/w1nterdec',
-    desc: '纯本地食物库 + 多模态 AI 识别的营养分析（进行中）',
+    desc: 'Purely local food database + multimodal AI recognition for nutrition analysis (in progress)',
+    status: 'In progress',
+    stack: 'Flutter · Local food database · Multimodal recognition',
+    detail:
+      'A fork of the open-source tracker: a purely local food database, where multimodal AI only identifies dishes and never reports nutrition numbers — all nutrition math happens locally.',
   },
 ];
 
 export const themes = [
-  { slug: 'llm', name: 'LLM 应用', desc: '模型评估、微调与把 LLM 做成能用的产品' },
-  { slug: 'local-first', name: '本地优先软件', desc: '数据留在自己设备上，能本地的就不上云' },
-  { slug: 'agent', name: '个人 Agent', desc: '让 Agent 真正跑日程、日常与生活事务' },
-  { slug: 'devlog', name: '开发复盘', desc: '项目里踩过的坑、做过的取舍与学到的东西' },
+  { slug: 'llm', name: 'LLM applications', desc: 'Model evaluation, fine-tuning, and turning LLMs into usable products' },
+  { slug: 'local-first', name: 'Local-first software', desc: 'Data stays on your own device; if it can be local, it does not go to the cloud' },
+  { slug: 'agent', name: 'Personal agents', desc: 'Agents that actually run schedules, daily life, and real tasks' },
+  { slug: 'devlog', name: 'Devlog', desc: 'Pitfalls, trade-offs, and lessons from building projects' },
 ];
 
 export const themeName = (slug: string) =>
   themes.find((t) => t.slug === slug)?.name ?? slug;
+
+// Talks (none yet; structure reserved: { title, event, date, url?, desc? })
+export const talks: { title: string; event: string; date: string; url?: string; desc?: string }[] = [];
+
+// /now/ page (maintained by hand)
+export const now = {
+  updated: '2026-12-19',
+  items: [
+    { title: 'guimian', desc: 'Iterating on the CBT-I sleep coach; fixing reminder and scale details.' },
+    { title: 'OpenNutriTracker fork', desc: 'Landing the purely local food database and multimodal recognition design.' },
+    { title: 'This blog', desc: 'Migrated from the old site to pure static hosting: restrained, low-resource, zero JS. Slowly filling it with writing.' },
+    { title: 'Studying systematically', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
+  ],
+};

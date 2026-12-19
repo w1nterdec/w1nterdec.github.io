@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 
-// 手写 RSS，避免引入 @astrojs/rss 依赖
+// Hand-written RSS to avoid the @astrojs/rss dependency
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -26,8 +26,8 @@ export const GET: APIRoute = async ({ site }) => {
   <channel>
     <title>zhixing</title>
     <link>${base}/</link>
-    <description>zhixing 的项目与文章</description>
-    <language>zh-CN</language>
+    <description>Projects and writing by zhixing</description>
+    <language>en</language>
 ${items}
   </channel>
 </rss>

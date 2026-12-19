@@ -9,7 +9,7 @@ const writing = defineCollection({
     updated: z.coerce.date().optional(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
-    // 主题 slug，见 src/data/site.ts 的 themes
+    // theme slug; see themes in src/data/site.ts
     themes: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

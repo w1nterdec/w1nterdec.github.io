@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, talks } from '../data/site';
+---
+
+<Base title="Speaking — zhixing">
+  <h1 class="page-title">Speaking</h1>
+  {talks.length === 0 ? (
+    <div class="article-body">
+      <p>No public talks yet.</p>
+      <p>
+        For now I share through <a href="/writing/">writing</a> and
+        <a href="/projects/">open-source projects</a> — mostly LLM applications,
+        local-first software, and personal agents. If you are organizing a tech
+        talk, reading group, or course session, feel free to reach out:
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+    </div>
+  ) : (
+    <ul class="items">
+      {talks.map((t) => (
+        <li>
+          {t.url ? <a class="item-title" href={t.url}>{t.title}</a> : <span class="item-title">{t.title}</span>}
+          <span class="item-date">{t.date}</span>
+          <div class="item-desc">{t.event}{t.desc ? ` · ${t.desc}` : ''}</div>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

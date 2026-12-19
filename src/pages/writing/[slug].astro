@@ -23,17 +23,17 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     <h1>{post.data.title}</h1>
     <p class="article-meta">
       <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
-      {post.data.updated && <> · 更新于 {fmt(post.data.updated)}</>}
+      {post.data.updated && <> · updated {fmt(post.data.updated)}</>}
       {post.data.themes.map((t) => <> · <a href={`/themes/${t}/`}>{themeName(t)}</a></>)}
-      {post.data.tags.map((t) => <> · <a href={`/tags/${t}/`}>#{t}</a></>)}
+      {post.data.tags.map((t) => <> · <a href={`/tag/${t}/`}>#{t}</a></>)}
     </p>
     <div class="article-body">
       <Content />
     </div>
     <nav class="prev-next">
-      {older && <a href={`/writing/${older.id}/`}>← 上一篇：{older.data.title}</a>}
-      {newer && <a href={`/writing/${newer.id}/`}>下一篇：{newer.data.title} →</a>}
+      {older && <a href={`/writing/${older.id}/`}>← Older: {older.data.title}</a>}
+      {newer && <a href={`/writing/${newer.id}/`}>Newer: {newer.data.title} →</a>}
     </nav>
-    <a class="back-link" href="/writing/">← 全部文章</a>
+    <a class="back-link" href="/writing/">← All posts</a>
   </article>
 </Base>

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+
+<Base title="Readme — zhixing">
+  <h1 class="page-title">Readme</h1>
+  <div class="article-body">
+    <p>A short manual on how to work and communicate with me. {/* TODO: keep filling in real preferences */}</p>
+    <h2>Who I am</h2>
+    <p>
+      An indie developer and university student working on LLM applications,
+      local-first software, and personal agents. I build open-source tools in my
+      spare time, guided by a simple rule: if it can stay local, it doesn't go to
+      the cloud; if it can be restrained, it doesn't get bloated.
+    </p>
+    <h2>How to reach me</h2>
+    <ul>
+      <li>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a> (preferred for anything formal)</li>
+      <li>GitHub: <a href={contact.github}>w1nterdec</a> (open an issue for project questions)</li>
+      <li>X: <a href={contact.x}>{contact.xHandle}</a></li>
+    </ul>
+    <h2>Communication preferences</h2>
+    <ul>
+      <li>Chinese or English both work; be direct, no need for preamble.</li>
+      <li>Async first: put the background, goal, and constraints in one message; I will reply the same way.</li>
+      <li>{/* TODO: response time / meeting preferences */}As a student, my replies may not be instant; mark urgent mail in the subject line.</li>
+    </ul>
+    <h2>What I care about</h2>
+    <ul>
+      <li>Open source and local-first: data belongs to the user; tools should not lock people in.</li>
+      <li>Restraint: one less dependency where possible, no cloud where local will do.</li>
+      <li>Shipping things and maintaining them, not just talking about ideas.</li>
+    </ul>
+    <h2>Boundaries</h2>
+    <ul>
+      <li>{/* TODO */}I am a student with limited time; let's agree on scope and pace before starting anything.</li>
+    </ul>
+  </div>
+</Base>

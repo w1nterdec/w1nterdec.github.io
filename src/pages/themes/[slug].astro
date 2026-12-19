@@ -19,9 +19,9 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
 <Base title={`${theme.name} — zhixing`} description={theme.desc}>
   <h1 class="page-title">{theme.name}</h1>
-  <p class="page-lead">{theme.desc}。共 {posts.length} 篇。</p>
+  <p class="page-lead">{theme.desc}. {posts.length} posts.</p>
   {posts.length === 0 ? (
-    <p class="item-desc">这个主题下还没有文章，敬请期待。先看看<a href="/writing/">全部文章</a>。</p>
+    <p class="item-desc">Nothing here yet. Browse <a href="/writing/">all posts</a> in the meantime.</p>
   ) : (
     <ul class="items">
       {posts.map((post) => (

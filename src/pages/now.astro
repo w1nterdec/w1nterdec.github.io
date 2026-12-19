@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { now } from '../data/site';
+---
+
+<Base title="Now — zhixing">
+  <h1 class="page-title">Now</h1>
+  <p class="page-lead">What I am doing now · updated {now.updated}</p>
+  <ul class="items">
+    {now.items.map((i) => (
+      <li>
+        <span class="item-title">{i.title}</span>
+        <div class="item-desc">{i.desc}</div>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+
+<Base title="Subscribe — zhixing">
+  <h1 class="page-title">Subscribe</h1>
+  <div class="article-body">
+    <p>This blog has no email newsletter and does not track readers. Updates go out over RSS only:</p>
+    <ul>
+      <li>RSS feed: <a href="/rss.xml">https://w1nterdec.github.io/rss.xml</a></li>
+    </ul>
+    <p>
+      Paste that into any RSS reader (Feedly, Inoreader, NetNewsWire, and so on).
+      To talk directly, email me at
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>;
+      code updates are on <a href={contact.github}>GitHub</a>, and day-to-day
+      notes on <a href={contact.x}>X {contact.xHandle}</a>.
+    </p>
+  </div>
+</Base>

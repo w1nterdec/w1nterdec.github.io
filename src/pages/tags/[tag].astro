@@ -19,7 +19,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
 <Base title={`#${tag} — zhixing`}>
   <h1 class="page-title">#{tag}</h1>
-  <p class="page-lead">共 {posts.length} 篇。</p>
+  <p class="page-lead">{posts.length} posts.</p>
   <ul class="items">
     {posts.map((post) => (
       <li>

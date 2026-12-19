@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, contact } from '../data/site';
+---
+
+<Base title="Projects — zhixing">
+  <h1 class="page-title">Projects</h1>
+  <p class="page-lead">Small tools built in my spare time — mostly open source and local-first. Code lives on <a href={contact.github}>GitHub</a>.</p>
+  <ul class="items">
+    {projects.map((p) => (
+      <li>
+        <a class="item-title" href={p.url}>{p.name}</a>
+        <span class="item-date">{p.status}</span>
+        <div class="item-desc">{p.detail}</div>
+        <div class="item-tags">{p.stack}</div>
+      </li>
+    ))}
+  </ul>
+</Base>

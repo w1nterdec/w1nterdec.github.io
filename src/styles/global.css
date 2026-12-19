@@ -1,4 +1,4 @@
-/* 单栏极简 · 克制低资源：系统字体、黑白灰、深蓝链接、零图片零 JS */
+/* Single-column minimal: system fonts, grayscale, deep-blue links, zero images, zero JS */
 :root {
   --ink: #1a1a1a;
   --muted: #666;
@@ -31,7 +31,7 @@ a:hover { text-decoration: underline; }
   padding: 3.5rem 1.5rem 3rem;
 }
 
-/* 顶部：站名小字 + 导航 */
+/* section */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -46,7 +46,7 @@ a:hover { text-decoration: underline; }
 .topbar nav a { color: var(--muted); }
 .topbar nav a:hover { color: var(--link); }
 
-/* 首页大标题与介绍 */
+/* section */
 .intro h1 {
   font-family: var(--serif);
   font-size: 2.4rem;
@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; }
 }
 .intro p { margin: 0 0 1.1rem; color: #2b2b2b; }
 
-/* 分节：标题 + All → */
+/* section */
 section { margin-top: 3.2rem; }
 .section-head {
   display: flex;
@@ -71,14 +71,14 @@ section { margin-top: 3.2rem; }
 .section-head .all { font-size: 0.92rem; color: var(--muted); white-space: nowrap; }
 .section-head .all:hover { color: var(--link); }
 
-/* 列表项：标题链接 + 一句描述 */
+/* section */
 .items { list-style: none; margin: 0; padding: 0; }
 .items li { margin-bottom: 1.05rem; }
 .items .item-title { font-weight: 600; }
 .items .item-desc { color: var(--muted); }
 .items .item-date { color: var(--faint); font-size: 0.9rem; margin-left: 0.6rem; white-space: nowrap; }
 
-/* 页脚统计行 */
+/* section */
 .stats {
   margin-top: 3.5rem;
   padding-top: 1.2rem;
@@ -94,7 +94,7 @@ footer {
 }
 footer a { color: var(--muted); }
 
-/* 文章页 */
+/* section */
 .article h1 {
   font-family: var(--serif);
   font-size: 2rem;
@@ -146,7 +146,7 @@ footer a { color: var(--muted); }
   .intro h1 { font-size: 1.9rem; }
 }
 
-/* Writing 按年分组 / 主题标签 / 上下篇 */
+/* section */
 .page-lead { color: var(--muted); margin: -1.2rem 0 2rem; }
 .year-group { margin-top: 2.4rem; }
 .year-group .year {

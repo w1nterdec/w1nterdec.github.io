@@ -6,11 +6,11 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'zhixing — 独立开发者兼在校大学生，关注 LLM 应用、本地优先软件与个人 Agent。' } = Astro.props;
+const { title, description = 'zhixing — indie developer and university student, working on LLM applications, local-first software, and personal agents.' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,9 +26,9 @@ const { title, description = 'zhixing — 独立开发者兼在校大学生，�
         <nav>
           <a href="/writing/">Writing</a>
           <a href="/themes/">Themes</a>
-          <a href="/#projects">Projects</a>
+          <a href="/projects/">Projects</a>
+          <a href="/speaking/">Speaking</a>
           <a href="/about/">About</a>
-          <a href={contact.github}>GitHub</a>
           <a href="/rss.xml">RSS</a>
         </nav>
       </header>
@@ -36,6 +36,10 @@ const { title, description = 'zhixing — 独立开发者兼在校大学生，�
         <slot />
       </main>
       <footer>
+        <a href="/start-here/">Start here</a> · <a href="/subscribe/">Subscribe</a> ·
+        <a href="/readme/">Readme</a> · <a href="/now/">Now</a> ·
+        <a href="/how-i-can-help/">How I can help</a>
+        <br />
         <a href={`mailto:${contact.email}`}>Email</a> · <a href={contact.github}>GitHub</a> ·
         <a href={contact.x}>X {contact.xHandle}</a> · <a href="/rss.xml">RSS</a>
       </footer>

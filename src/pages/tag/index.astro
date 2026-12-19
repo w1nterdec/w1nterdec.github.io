@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft));
+const counts = new Map<string, number>();
+for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<Base title="Tags — zhixing">
+  <h1 class="page-title">Tags</h1>
+  <p class="page-lead">{tags.length} tags. You can also browse by <a href="/themes/">theme</a>.</p>
+  <ul class="items">
+    {tags.map(([tag, n]) => (
+      <li>
+        <a class="item-title" href={`/tag/${tag}/`}>#{tag}</a>
+        <span class="item-date">{n} posts</span>
+      </li>
+    ))}
+  </ul>
+</Base>
