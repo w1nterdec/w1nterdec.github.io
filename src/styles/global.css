@@ -1,0 +1,161 @@
+/* 学术主页型 · 克制低资源：系统字体、黑白灰、深蓝链接、零图片 */
+:root {
+  --ink: #1a1a1a;
+  --muted: #666;
+  --faint: #999;
+  --line: #ddd;
+  --link: #1a3a6b;
+  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  background: #fff;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 两栏布局：左窄栏 + 右主栏 */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 4rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 3rem;
+}
+
+/* 左栏 */
+.sidebar { border-right: 1px solid var(--line); padding-right: 2.5rem; }
+.sidebar h1 {
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  line-height: 1.1;
+}
+.sidebar h1 a { color: var(--ink); }
+.sidebar h1 a:hover { text-decoration: none; }
+.role { color: var(--muted); margin: 0 0 1.2rem; }
+.tagline { color: var(--muted); font-size: 0.95rem; margin: 0 0 2rem; }
+
+.contact { margin: 0 0 2.2rem; font-size: 0.95rem; }
+.contact div { display: flex; gap: 1rem; margin-bottom: 0.55rem; }
+.contact dt { font-weight: 700; min-width: 3.6rem; }
+.contact dd { margin: 0; }
+
+.sidebar h2 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+.interests { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: 0.95rem; }
+.interests li::before { content: "· "; }
+
+/* 右主栏 */
+main { min-width: 0; }
+main section { margin-bottom: 2.8rem; }
+main h2 {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+.about p { color: #333; margin: 0 0 0.8rem; }
+
+.project { margin-bottom: 1.4rem; }
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.project-name { font-weight: 700; font-size: 1.05rem; }
+.project-stack { color: var(--faint); font-size: 0.88rem; white-space: nowrap; }
+.project p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.writing-list { list-style: none; margin: 0; padding: 0; }
+.writing-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.writing-list a { color: var(--ink); }
+.writing-list a:hover { color: var(--link); }
+.writing-list time { color: var(--faint); font-size: 0.9rem; white-space: nowrap; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 2rem 2.5rem;
+  color: var(--faint);
+  font-size: 0.88rem;
+}
+
+/* 文章页 */
+.article { max-width: 680px; }
+.article h1 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.3;
+  margin: 0 0 0.6rem;
+}
+.article-meta { color: var(--faint); font-size: 0.9rem; margin-bottom: 2.2rem; }
+.article-body h2, .article-body h3 {
+  font-family: var(--serif);
+  border: none;
+  padding: 0;
+  margin: 2rem 0 0.8rem;
+}
+.article-body h2 { font-size: 1.35rem; }
+.article-body h3 { font-size: 1.15rem; }
+.article-body p { margin: 0 0 1.1rem; }
+.article-body img { max-width: 100%; }
+.article-body blockquote {
+  margin: 1.4rem 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.article-body code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f4f4f4;
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+.article-body pre {
+  background: #f7f7f7;
+  border: 1px solid #e8e8e8;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.article-body pre code { background: none; padding: 0; font-size: 0.86rem; }
+.back-link { display: inline-block; margin-top: 2.5rem; font-size: 0.95rem; }
+
+/* 移动端：左栏变顶栏 */
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding: 2.5rem 1.4rem 2rem;
+  }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 1.6rem; }
+  .sidebar h1 { font-size: 2.1rem; }
+  .project-head, .writing-list li { flex-wrap: wrap; }
+  footer { padding: 0 1.4rem 2rem; }
+}

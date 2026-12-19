@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const projects = [
+  {
+    name: 'guimian 归眠',
+    url: 'https://github.com/w1nterdec/guimian',
+    stack: 'JavaScript · Capacitor · PWA',
+    desc: 'CBT-I 睡眠教练，本地优先的失眠认知行为治疗应用',
+  },
+  {
+    name: 'Lumen',
+    url: 'https://github.com/w1nterdec/lumen',
+    stack: 'Python · FastAPI · React',
+    desc: '个人 AI 应用后端与移动端探索',
+  },
+  {
+    name: 'FortressLife',
+    // TODO: 换成仓库直达链接
+    url: 'https://github.com/w1nterdec',
+    stack: 'Python · 游戏化设计',
+    desc: '温和的健康打卡游戏，离线优先',
+  },
+  {
+    name: 'OpenNutriTracker 二开',
+    // TODO: fork 仓库建好后换链接
+    url: 'https://github.com/w1nterdec',
+    stack: 'Flutter · 进行中',
+    desc: '纯本地食物库 + 多模态 AI 识别记录的营养日记',
+  },
+];
+
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Base title="zhixing">
+  <section class="about">
+    <h2>About</h2>
+    <p>
+      我是 zhixing，一名大学生和独立开发者。课余做一些本地优先的小工具，记录开发过程、工具选型与学习笔记。这个站点用于陈列项目与文章。
+    </p>
+    {/* TODO: 学校 / 专业待补 */}
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    {projects.map((p) => (
+      <div class="project">
+        <div class="project-head">
+          <a class="project-name" href={p.url}>{p.name}</a>
+          <span class="project-stack">{p.stack}</span>
+        </div>
+        <p>{p.desc}</p>
+      </div>
+    ))}
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <ul class="writing-list">
+      {posts.map((post) => (
+        <li>
+          <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+          <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
