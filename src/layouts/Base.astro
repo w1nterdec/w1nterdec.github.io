@@ -60,7 +60,7 @@ const year = new Date().getFullYear();
     <meta name="author" content={identity.name} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#a5d6f2" />
+    <meta name="theme-color" id="theme-color" content="#a5d6f2" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={identity.name} />
     <meta property="og:title" content={title} />
@@ -84,15 +84,19 @@ const year = new Date().getFullYear();
       // Apply saved theme/font before first paint; fall back to OS preference.
       try {
         var t = localStorage.getItem('theme');
+        if (['light', 'paper', 'dark'].indexOf(t) === -1) t = null;
         if (!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
         if (t && t !== 'light') document.documentElement.dataset.theme = t;
+        var tc = document.getElementById('theme-color');
+        if (tc) tc.content = t === 'dark' ? '#22262b' : t === 'paper' ? '#f7f3e8' : '#a5d6f2';
         var f = localStorage.getItem('font');
-        if (f && f !== 'serif') document.documentElement.dataset.font = f;
+        if (['sans', 'mono'].indexOf(f) !== -1) document.documentElement.dataset.font = f;
       } catch (e) {}
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {reader && <div class="read-progress" id="read-progress" aria-hidden="true"></div>}
     <div class="wrap">
       <header class="topbar">
         <a class="site-name" href="/">zhixing</a>

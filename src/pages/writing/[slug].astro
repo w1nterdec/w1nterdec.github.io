@@ -9,13 +9,22 @@ export async function getStaticPaths() {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   return posts.map((post, i) => {
-    const related = posts.filter(
-      (p) =>
-        p.id !== post.id &&
-        p.id !== posts[i - 1]?.id &&
-        p.id !== posts[i + 1]?.id &&
-        p.data.themes.some((t) => post.data.themes.includes(t)),
-    );
+    // Rank by shared themes first (then recency); prev/next are excluded
+    // so "Keep reading" never duplicates the Older/Newer links below.
+    const related = posts
+      .filter(
+        (p) =>
+          p.id !== post.id &&
+          p.id !== posts[i - 1]?.id &&
+          p.id !== posts[i + 1]?.id,
+      )
+      .map((p) => ({
+        p,
+        shared: p.data.themes.filter((t) => post.data.themes.includes(t)).length,
+      }))
+      .filter(({ shared }) => shared > 0)
+      .sort((a, b) => b.shared - a.shared || b.p.data.date.valueOf() - a.p.data.date.valueOf())
+      .map(({ p }) => p);
     return {
       params: { slug: post.id },
       props: {
@@ -31,8 +40,12 @@ export async function getStaticPaths() {
 const { post, newer, older, related } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
-const minutes = Math.max(1, Math.round(words / 220));
+// Latin words at ~220/min; CJK characters at ~400/min (whitespace
+// splitting alone would call a long Chinese post a 1-minute read).
+const bodyText = post.body ?? '';
+const cjk = (bodyText.match(/[\u3400-\u9fff\uf900-\ufaff]/g) ?? []).length;
+const words = bodyText.replace(/[\u3400-\u9fff\uf900-\ufaff]/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 220 + cjk / 400));
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 const url = `https://w1nterdec.github.io/writing/${post.id}/`;
 const year = post.data.date.getFullYear();
@@ -84,6 +97,9 @@ const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=$
     <p class="article-meta">
       <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
       {' · '}{minutes} min read
+      {post.data.updated && fmt(post.data.updated) !== fmt(post.data.date) && (
+        <> · updated <time datetime={fmt(post.data.updated)}>{fmt(post.data.updated)}</time></>
+      )}
       {post.data.tags.map((t) => <> · <a href={`/tag/${t}/`}>#{t}</a></>)}
     </p>
     <div class="wave" aria-hidden="true"></div>

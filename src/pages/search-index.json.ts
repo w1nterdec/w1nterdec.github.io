@@ -15,6 +15,7 @@ export async function GET() {
       d: p.data.description ?? '',
       u: `/writing/${p.id}/`,
       k: 'post',
+      s: [...p.data.tags, ...p.data.themes].join(' '),
     })),
     ...projects.map((p) => ({ t: p.name, d: p.desc, u: p.url, k: 'project' })),
     ...themes.map((t) => ({ t: t.name, d: t.desc, u: `/themes/${t.slug}/`, k: 'theme' })),

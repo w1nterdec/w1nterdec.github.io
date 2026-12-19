@@ -12,8 +12,11 @@
   // Theme: light -> paper -> dark
   var themes = ['light', 'paper', 'dark'];
   var themeBtn = document.getElementById('theme-toggle');
+  var themeColors = { light: '#a5d6f2', paper: '#f7f3e8', dark: '#22262b' };
   function showTheme() {
     var cur = root.dataset.theme || 'light';
+    var tc = document.getElementById('theme-color');
+    if (tc) tc.content = themeColors[cur] || themeColors.light;
     var next = themes[(themes.indexOf(cur) + 1) % themes.length];
     themeBtn.setAttribute('aria-label', 'Theme: ' + cur + '. Switch to ' + next);
   }
@@ -23,6 +26,15 @@
     var next = themes[(themes.indexOf(cur) + 1) % themes.length];
     if (next === 'light') delete root.dataset.theme; else root.dataset.theme = next;
     store('theme', next);
+    showTheme();
+  });
+  // Until a theme is chosen explicitly, follow live OS changes too.
+  var osDark = matchMedia('(prefers-color-scheme: dark)');
+  if (osDark.addEventListener) osDark.addEventListener('change', function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (saved) return;
+    if (e.matches) root.dataset.theme = 'dark'; else delete root.dataset.theme;
     showTheme();
   });
 
@@ -48,15 +60,32 @@
   }
 
   // Copy-link buttons (article share row)
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) resolve(); else reject(new Error('copy'));
+      } catch (e) { reject(e); }
+      ta.remove();
+    });
+  }
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var done = function () {
-        var old = btn.textContent;
-        btn.textContent = 'Copied ✓';
+      var old = btn.textContent;
+      copyText(btn.dataset.copy).then(
+        function () { btn.textContent = 'Copied ✓'; },
+        function () { btn.textContent = 'Copy failed'; }
+      ).then(function () {
         setTimeout(function () { btn.textContent = old; }, 1600);
-      };
-      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, done);
-      else done();
+      });
     });
   });
 
@@ -103,22 +132,54 @@
       return;
     }
     var q = input.value.trim().toLowerCase();
-    results = searchIndex.filter(function (it) {
-      return !q || (it.t + ' ' + it.d + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
-    }).slice(0, 12);
+    var tokens = q ? q.split(/\s+/) : [];
+    results = searchIndex.map(function (it, order) {
+      var title = it.t.toLowerCase();
+      var hay = (it.t + ' ' + it.d + ' ' + it.k + ' ' + (it.s || '')).toLowerCase();
+      var score = 0;
+      for (var i = 0; i < tokens.length; i++) {
+        if (hay.indexOf(tokens[i]) === -1) return null;
+        if (title === tokens[i]) score += 8;
+        else if (title.indexOf(tokens[i]) === 0) score += 5;
+        else if (title.indexOf(tokens[i]) !== -1) score += 3;
+        else score += 1;
+      }
+      return { it: it, score: score, order: order };
+    }).filter(Boolean)
+      .sort(function (a, b) { return b.score - a.score || a.order - b.order; })
+      .slice(0, 12)
+      .map(function (r) { return r.it; });
     sel = 0;
     list.innerHTML = results.map(function (it, i) {
       return '<li id="search-result-' + i + '" role="option" aria-selected="' + (i === sel) + '"' + (i === sel ? ' class="selected"' : '') + '><a href="' + it.u + '" tabindex="-1">' +
         '<span class="r-main"><span class="r-title"></span><span class="r-desc"></span></span>' +
         '<span class="r-type">' + it.k + '</span></a></li>';
     }).join('');
-    // Fill text via textContent to avoid HTML injection from titles.
+    // Fill via text nodes (no HTML injection); wrap token matches in <mark>.
+    var fill = function (el, text) {
+      if (!tokens.length) { el.textContent = text; return; }
+      var lower = text.toLowerCase();
+      var pos = 0;
+      while (pos < text.length) {
+        var next = -1, len = 0;
+        tokens.forEach(function (tok) {
+          var at = lower.indexOf(tok, pos);
+          if (at !== -1 && (next === -1 || at < next)) { next = at; len = tok.length; }
+        });
+        if (next === -1) { el.appendChild(document.createTextNode(text.slice(pos))); break; }
+        if (next > pos) el.appendChild(document.createTextNode(text.slice(pos, next)));
+        var mark = document.createElement('mark');
+        mark.textContent = text.slice(next, next + len);
+        el.appendChild(mark);
+        pos = next + len;
+      }
+    };
     list.querySelectorAll('li').forEach(function (li, i) {
-      li.querySelector('.r-title').textContent = results[i].t;
-      li.querySelector('.r-desc').textContent = results[i].d;
+      fill(li.querySelector('.r-title'), results[i].t);
+      fill(li.querySelector('.r-desc'), results[i].d);
       li.addEventListener('mouseenter', function () { select(i); });
     });
-    empty.textContent = 'No results. Try another keyword.';
+    empty.textContent = q ? 'No results for \u201c' + input.value.trim() + '\u201d. Try fewer or different keywords.' : 'No results. Try another keyword.';
     empty.hidden = results.length > 0;
     input.setAttribute('aria-expanded', results.length > 0 ? 'true' : 'false');
     if (results.length) input.setAttribute('aria-activedescendant', 'search-result-' + sel);
@@ -139,6 +200,7 @@
   function open() {
     lastFocused = document.activeElement;
     overlay.hidden = false;
+    document.body.classList.add('search-locked');
     searchBtn.setAttribute('aria-expanded', 'true');
     input.value = '';
     loadIndex();
@@ -147,6 +209,7 @@
   }
   function close() {
     overlay.hidden = true;
+    document.body.classList.remove('search-locked');
     searchBtn.setAttribute('aria-expanded', 'false');
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
@@ -168,9 +231,90 @@
     } else if (!overlay.hidden) {
       if (e.key === 'Escape') close();
       else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
-      else if (e.key === 'Enter' && results[sel]) location.href = results[sel].u;
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (results.length) select((sel + 1) % results.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (results.length) select((sel - 1 + results.length) % results.length); }
+      // isComposing: Enter confirming an IME candidate must not navigate.
+      else if (e.key === 'Enter' && !e.isComposing && results[sel]) location.href = results[sel].u;
     }
   });
+  // --- Article reading enhancements (no-ops on non-article pages) ---
+  var articleBody = document.querySelector('.article-body');
+
+  // Heading permalinks
+  if (articleBody) articleBody.querySelectorAll('h2[id], h3[id], h4[id]').forEach(function (h) {
+    var a = document.createElement('a');
+    a.className = 'heading-anchor';
+    a.href = '#' + h.id;
+    a.textContent = '#';
+    a.setAttribute('aria-label', 'Link to section: ' + h.textContent);
+    h.appendChild(a);
+  });
+
+  // Code blocks: language label + copy button
+  if (articleBody) articleBody.querySelectorAll('pre').forEach(function (pre) {
+    var wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var bar = document.createElement('div');
+    bar.className = 'code-bar';
+    var lang = document.createElement('span');
+    lang.textContent = pre.dataset.language || '';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.addEventListener('click', function () {
+      copyText(pre.textContent.replace(/\n$/, '')).then(
+        function () { btn.textContent = 'Copied \u2713'; },
+        function () { btn.textContent = 'Copy failed'; }
+      ).then(function () {
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    });
+    bar.appendChild(lang);
+    bar.appendChild(btn);
+    wrap.appendChild(bar);
+  });
+
+  // TOC active section
+  var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var tocObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (a) {
+          a.classList.toggle('active', a === byId[entry.target.id]);
+          if (a === byId[entry.target.id]) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var h = document.getElementById(id);
+      if (h) tocObserver.observe(h);
+    });
+  }
+
+  // Reading progress bar (article pages render #read-progress)
+  var progress = document.getElementById('read-progress');
+  if (progress && articleBody) {
+    var ticking = false;
+    var updateProgress = function () {
+      ticking = false;
+      var rect = articleBody.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      var done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      progress.style.width = (done * 100).toFixed(2) + '%';
+    };
+    var queueProgress = function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
+    };
+    addEventListener('scroll', queueProgress, { passive: true });
+    addEventListener('resize', queueProgress);
+    updateProgress();
+  }
 })();
