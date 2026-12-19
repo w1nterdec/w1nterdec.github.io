@@ -42,7 +42,7 @@ const bibtex = `@misc{zhixing${year}${post.id.replace(/-/g, '')},
   url    = {${url}}
 }`;
 const plainCite = `zhixing. "${post.data.title}." ${fmt(post.data.date)}. ${url}`;
-const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(url)}`;
+const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=${encodeURIComponent(url)}`;
 ---
 
 <Base title={`${post.data.title} — zhixing`} description={post.data.description} reader>
@@ -73,7 +73,7 @@ const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.data.ti
       <div class="section-head"><h2>Cite this post</h2></div>
       <div class="cite-box">{plainCite}{'\n\n'}{bibtex}</div>
       <div class="share-row">
-        <a href={shareX} target="_blank" rel="noopener">Share on X</a>
+        <a href={shareMail}>Share by email</a>
         <button type="button" data-copy={url}>Copy link</button>
         <button type="button" data-copy={bibtex}>Copy BibTeX</button>
       </div>

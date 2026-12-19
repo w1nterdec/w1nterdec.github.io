@@ -1,8 +1,6 @@
 // Shared site data: projects, themes, contact (contact from the old blog's about page)
 export const contact = {
   github: 'https://github.com/w1nterdec',
-  x: 'https://x.com/chencz08',
-  xHandle: '@chencz08',
   email: 'zhixing0810cz@gmail.com',
 };
 

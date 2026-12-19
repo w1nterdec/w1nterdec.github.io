@@ -7,12 +7,11 @@ import { contact, experience, footprints, principles } from '../data/site';
   <h1 class="page-title">About</h1>
   <div class="about-grid">
     <aside class="about-side">
-      <img class="avatar" src="/images/w1nter-mark.svg" alt="w1nter mark" width="120" height="120" />
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/187599463?v=4" alt="zhixing" width="120" height="120" />
       <p class="side-name">zhixing</p>
-      <p class="side-role">indie developer<br />university student<br />Wuhan, China<br />on GitHub since 2024-11</p>
+      <p class="side-role">indie developer<br />Information and Computing Science, junior year<br />Wuhan, China<br />on GitHub since 2024-11</p>
       <div class="side-links">
         <a href={contact.github}>GitHub</a>
-        <a href={contact.x}>X {contact.xHandle}</a>
         <a href={`mailto:${contact.email}`}>Email</a>
         <a href="/rss.xml">RSS</a>
       </div>
@@ -31,16 +30,19 @@ import { contact, experience, footprints, principles } from '../data/site';
     </aside>
     <div>
       <div class="article-body">
-        <p>Hi, I'm <strong>zhixing</strong> (w1nter), an indie developer and university student.</p>
+        <p>Hi, I'm <strong>zhixing</strong> (w1nter) — a junior studying Information
+          and Computing Science in Wuhan, and an indie developer the rest of the time.</p>
         <p><em>Attention Is All You Need.</em></p>
-        {/* TODO: school / major to be added; do not invent */}
         <p>
-          I work on LLM applications, local-first software, and personal agents, and
-          build small tools in my spare time: guimian, a CBT-I sleep coach I wrote for
-          myself; Lumen, an LLM chat app; and FortressLife, an offline-first habit
-          builder. My rule of thumb: if it can stay local, it doesn't go to the cloud;
-          if it can be restrained, it doesn't get bloated. This blog follows the same
-          rule — pure static Astro, a few KB of JS, no tracking.
+          Most of what I build starts as a tool for myself: guimian, a CBT-I sleep
+          coach that keeps my sleep diary on my phone; Lumen, a local-first personal
+          agent; FortressLife, an offline habit builder with no account and no
+          network permission; and techrag-lab, where I study LLM fine-tuning, RAG,
+          and evaluation hands-on. The thread through all of it is local-first:
+          data stays on the device, offline is the default, and software should be
+          small enough to understand. Like winter, I prefer things quiet, spare,
+          and built to last the cold — this blog included: pure static Astro,
+          a few KB of JS, zero tracking.
         </p>
       </div>
 

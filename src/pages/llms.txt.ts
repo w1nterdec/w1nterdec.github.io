@@ -33,7 +33,6 @@ export async function GET() {
     '## Contact',
     '',
     `- GitHub: ${contact.github}`,
-    `- X: ${contact.x}`,
     `- Email: ${contact.email}`,
     `- RSS: ${site}/rss.xml`,
     '',
@@ -42,3 +41,4 @@ export async function GET() {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }
+
