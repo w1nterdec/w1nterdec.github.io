@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { projects, themes, contact } from '../data/site';
+import { projects, themes, contact, talks } from '../data/site';
 import SubscribeCard from '../components/SubscribeCard.astro';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -80,6 +80,27 @@ const featured = posts.filter((p) => p.data.featured).slice(0, 5);
   </section>
   </div>
 
+  <div class="two-col">
+  <section id="talks">
+    <div class="section-head">
+      <h2>Featured talks</h2>
+      <a class="all" href="/speaking/">All →</a>
+    </div>
+    <ul class="items">
+      {talks.length === 0 ? (
+        <li>
+          <a class="item-title" href="/speaking/">No public talks yet</a>
+          <div class="item-desc">Writing is the talk track for now — invitations welcome.</div>
+        </li>
+      ) : talks.slice(0, 4).map((t) => (
+        <li>
+          {t.url ? <a class="item-title" href={t.url}>{t.title}</a> : <span class="item-title">{t.title}</span>}
+          <div class="item-desc">{t.event}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section id="projects">
     <div class="section-head">
       <h2>Projects</h2>
@@ -94,6 +115,7 @@ const featured = posts.filter((p) => p.data.featured).slice(0, 5);
       ))}
     </ul>
   </section>
+  </div>
 
   <SubscribeCard />
 </Base>
