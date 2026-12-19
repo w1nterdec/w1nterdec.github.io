@@ -1,32 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
 
+// Legacy route: /tags/<tag>/ duplicates /tag/<tag>/. Snapshot pushes cannot
+// delete remote files, so this page now redirects to the canonical route.
 export async function getStaticPaths() {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = (await getCollection('writing', ({ data }) => !data.draft));
   const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({
-    params: { tag },
-    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
-  }));
+  return tags.map((tag) => ({ params: { tag }, props: { tag } }));
 }
 
-const { tag, posts } = Astro.props;
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const { tag } = Astro.props;
+const target = `/tag/${tag}/`;
 ---
 
-<Base title={`#${tag} — zhixing`}>
-  <h1 class="page-title">#{tag}</h1>
-  <p class="page-lead">{posts.length} posts.</p>
-  <ul class="items">
-    {posts.map((post) => (
-      <li>
-        <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-        <span class="item-date">{fmt(post.data.date)}</span>
-        {post.data.description && <div class="item-desc">{post.data.description}</div>}
-      </li>
-    ))}
-  </ul>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+  </head>
+  <body>
+    <p>This page has moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>
