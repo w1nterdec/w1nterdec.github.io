@@ -8,7 +8,7 @@ import { avatarDataUri } from '../data/avatar';
   <h1 class="page-title">About</h1>
   <div class="about-grid">
     <aside class="about-side">
-      <img class="avatar" src={avatarDataUri} alt="zhixing" width="180" height="180" />
+      <img class="avatar" src={avatarDataUri} alt="Portrait of zhixing" width="180" height="180" />
       <p class="side-name">zhixing</p>
       <p class="side-role">indie developer<br />Information and Computing Science, junior year<br />Wuhan, China<br />on GitHub since 2024-11</p>
       <div class="side-links">
@@ -17,13 +17,13 @@ import { avatarDataUri } from '../data/avatar';
         <a href="/rss.xml">RSS</a>
       </div>
       <div class="side-block">
-        <h3>Footprints</h3>
+        <h2>Footprints</h2>
         <ul class="footprints">
           {footprints.map((city) => <li>{city}</li>)}
         </ul>
       </div>
       <div class="side-block">
-        <h3>Local-first</h3>
+        <h2>Local-first</h2>
         <p class="side-principles">
           {principles.map((pr) => pr.title).join('. ')}.
         </p>

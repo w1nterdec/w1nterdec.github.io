@@ -48,14 +48,14 @@ const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=$
 <Base title={`${post.data.title} — zhixing`} description={post.data.description} reader>
   <div class="article-wrap">
   {toc.length > 1 && (
-    <aside class="toc">
+    <nav class="toc" aria-label="Table of contents">
       <div class="toc-inner">
         <div class="toc-title">CONTENTS</div>
         {toc.map((h) => (
           <a href={`#${h.slug}`} class={h.depth === 3 ? 'depth-3' : undefined}>{h.text}</a>
         ))}
       </div>
-    </aside>
+    </nav>
   )}
   <article class="article">
     <h1>{post.data.title}</h1>
@@ -95,7 +95,7 @@ const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=$
             ))}
           </ul>
         )}
-        <nav class="prev-next">
+        <nav class="prev-next" aria-label="Post navigation">
           {older && <a href={`/writing/${older.id}/`}>← Older: {older.data.title}</a>}
           {newer && <a href={`/writing/${newer.id}/`}>Newer: {newer.data.title} →</a>}
         </nav>

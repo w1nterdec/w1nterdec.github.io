@@ -12,11 +12,11 @@ for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t)
 const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<div class="tag-cloud">
-  <a href="/writing/" class={current === 'all' ? 'current' : undefined}>#all</a>
+<nav class="tag-cloud" aria-label="Filter by tag">
+  <a href="/writing/" class={current === 'all' ? 'current' : undefined} aria-current={current === 'all' ? 'page' : undefined}>#all</a>
   {tags.map(([tag, n]) => (
-    <a href={`/tag/${tag}/`} class={current === tag ? 'current' : undefined}>
+    <a href={`/tag/${tag}/`} class={current === tag ? 'current' : undefined} aria-current={current === tag ? 'page' : undefined}>
       #{tag} <span class="count">{n}</span>
     </a>
   ))}
-</div>
+</nav>

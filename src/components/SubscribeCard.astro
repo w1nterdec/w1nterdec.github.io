@@ -5,7 +5,7 @@ const { hideTitle = false } = Astro.props;
 ---
 
 {/* No email service, so no fake form: RSS + email, stated honestly. */}
-<aside class="subscribe-card">
+<aside class="subscribe-card" aria-label="Subscribe">
   {!hideTitle && <h2>Subscribe</h2>}
   <p>
     No newsletter, no tracking, no account. New posts go out over RSS only —
