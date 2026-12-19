@@ -9,9 +9,16 @@ import { now } from '../data/site';
   <ul class="items">
     {now.items.map((i) => (
       <li>
-        <span class="item-title">{i.title}</span>
+        <a class="item-title" href={i.url}>{i.title}</a>
         <div class="item-desc">{i.desc}</div>
       </li>
     ))}
   </ul>
+  <div class="article-body">
+    <p>
+      Next steps if you are new here: <a href="/start-here/">start here</a> for the
+      guided tour, <a href="/projects/">projects</a> for the work itself, or
+      <a href="/subscribe/">subscribe via RSS</a> to follow along.
+    </p>
+  </div>
 </Base>

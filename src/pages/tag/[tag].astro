@@ -21,7 +21,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 <Base title={`#${tag} — zhixing`} description={`Posts tagged #${tag} on zhixing's blog — writing on local-first software, personal agents, and building small tools that stay on your device.`}>
   <h1 class="page-title">#{tag}</h1>
   <TagCloud current={tag} />
-  <p class="page-lead">{posts.length} posts tagged #{tag}</p>
+  <p class="page-lead">{posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged #{tag} · <a href="/tag/">all tags</a> · <a href="/themes/">browse by theme</a></p>
   <ul class="items">
     {posts.map((post) => (
       <li>

@@ -152,10 +152,10 @@ export const pages = [
 export const now = {
   updated: '2026-12-19',
   items: [
-    { title: 'guimian', desc: 'Iterating on the CBT-I sleep coach; fixing reminder and scale details.' },
-    { title: 'OpenNutriTracker fork', desc: 'Landing the purely local food database and multimodal recognition design.' },
-    { title: 'This blog', desc: 'Migrated from the old site to pure static hosting: restrained and low-resource, with just a few KB of JS. Slowly filling it with writing.' },
-    { title: 'Studying systematically', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
+    { title: 'guimian', url: 'https://github.com/w1nterdec/guimian', desc: 'Iterating on the CBT-I sleep coach; fixing reminder and scale details.' },
+    { title: 'OpenNutriTracker fork', url: '/projects/', desc: 'Landing the purely local food database and multimodal recognition design.' },
+    { title: 'This blog', url: '/writing/blog-history/', desc: 'Migrated from the old site to pure static hosting: restrained and low-resource, with just a few KB of JS. Slowly filling it with writing.' },
+    { title: 'Studying systematically', url: '/themes/llm/', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
   ],
 };
 

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import { contact, projects, pages, themes, identity } from '../data/site';
+import { contact, projects, identity } from '../data/site';
 
 interface Props {
   title: string;
@@ -33,24 +33,21 @@ const nav = [
 ];
 const isCurrent = (href: string) =>
   href !== '/rss.xml' && (path === href || path.startsWith(href));
+const moreLinks = [
+  { href: '/start-here/', label: 'Start here' },
+  { href: '/tag/', label: 'Tags' },
+  { href: '/subscribe/', label: 'Subscribe' },
+  { href: '/speaking/', label: 'Speaking' },
+  { href: '/readme/', label: 'Readme' },
+  { href: '/now/', label: 'Now' },
+  { href: '/how-i-can-help/', label: 'How I can help' },
+];
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const year = new Date().getFullYear();
 
-// Static search index for the Ctrl+K overlay, built at build time.
-const searchIndex = [
-  ...posts.map((p) => ({
-    t: p.data.title,
-    d: p.data.description ?? '',
-    u: `/writing/${p.id}/`,
-    k: 'post',
-  })),
-  ...projects.map((p) => ({ t: p.name, d: p.desc, u: p.url, k: 'project' })),
-  ...themes.map((t) => ({ t: t.name, d: t.desc, u: `/themes/${t.slug}/`, k: 'theme' })),
-  ...pages.map((p) => ({ t: p.title, d: p.desc, u: p.url, k: 'page' })),
-];
 ---
 
 <!doctype html>
@@ -130,12 +127,9 @@ const searchIndex = [
           <strong>{posts.length}</strong> {posts.length === 1 ? 'post' : 'posts'}<span class="sep">·</span><strong>{projects.length}</strong> {projects.length === 1 ? 'project' : 'projects'}<span class="sep">·</span><strong>0</strong> servers<span class="sep">·</span><strong>0</strong> trackers
         </p>
         <nav class="footer-row" aria-label="More pages">
-          <a href="/start-here/">Start here</a>
-          <a href="/subscribe/">Subscribe</a>
-          <a href="/speaking/">Speaking</a>
-          <a href="/readme/">Readme</a>
-          <a href="/now/">Now</a>
-          <a href="/how-i-can-help/">How I can help</a>
+          {moreLinks.map((item) => (
+            <a href={item.href} class={path === item.href ? 'current' : undefined} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          ))}
         </nav>
         <nav class="footer-row" aria-label="Contact">
           <a href={`mailto:${contact.email}`}>Email</a>
@@ -163,134 +157,8 @@ const searchIndex = [
       </div>
     </div>
 
-    <script is:inline define:vars={{ searchIndex }}>
-      (function () {
-        var root = document.documentElement;
-        function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
-        // Theme: light -> paper -> dark
-        var themes = ['light', 'paper', 'dark'];
-        var themeBtn = document.getElementById('theme-toggle');
-        function showTheme() {
-          var cur = root.dataset.theme || 'light';
-          var next = themes[(themes.indexOf(cur) + 1) % themes.length];
-          themeBtn.setAttribute('aria-label', 'Theme: ' + cur + '. Switch to ' + next);
-        }
-        showTheme();
-        themeBtn.addEventListener('click', function () {
-          var cur = root.dataset.theme || 'light';
-          var next = themes[(themes.indexOf(cur) + 1) % themes.length];
-          if (next === 'light') delete root.dataset.theme; else root.dataset.theme = next;
-          store('theme', next);
-          showTheme();
-        });
-
-        // Reading font: serif -> sans -> mono (article pages only)
-        var fontBtn = document.getElementById('font-toggle');
-        if (fontBtn) {
-          var fonts = ['serif', 'sans', 'mono'];
-          var label = document.getElementById('font-name');
-          var show = function () {
-            var f = root.dataset.font || 'serif';
-            label.textContent = f.charAt(0).toUpperCase() + f.slice(1);
-            var next = fonts[(fonts.indexOf(f) + 1) % fonts.length];
-            fontBtn.setAttribute('aria-label', 'Reading font: ' + f + '. Switch to ' + next);
-          };
-          show();
-          fontBtn.addEventListener('click', function () {
-            var cur = root.dataset.font || 'serif';
-            var next = fonts[(fonts.indexOf(cur) + 1) % fonts.length];
-            if (next === 'serif') delete root.dataset.font; else root.dataset.font = next;
-            store('font', next);
-            show();
-          });
-        }
-
-        // Copy-link buttons (article share row)
-        document.querySelectorAll('[data-copy]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var done = function () {
-              var old = btn.textContent;
-              btn.textContent = 'Copied ✓';
-              setTimeout(function () { btn.textContent = old; }, 1600);
-            };
-            if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, done);
-            else done();
-          });
-        });
-
-        // Ctrl+K search overlay over the static index
-        var overlay = document.getElementById('search-overlay');
-        var input = document.getElementById('search-input');
-        var list = document.getElementById('search-results');
-        var empty = document.getElementById('search-empty');
-        var results = [];
-        var sel = 0;
-
-        function render() {
-          var q = input.value.trim().toLowerCase();
-          results = searchIndex.filter(function (it) {
-            return !q || (it.t + ' ' + it.d + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
-          }).slice(0, 12);
-          sel = 0;
-          list.innerHTML = results.map(function (it, i) {
-            return '<li id="search-result-' + i + '" role="option" aria-selected="' + (i === sel) + '"' + (i === sel ? ' class="selected"' : '') + '><a href="' + it.u + '" tabindex="-1">' +
-              '<span class="r-main"><span class="r-title"></span><span class="r-desc"></span></span>' +
-              '<span class="r-type">' + it.k + '</span></a></li>';
-          }).join('');
-          // Fill text via textContent to avoid HTML injection from titles.
-          list.querySelectorAll('li').forEach(function (li, i) {
-            li.querySelector('.r-title').textContent = results[i].t;
-            li.querySelector('.r-desc').textContent = results[i].d;
-            li.addEventListener('mouseenter', function () { select(i); });
-          });
-          empty.hidden = results.length > 0;
-          input.setAttribute('aria-expanded', results.length > 0 ? 'true' : 'false');
-          if (results.length) input.setAttribute('aria-activedescendant', 'search-result-' + sel);
-          else input.removeAttribute('aria-activedescendant');
-        }
-        function select(i) {
-          sel = Math.max(0, Math.min(i, results.length - 1));
-          list.querySelectorAll('li').forEach(function (li, j) {
-            li.classList.toggle('selected', j === sel);
-            li.setAttribute('aria-selected', j === sel ? 'true' : 'false');
-          });
-          if (results.length) input.setAttribute('aria-activedescendant', 'search-result-' + sel);
-          var el = list.children[sel];
-          if (el) el.scrollIntoView({ block: 'nearest' });
-        }
-        var searchBtn = document.getElementById('search-open');
-        var lastFocused = null;
-        function open() {
-          lastFocused = document.activeElement;
-          overlay.hidden = false;
-          searchBtn.setAttribute('aria-expanded', 'true');
-          input.value = '';
-          render();
-          input.focus();
-        }
-        function close() {
-          overlay.hidden = true;
-          searchBtn.setAttribute('aria-expanded', 'false');
-          if (lastFocused && lastFocused.focus) lastFocused.focus();
-        }
-
-        searchBtn.addEventListener('click', open);
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-        input.addEventListener('input', render);
-        document.addEventListener('keydown', function (e) {
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            overlay.hidden ? open() : close();
-          } else if (!overlay.hidden) {
-            if (e.key === 'Escape') close();
-            else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
-            else if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
-            else if (e.key === 'Enter' && results[sel]) location.href = results[sel].u;
-          }
-        });
-      })();
+    <script>
+      import '../scripts/site.js';
     </script>
   </body>
 </html>

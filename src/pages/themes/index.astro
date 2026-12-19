@@ -3,19 +3,35 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { themes } from '../../data/site';
 
-const posts = await getCollection('writing', ({ data }) => !data.draft);
-const count = (slug: string) => posts.filter((p) => p.data.themes.includes(slug)).length;
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const inTheme = (slug: string) => posts.filter((p) => p.data.themes.includes(slug));
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="Themes — zhixing" description="Explore zhixing's writing by theme: LLM applications, local-first software, personal agents, and devlogs from building in the open.">
   <h1 class="page-title">Explore by theme</h1>
+  <p class="page-lead">
+    The four threads this blog is building toward — {posts.length} {posts.length === 1 ? 'post' : 'posts'} so far.
+    Prefer finer-grained labels? Browse by <a href="/tag/">tag</a> instead.
+  </p>
   <ul class="items">
-    {themes.map((t) => (
-      <li class={count(t.slug) === 0 ? 'empty' : undefined}>
-        <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
-        <span class="item-date">{count(t.slug)} {count(t.slug) === 1 ? 'post' : 'posts'}</span>
-        <div class="item-desc">{t.desc}</div>
-      </li>
-    ))}
+    {themes.map((t) => {
+      const list = inTheme(t.slug);
+      const latest = list[0];
+      return (
+        <li class={list.length === 0 ? 'empty' : undefined}>
+          <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
+          <span class="item-date">{list.length === 0 ? 'no posts yet' : `${list.length} ${list.length === 1 ? 'post' : 'posts'}`}</span>
+          <div class="item-desc">{t.desc}</div>
+          {latest && (
+            <div class="item-tags">
+              Latest: <a href={`/writing/${latest.id}/`}>{latest.data.title}</a> {fmt(latest.data.date)}
+            </div>
+          )}
+        </li>
+      );
+    })}
   </ul>
 </Base>

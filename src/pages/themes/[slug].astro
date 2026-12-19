@@ -19,9 +19,17 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 
 <Base title={`${theme.name} — zhixing`} description={`${theme.desc} Posts by zhixing on ${theme.name.toLowerCase()}, part of building toward a local-first personal agent.`}>
   <h1 class="page-title">{theme.name}</h1>
-  <p class="page-lead">{theme.desc}. {posts.length} posts.</p>
+  <p class="page-lead">
+    {theme.desc.replace(/\.$/, '')}. {posts.length === 0 ? 'No posts yet.' : `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}.`}
+    {' '}<a href="/themes/">All themes</a>
+  </p>
   {posts.length === 0 ? (
-    <p class="item-desc">Nothing here yet. Browse <a href="/writing/">all posts</a> in the meantime.</p>
+    <p class="item-desc">
+      Nothing here yet — this thread is part of where the blog is heading, not
+      where it has been. In the meantime, browse <a href="/writing/">all posts</a>,
+      see the <a href="/projects/">projects</a> behind it, or
+      <a href="/subscribe/">subscribe</a> to catch the first post.
+    </p>
   ) : (
     <ul class="items">
       {posts.map((post) => (

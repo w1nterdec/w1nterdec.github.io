@@ -7,6 +7,8 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const featured = posts.filter((p) => p.data.featured);
+const themeCount = (slug: string) => posts.filter((p) => p.data.themes.includes(slug)).length;
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="Start here — zhixing" description="New to zhixing's blog? Start here: featured posts on local-first software and personal agents, on a pure-static site with zero tracking.">
@@ -23,6 +25,7 @@ const featured = posts.filter((p) => p.data.featured);
     {(featured.length > 0 ? featured : posts).map((post) => (
       <li>
         <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+        <span class="item-date">{fmt(post.data.date)}</span>
         {post.data.description && <div class="item-desc">{post.data.description}</div>}
       </li>
     ))}
@@ -32,14 +35,16 @@ const featured = posts.filter((p) => p.data.featured);
   </div>
   <ul class="items">
     {themes.map((t) => (
-      <li>
+      <li class={themeCount(t.slug) === 0 ? 'empty' : undefined}>
         <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
+        <span class="item-date">{themeCount(t.slug) === 0 ? 'no posts yet' : `${themeCount(t.slug)} ${themeCount(t.slug) === 1 ? 'post' : 'posts'}`}</span>
         <div class="item-desc">{t.desc}</div>
       </li>
     ))}
   </ul>
   <div class="article-body">
     <h2>See the projects</h2>
+    <p>The full list, with status and stack for each, lives on the <a href="/projects/">projects page</a>.</p>
   </div>
   <ul class="items">
     {projects.map((p) => (
@@ -52,5 +57,9 @@ const featured = posts.filter((p) => p.data.featured);
   <div class="article-body">
     <h2>Stay updated</h2>
     <p>Subscribe via <a href="/rss.xml">RSS</a> — no account needed. See <a href="/subscribe/">Subscribe</a>.</p>
+    <p>
+      Still curious? <a href="/now/">What I am doing now</a> and
+      <a href="/about/">about me</a> are the natural next stops.
+    </p>
   </div>
 </Base>
