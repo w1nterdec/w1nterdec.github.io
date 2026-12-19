@@ -1,7 +1,8 @@
-# zhixing — 学术主页型博客
+# zhixing — 个人博客
 
 Astro 纯静态，GitHub Actions 构建部署到 GitHub Pages（w1nterdec.github.io）。
 克制低资源：零客户端 JS、系统字体栈、单文件 CSS 内联、无图片依赖。
+版式：单栏窄版心，自我介绍 + Latest / Projects / Explore by theme 分节列表。
 
 ## 本地开发
 
@@ -28,7 +29,7 @@ push 到 main 后 Actions 自动构建部署。仓库名须为 `w1nterdec.github
 
 ## TODO
 
-- [ ] About 补学校 / 专业（`src/pages/index.astro`）
-- [ ] 左栏邮箱换真实地址（`src/layouts/Base.astro`）
+- [ ] 首页介绍补学校 / 专业（`src/pages/index.astro`）
+- [ ] 页脚邮箱换真实地址（`src/layouts/Base.astro`）
 - [ ] FortressLife、OpenNutriTracker 二开换仓库直达链接（`src/pages/index.astro`）
 - [ ] 示例文章 `src/content/writing/hello.md` 替换为正文或删除

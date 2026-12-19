@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'zhixing — 本科生 / 独立开发者，关注 LLM 应用、本地优先软件与个人 Agent。' } = Astro.props;
+const { title, description = 'zhixing — 独立开发者兼在校大学生，关注 LLM 应用、本地优先软件与个人 Agent。' } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,28 +19,23 @@ const { title, description = 'zhixing — 本科生 / 独立开发者，关注 L
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-family='Georgia,serif'%3Ez%3C/text%3E%3C/svg%3E" />
   </head>
   <body>
-    <div class="layout">
-      <aside class="sidebar">
-        <h1><a href="/">zhixing</a></h1>
-        <p class="role">本科生 / 独立开发者</p>
-        <p class="tagline">关注 LLM 应用、本地优先软件与个人工具。</p>
-        <dl class="contact">
-          <div><dt>GitHub</dt><dd><a href="https://github.com/w1nterdec">github.com/w1nterdec</a></dd></div>
-          {/* TODO: 换成真实邮箱 */}
-          <div><dt>Email</dt><dd><a href="mailto:TODO@example.com">邮箱</a></dd></div>
-          <div><dt>RSS</dt><dd><a href="/rss.xml">订阅更新</a></dd></div>
-        </dl>
-        <h2>Interests</h2>
-        <ul class="interests">
-          <li>LLM 评估与微调</li>
-          <li>本地优先应用</li>
-          <li>个人 Agent</li>
-        </ul>
-      </aside>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="site-name" href="/">zhixing</a>
+        <nav>
+          <a href="/writing/">Writing</a>
+          <a href="/#projects">Projects</a>
+          <a href="https://github.com/w1nterdec">GitHub</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
       <main>
         <slot />
       </main>
+      <footer>
+        {/* TODO: 换成真实邮箱 */}
+        <a href="mailto:TODO@example.com">Email</a> · <a href="https://github.com/w1nterdec">GitHub</a> · <a href="/rss.xml">RSS</a>
+      </footer>
     </div>
-    <footer>Last updated Dec 2026</footer>
   </body>
 </html>

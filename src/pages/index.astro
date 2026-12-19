@@ -5,70 +5,102 @@ import Base from '../layouts/Base.astro';
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const latest = posts.slice(0, 5);
 
 const projects = [
   {
     name: 'guimian 归眠',
     url: 'https://github.com/w1nterdec/guimian',
-    stack: 'JavaScript · Capacitor · PWA',
     desc: 'CBT-I 睡眠教练，本地优先的失眠认知行为治疗应用',
   },
   {
     name: 'Lumen',
     url: 'https://github.com/w1nterdec/lumen',
-    stack: 'Python · FastAPI · React',
-    desc: '个人 AI 应用后端与移动端探索',
+    desc: 'LLM 对话应用，个人 AI 后端与移动端探索',
   },
   {
     name: 'FortressLife',
     // TODO: 换成仓库直达链接
     url: 'https://github.com/w1nterdec',
-    stack: 'Python · 游戏化设计',
-    desc: '温和的健康打卡游戏，离线优先',
+    desc: '离线优先的健康习惯养成，温和的游戏化打卡',
   },
   {
     name: 'OpenNutriTracker 二开',
     // TODO: fork 仓库建好后换链接
     url: 'https://github.com/w1nterdec',
-    stack: 'Flutter · 进行中',
-    desc: '纯本地食物库 + 多模态 AI 识别记录的营养日记',
+    desc: '纯本地食物库 + 多模态 AI 识别的营养分析（进行中）',
   },
+];
+
+const themes = [
+  { name: 'LLM 应用', desc: '模型评估、微调与把 LLM 做成能用的产品' },
+  { name: '本地优先软件', desc: '数据留在自己设备上，能本地的就不上云' },
+  { name: '个人 Agent', desc: '让 Agent 真正跑日程、日常与生活事务' },
+  { name: '开发复盘', desc: '项目里踩过的坑、做过的取舍与学到的东西' },
 ];
 
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="zhixing">
-  <section class="about">
-    <h2>About</h2>
+  <div class="intro">
+    <h1>你好，我是 zhixing。</h1>
+    {/* TODO: 学校 / 专业待补，不要编造 */}
     <p>
-      我是 zhixing，一名大学生和独立开发者。课余做一些本地优先的小工具，记录开发过程、工具选型与学习笔记。这个站点用于陈列项目与文章。
+      我是一名独立开发者兼在校大学生，关注 LLM 应用、本地优先软件与个人
+      Agent。课余做一些小工具，信奉能本地的就不上云、能克制的就不堆料。
     </p>
-    {/* TODO: 学校 / 专业待补 */}
-  </section>
+    <p>
+      我在这里写<a href="/writing/">开发复盘与学习笔记</a>，分享<a href="#projects">做过的项目</a>；
+      代码都在 <a href="https://github.com/w1nterdec">GitHub</a> 上，欢迎来逛。
+    </p>
+  </div>
 
-  <section>
-    <h2>Projects</h2>
-    {projects.map((p) => (
-      <div class="project">
-        <div class="project-head">
-          <a class="project-name" href={p.url}>{p.name}</a>
-          <span class="project-stack">{p.stack}</span>
-        </div>
-        <p>{p.desc}</p>
-      </div>
-    ))}
-  </section>
-
-  <section>
-    <h2>Writing</h2>
-    <ul class="writing-list">
-      {posts.map((post) => (
+  <section id="writing">
+    <div class="section-head">
+      <h2>Latest</h2>
+      <a class="all" href="/writing/">All →</a>
+    </div>
+    <ul class="items">
+      {latest.map((post) => (
         <li>
-          <a href={`/writing/${post.id}/`}>{post.data.title}</a>
-          <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
+          <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+          <span class="item-date">{fmt(post.data.date)}</span>
+          {post.data.description && <div class="item-desc">{post.data.description}</div>}
         </li>
       ))}
     </ul>
   </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <a class="all" href="https://github.com/w1nterdec">All →</a>
+    </div>
+    <ul class="items">
+      {projects.map((p) => (
+        <li>
+          <a class="item-title" href={p.url}>{p.name}</a>
+          <div class="item-desc">{p.desc}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="themes">
+    <div class="section-head">
+      <h2>Explore by theme</h2>
+      <a class="all" href="/writing/">All →</a>
+    </div>
+    <ul class="items">
+      {themes.map((t) => (
+        <li>
+          <a class="item-title" href="/writing/">{t.name}</a>
+          <div class="item-desc">{t.desc}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="stats">{posts.length} 篇文章 · {projects.length} 个项目 · 零 JS，纯静态</p>
 </Base>
