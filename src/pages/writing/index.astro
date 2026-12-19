@@ -1,22 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { themeName } from '../../data/site';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
 <Base title="Writing — zhixing">
   <h1 class="page-title">Writing</h1>
-  <ul class="items">
-    {posts.map((post) => (
-      <li>
-        <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-        <span class="item-date">{fmt(post.data.date)}</span>
-        {post.data.description && <div class="item-desc">{post.data.description}</div>}
-      </li>
-    ))}
-  </ul>
+  <p class="page-lead">共 {posts.length} 篇。也可以按<a href="/themes/">主题</a>浏览，或订阅 <a href="/rss.xml">RSS</a>。</p>
+  {years.map((year) => (
+    <section class="year-group">
+      <h2 class="year">{year}</h2>
+      <ul class="items">
+        {posts.filter((p) => p.data.date.getFullYear() === year).map((post) => (
+          <li>
+            <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+            <span class="item-date">{fmt(post.data.date)}</span>
+            {post.data.description && <div class="item-desc">{post.data.description}</div>}
+            {(post.data.themes.length > 0 || post.data.tags.length > 0) && (
+              <div class="item-tags">
+                {post.data.themes.map((t) => <a href={`/themes/${t}/`}>{themeName(t)}</a>)}
+                {post.data.tags.map((t) => <a href={`/tags/${t}/`}>#{t}</a>)}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Base>

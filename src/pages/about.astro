@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+
+<Base title="About — zhixing">
+  <h1 class="page-title">About</h1>
+  <div class="article-body">
+    <p>你好，我是 <strong>zhixing</strong>（w1nter），独立开发者兼在校大学生。</p>
+    <p><em>Attention Is All You Need.</em></p>
+    {/* TODO: 学校 / 专业待补，不要编造 */}
+    <p>
+      我关注 LLM 应用、本地优先软件与个人 Agent，课余做一些小工具：
+      给自己写的 CBT-I 睡眠教练 guimian、LLM 对话应用 Lumen、离线优先的
+      FortressLife。信奉能本地的就不上云、能克制的就不堆料——这个博客本身
+      也是如此：Astro 纯静态，零 JS。
+    </p>
+    <h2>联系我</h2>
+    <ul>
+      <li>GitHub：<a href={contact.github}>w1nterdec</a></li>
+      <li>X：<a href={contact.x}>{contact.xHandle}</a></li>
+      <li>邮箱：<a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+    </ul>
+    <h2>足迹</h2>
+    <p>武汉 · 雁江 · 洛阳 · 合肥 · 安阳</p>
+  </div>
+</Base>

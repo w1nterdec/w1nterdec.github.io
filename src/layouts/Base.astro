@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { contact } from '../data/site';
 
 interface Props {
   title: string;
@@ -24,8 +25,10 @@ const { title, description = 'zhixing — 独立开发者兼在校大学生，�
         <a class="site-name" href="/">zhixing</a>
         <nav>
           <a href="/writing/">Writing</a>
+          <a href="/themes/">Themes</a>
           <a href="/#projects">Projects</a>
-          <a href="https://github.com/w1nterdec">GitHub</a>
+          <a href="/about/">About</a>
+          <a href={contact.github}>GitHub</a>
           <a href="/rss.xml">RSS</a>
         </nav>
       </header>
@@ -33,8 +36,8 @@ const { title, description = 'zhixing — 独立开发者兼在校大学生，�
         <slot />
       </main>
       <footer>
-        {/* TODO: 换成真实邮箱 */}
-        <a href="mailto:TODO@example.com">Email</a> · <a href="https://github.com/w1nterdec">GitHub</a> · <a href="/rss.xml">RSS</a>
+        <a href={`mailto:${contact.email}`}>Email</a> · <a href={contact.github}>GitHub</a> ·
+        <a href={contact.x}>X {contact.xHandle}</a> · <a href="/rss.xml">RSS</a>
       </footer>
     </div>
   </body>

@@ -1,10 +1,11 @@
 ---
 title: "给自己写了一个睡眠教练"
 date: 2026-12-18
-description: "示例文章：为什么做 guimian，以及本地优先的设计取舍。"
+description: "为什么做 guimian，以及本地优先的设计取舍。"
+tags: ["guimian", "CBT-I"]
+themes: ["local-first", "devlog"]
+featured: true
 ---
-
-<!-- TODO: 这是示例文章，替换成正文或删除 -->
 
 失眠的人最怕的不是睡不着，而是躺在床上数时间。市面上的睡眠应用大多要注册账号、把数据传上云，而睡眠日记恰恰是最私人的数据之一。
 

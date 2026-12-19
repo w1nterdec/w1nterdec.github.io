@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { themes } from '../../data/site';
+
+const posts = await getCollection('writing', ({ data }) => !data.draft);
+const count = (slug: string) => posts.filter((p) => p.data.themes.includes(slug)).length;
+---
+
+<Base title="Themes — zhixing">
+  <h1 class="page-title">Explore by theme</h1>
+  <ul class="items">
+    {themes.map((t) => (
+      <li>
+        <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
+        <span class="item-date">{count(t.slug)} 篇</span>
+        <div class="item-desc">{t.desc}</div>
+      </li>
+    ))}
+  </ul>
+</Base>

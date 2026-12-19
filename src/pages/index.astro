@@ -1,44 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { projects, themes, contact } from '../data/site';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const latest = posts.slice(0, 5);
+const featured = posts.filter((p) => p.data.featured).slice(0, 5);
 
-const projects = [
-  {
-    name: 'guimian 归眠',
-    url: 'https://github.com/w1nterdec/guimian',
-    desc: 'CBT-I 睡眠教练，本地优先的失眠认知行为治疗应用',
-  },
-  {
-    name: 'Lumen',
-    url: 'https://github.com/w1nterdec/lumen',
-    desc: 'LLM 对话应用，个人 AI 后端与移动端探索',
-  },
-  {
-    name: 'FortressLife',
-    // TODO: 换成仓库直达链接
-    url: 'https://github.com/w1nterdec',
-    desc: '离线优先的健康习惯养成，温和的游戏化打卡',
-  },
-  {
-    name: 'OpenNutriTracker 二开',
-    // TODO: fork 仓库建好后换链接
-    url: 'https://github.com/w1nterdec',
-    desc: '纯本地食物库 + 多模态 AI 识别的营养分析（进行中）',
-  },
-];
-
-const themes = [
-  { name: 'LLM 应用', desc: '模型评估、微调与把 LLM 做成能用的产品' },
-  { name: '本地优先软件', desc: '数据留在自己设备上，能本地的就不上云' },
-  { name: '个人 Agent', desc: '让 Agent 真正跑日程、日常与生活事务' },
-  { name: '开发复盘', desc: '项目里踩过的坑、做过的取舍与学到的东西' },
-];
-
+// 总字数：正文去空白后计字符（中文按字计）
+const totalWords = posts.reduce(
+  (n, p) => n + (p.body ?? '').replace(/\s/g, '').length,
+  0,
+);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
@@ -49,17 +24,19 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     <p>
       我是一名独立开发者兼在校大学生，关注 LLM 应用、本地优先软件与个人
       Agent。课余做一些小工具，信奉能本地的就不上云、能克制的就不堆料。
+      Attention Is All You Need。
     </p>
     <p>
       我在这里写<a href="/writing/">开发复盘与学习笔记</a>，分享<a href="#projects">做过的项目</a>；
-      代码都在 <a href="https://github.com/w1nterdec">GitHub</a> 上，欢迎来逛。
+      代码都在 <a href={contact.github}>GitHub</a> 上，也可以通过
+      <a href={`mailto:${contact.email}`}>邮件</a>或 <a href={contact.x}>X</a> 找到我。
     </p>
   </div>
 
   <section id="writing">
     <div class="section-head">
       <h2>Latest</h2>
-      <a class="all" href="/writing/">All →</a>
+      <a class="all" href="/writing/">All {posts.length} posts →</a>
     </div>
     <ul class="items">
       {latest.map((post) => (
@@ -72,10 +49,42 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     </ul>
   </section>
 
+  {featured.length > 0 && (
+    <section id="featured">
+      <div class="section-head">
+        <h2>精选</h2>
+        <a class="all" href="/writing/">All →</a>
+      </div>
+      <ul class="items">
+        {featured.map((post) => (
+          <li>
+            <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+            {post.data.description && <div class="item-desc">{post.data.description}</div>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="themes">
+    <div class="section-head">
+      <h2>Explore by theme</h2>
+      <a class="all" href="/themes/">All →</a>
+    </div>
+    <ul class="items">
+      {themes.map((t) => (
+        <li>
+          <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
+          <div class="item-desc">{t.desc}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section id="projects">
     <div class="section-head">
       <h2>Projects</h2>
-      <a class="all" href="https://github.com/w1nterdec">All →</a>
+      <a class="all" href={contact.github}>All →</a>
     </div>
     <ul class="items">
       {projects.map((p) => (
@@ -87,20 +96,8 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     </ul>
   </section>
 
-  <section id="themes">
-    <div class="section-head">
-      <h2>Explore by theme</h2>
-      <a class="all" href="/writing/">All →</a>
-    </div>
-    <ul class="items">
-      {themes.map((t) => (
-        <li>
-          <a class="item-title" href="/writing/">{t.name}</a>
-          <div class="item-desc">{t.desc}</div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <p class="stats">{posts.length} 篇文章 · {projects.length} 个项目 · 零 JS，纯静态</p>
+  <p class="stats">
+    <strong>{posts.length}</strong> 篇文章 · <strong>{projects.length}</strong> 个项目 ·
+    约 <strong>{totalWords.toLocaleString()}</strong> 字 · 零 JS，纯静态
+  </p>
 </Base>

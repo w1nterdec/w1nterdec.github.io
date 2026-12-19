@@ -145,3 +145,39 @@ footer a { color: var(--muted); }
   .topbar nav { gap: 1rem; }
   .intro h1 { font-size: 1.9rem; }
 }
+
+/* Writing 按年分组 / 主题标签 / 上下篇 */
+.page-lead { color: var(--muted); margin: -1.2rem 0 2rem; }
+.year-group { margin-top: 2.4rem; }
+.year-group .year {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.item-tags { font-size: 0.88rem; margin-top: 0.15rem; }
+.item-tags a { color: var(--faint); margin-right: 0.7rem; }
+.item-tags a:hover { color: var(--link); }
+.article-meta a { color: var(--muted); }
+.prev-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.article-body table { border-collapse: collapse; margin: 1.2rem 0; font-size: 0.95em; }
+.article-body th, .article-body td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.8rem;
+  text-align: left;
+}
+.article-body hr { border: none; border-top: 1px solid var(--line); margin: 2.2rem 0; }
+.article-body ul, .article-body ol { padding-left: 1.4rem; }
+.article-body li { margin-bottom: 0.35rem; }
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar nav { flex-wrap: wrap; }
+}
