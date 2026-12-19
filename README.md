@@ -94,7 +94,7 @@ npm run preview   # 本地预览构建产物
 ---
 title: "标题"
 date: 2026-12-19
-description: "一句话摘要（可选，进 RSS 与搜索索引）"
+description: "一句话摘要（必填，进 meta、RSS 与搜索索引）"
 tags: ["随笔"]              # 可选，生成 /tag/<tag>/ 页
 themes: ["devlog"]         # llm / local-first / agent / devlog，见 src/data/site.ts
 featured: false            # true 进首页精选

@@ -7,7 +7,8 @@ const writing = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    description: z.string().optional(),
+    // Required: feeds meta description, RSS, and the search index.
+    description: z.string().min(1),
     tags: z.array(z.string()).default([]),
     // theme slug; see themes in src/data/site.ts
     themes: z.array(z.string()).default([]),
