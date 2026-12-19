@@ -9,7 +9,11 @@ export async function getStaticPaths() {
   );
   return posts.map((post, i) => {
     const related = posts.filter(
-      (p) => p.id !== post.id && p.data.themes.some((t) => post.data.themes.includes(t)),
+      (p) =>
+        p.id !== post.id &&
+        p.id !== posts[i - 1]?.id &&
+        p.id !== posts[i + 1]?.id &&
+        p.data.themes.some((t) => post.data.themes.includes(t)),
     );
     return {
       params: { slug: post.id },

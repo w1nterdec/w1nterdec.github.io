@@ -7,6 +7,9 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const minutes = (body: string | undefined) =>
+  Math.max(1, Math.round((body ?? '').split(/\s+/).filter(Boolean).length / 220));
 ---
 
 <Base title="Writing — zhixing">
@@ -19,6 +22,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
         {posts.filter((p) => p.data.date.getFullYear() === year).map((post) => (
           <li>
             <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
+            <span class="item-date"><time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time> · {minutes(post.body)} min read</span>
             {post.data.description && <div class="item-desc">{post.data.description}</div>}
           </li>
         ))}

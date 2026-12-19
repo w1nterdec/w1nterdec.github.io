@@ -11,9 +11,9 @@ const count = (slug: string) => posts.filter((p) => p.data.themes.includes(slug)
   <h1 class="page-title">Explore by theme</h1>
   <ul class="items">
     {themes.map((t) => (
-      <li>
+      <li class={count(t.slug) === 0 ? 'empty' : undefined}>
         <a class="item-title" href={`/themes/${t.slug}/`}>{t.name}</a>
-        <span class="item-date">{count(t.slug)} posts</span>
+        <span class="item-date">{count(t.slug)} {count(t.slug) === 1 ? 'post' : 'posts'}</span>
         <div class="item-desc">{t.desc}</div>
       </li>
     ))}

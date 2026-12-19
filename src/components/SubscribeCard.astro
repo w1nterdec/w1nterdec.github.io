@@ -1,10 +1,12 @@
 ---
 import { contact } from '../data/site';
+interface Props { hideTitle?: boolean }
+const { hideTitle = false } = Astro.props;
 ---
 
 {/* No email service, so no fake form: RSS + email, stated honestly. */}
 <aside class="subscribe-card">
-  <h2>Subscribe</h2>
+  {!hideTitle && <h2>Subscribe</h2>}
   <p>
     No newsletter, no tracking, no account. New posts go out over RSS only —
     drop the feed into your reader and that's it. Prefer to talk? Email works too.

@@ -86,7 +86,8 @@ const searchIndex = [
             </svg>
           </button>
           <button class="tool-btn" id="search-open" type="button" aria-label="Search">
-            ⌕ <span class="kbd-hint">Ctrl K</span>
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
+            <span class="kbd-hint">Ctrl K</span>
           </button>
         </div>
       </header>
@@ -95,15 +96,17 @@ const searchIndex = [
       </main>
       <footer>
         <p class="footer-stats">
-          <strong>{posts.length}</strong> posts<span class="sep">·</span><strong>{projects.length}</strong> projects<span class="sep">·</span><strong>0</strong> servers<span class="sep">·</span><strong>0</strong> trackers
+          <strong>{posts.length}</strong> {posts.length === 1 ? 'post' : 'posts'}<span class="sep">·</span><strong>{projects.length}</strong> {projects.length === 1 ? 'project' : 'projects'}<span class="sep">·</span><strong>0</strong> servers<span class="sep">·</span><strong>0</strong> trackers
         </p>
-        <nav class="footer-row">
+        <nav class="footer-row" aria-label="More pages">
           <a href="/start-here/">Start here</a>
           <a href="/subscribe/">Subscribe</a>
           <a href="/speaking/">Speaking</a>
           <a href="/readme/">Readme</a>
           <a href="/now/">Now</a>
           <a href="/how-i-can-help/">How I can help</a>
+        </nav>
+        <nav class="footer-row" aria-label="Contact">
           <a href={`mailto:${contact.email}`}>Email</a>
           <a href={contact.github}>GitHub</a>
           <a href={contact.x}>X {contact.xHandle}</a>

@@ -33,7 +33,7 @@ const latest = posts.slice(0, 5);
   <section id="writing">
     <div class="section-head">
       <h2>Latest</h2>
-      <a class="all" href="/writing/">All {posts.length} posts →</a>
+      <a class="all" href="/writing/">All {posts.length} {posts.length === 1 ? 'post' : 'posts'} →</a>
     </div>
     <ul class="items">
       {latest.map((post) => (

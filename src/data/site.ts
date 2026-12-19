@@ -10,52 +10,71 @@ export const projects = [
   {
     name: 'guimian',
     url: 'https://github.com/w1nterdec/guimian',
-    desc: 'A CBT-I sleep coach: local-first cognitive behavioral therapy for insomnia',
+    desc: 'A CBT-I sleep coach: local-first cognitive behavioral therapy for insomnia.',
     status: 'Actively iterating',
     statusKind: 'live',
     stack: 'Vanilla JS · Capacitor · Dexie (local storage)',
     detail:
-      'A sleep coach I built for myself: sleep diary, sleep-restriction titration, ISI scale, and reminders. All data stays on the phone — no account, no server.',
+      'A sleep coach I built for myself: sleep diary with sleep-efficiency (SE) scoring, sleep-window titration in 15-minute steps, ISI scale, red-flag screening, and reminders. All data lives in IndexedDB on the phone — no account, no server.',
   },
   {
     name: 'Lumen',
     url: 'https://github.com/w1nterdec/lumen',
-    desc: 'An LLM chat app: personal AI backend and mobile client',
-    status: 'Backend done, still polishing',
+    desc: 'A local-first personal agent: self-hosted AI backend and mobile client.',
+    status: 'Phase 4 done · Web v2.0',
     statusKind: 'wip',
     stack: 'FastAPI · React · Capacitor',
     detail:
-      'A personal LLM chat app: a self-hosted backend that unifies model access, with a mobile client for everyday use. An exploration of keeping AI capability on infrastructure I control.',
+      'A local-first personal agent: a self-hosted backend that unifies model access (Phase 4 complete, Web v2.0 shipped), with a mobile client for everyday use. Keeping AI capability on infrastructure I control.',
   },
   {
     name: 'FortressLife',
-    // TODO: link directly to the repo
-    url: 'https://github.com/w1nterdec',
-    desc: 'Offline-first healthy habit building, gentle gamified check-ins',
-    status: 'In development',
+    url: 'https://github.com/w1nterdec/FortressLife',
+    desc: 'Offline-first healthy habit building, gentle gamified check-ins.',
+    status: 'v4.0 forest UI',
     statusKind: 'wip',
-    stack: 'Offline-first · No account · No network requests',
+    stack: 'Kotlin · Jetpack Compose · Zero-network gateway',
     detail:
-      'Healthy habits as a gentle game: one visible living thing that grows, instead of punitive check-ins. Fully offline; data never leaves the device.',
+      'Healthy habits as a gentle game: one visible living thing that grows (v4.0 forest UI, one tree per zone), instead of punitive check-ins. Built with Kotlin and Compose behind a zero-network gateway — no INTERNET permission, no account, data never leaves the device.',
   },
   {
     name: 'OpenNutriTracker fork',
     // TODO: link to the fork once it exists
     url: 'https://github.com/w1nterdec',
-    desc: 'Purely local food database + multimodal AI recognition for nutrition analysis (in progress)',
+    desc: 'Purely local food database + multimodal AI recognition for nutrition analysis (in progress).',
     status: 'In progress',
     statusKind: 'planned',
     stack: 'Flutter · Local food database · Multimodal recognition',
     detail:
       'A fork of the open-source tracker: a purely local food database, where multimodal AI only identifies dishes and never reports nutrition numbers — all nutrition math happens locally.',
   },
+  {
+    name: 'techrag-lab',
+    url: 'https://github.com/w1nterdec/techrag-lab',
+    desc: 'Chinese technical-knowledge AI engineering: data, fine-tuning, RAG, evaluation.',
+    status: 'Ongoing lab',
+    statusKind: 'wip',
+    stack: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG',
+    detail:
+      'An engineering lab for Chinese technical knowledge: data engineering, LoRA/QLoRA fine-tuning, retrieval-augmented generation, and model evaluation, run as reproducible experiments rather than demos.',
+  },
+  {
+    name: 'ai-master-decision',
+    url: 'https://github.com/w1nterdec/ai-master-decision',
+    desc: 'An evidence-based decision workbench for choosing AI master programs.',
+    status: 'In progress',
+    statusKind: 'planned',
+    stack: 'Evidence tracking · Decision analysis',
+    detail:
+      'A workbench that turns graduate-school choice into an evidence problem: sources, criteria, and trade-offs tracked explicitly instead of decided by vibes.',
+  },
 ];
 
 export const themes = [
-  { slug: 'llm', name: 'LLM applications', desc: 'Model evaluation, fine-tuning, and turning LLMs into usable products' },
-  { slug: 'local-first', name: 'Local-first software', desc: 'Data stays on your own device; if it can be local, it does not go to the cloud' },
-  { slug: 'agent', name: 'Personal agents', desc: 'Agents that actually run schedules, daily life, and real tasks' },
-  { slug: 'devlog', name: 'Devlog', desc: 'Pitfalls, trade-offs, and lessons from building projects' },
+  { slug: 'llm', name: 'LLM applications', desc: 'Model evaluation, fine-tuning, and turning LLMs into usable products.' },
+  { slug: 'local-first', name: 'Local-first software', desc: 'Data stays on your own device; if it can be local, it does not go to the cloud.' },
+  { slug: 'agent', name: 'Personal agents', desc: 'Agents that actually run schedules, daily life, and real tasks.' },
+  { slug: 'devlog', name: 'Devlog', desc: 'Pitfalls, trade-offs, and lessons from building projects.' },
 ];
 
 export const themeName = (slug: string) =>
@@ -66,6 +85,18 @@ export const talks: { title: string; event: string; date: string; url?: string; 
 
 // Experience timeline on /about/ (real project work only; no invented employers)
 export const experience = [
+  {
+    when: '2026-11',
+    title: 'ai-master-decision — evidence-based school choice',
+    url: 'https://github.com/w1nterdec/ai-master-decision',
+    desc: 'A decision workbench for AI master programs: sources, criteria, and trade-offs tracked as evidence.',
+  },
+  {
+    when: '2026-10',
+    title: 'techrag-lab — Chinese technical-knowledge AI',
+    url: 'https://github.com/w1nterdec/techrag-lab',
+    desc: 'Data engineering, LoRA/QLoRA fine-tuning, RAG, and evaluation for Chinese technical knowledge.',
+  },
   {
     when: '2026-12',
     title: 'guimian — CBT-I sleep coach',
@@ -81,7 +112,7 @@ export const experience = [
   {
     when: '2026-12',
     title: 'FortressLife — offline-first habit builder',
-    url: 'https://github.com/w1nterdec',
+    url: 'https://github.com/w1nterdec/FortressLife',
     desc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline, no account.',
   },
   {
