@@ -23,7 +23,7 @@ On **December 14, 2026**, I closed that site and archived it. The files and cert
 
 On **December 19, 2026**, the blog came back as pure static files on GitHub Pages: Astro builds the site, GitHub Actions deploys it, and a `git push` is the entire publishing flow. No server, no database, no certificate renewals, no monthly bill. The old posts that mattered were migrated; the theme demo content was left behind in the archive where it belongs.
 
-For the design, I borrowed the restraint of [Eugene Yan's site](https://eugeneyan.com/) — a single column, serif body text, marker-yellow highlights, sections that are just lists with honest one-line descriptions. The best personal sites in the AI world are almost all this plain, and that plainness is the point: the credibility is in the content density, not the decoration. I also switched the whole site to English, since most of what I read and build on is in English anyway.
+For the design, I borrowed the restraint of [Eugene Yan's site](https://eugeneyan.com/) — a single column, serif body text, marker highlights — since recoloured to a w1nter ice blue, because the identity layer should be mine, not borrowed, sections that are just lists with honest one-line descriptions. The best personal sites in the AI world are almost all this plain, and that plainness is the point: the credibility is in the content density, not the decoration. I also switched the whole site to English, since most of what I read and build on is in English anyway.
 
 ## The rule now
 

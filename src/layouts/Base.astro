@@ -19,7 +19,6 @@ const nav = [
   { href: '/writing/', label: 'Writing' },
   { href: '/themes/', label: 'Themes' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/speaking/', label: 'Speaking' },
   { href: '/about/', label: 'About' },
   { href: '/rss.xml', label: 'RSS' },
 ];
@@ -28,10 +27,6 @@ const isCurrent = (href: string) =>
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const totalWords = posts.reduce(
-  (n, p) => n + (p.body ?? '').split(/\s+/).filter(Boolean).length,
-  0,
 );
 const year = new Date().getFullYear();
 
@@ -57,7 +52,7 @@ const searchIndex = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="alternate" type="application/rss+xml" title="zhixing" href="/rss.xml" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe45e'/%3E%3Ctext x='50' y='.82em' font-size='78' font-family='Georgia,serif' font-weight='bold' text-anchor='middle'%3Ez%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23a5d6f2'/%3E%3Ctext x='50' y='.82em' font-size='78' font-family='Georgia,serif' font-weight='bold' fill='%230b2233' text-anchor='middle'%3Ew%3C/text%3E%3C/svg%3E" />
     <script is:inline>
       // Apply saved theme/font before first paint; fall back to OS preference.
       try {
@@ -99,36 +94,26 @@ const searchIndex = [
         <slot />
       </main>
       <footer>
-        <div class="footer-main">
-          <div>
-            <p class="footer-stats">
-              <strong>{posts.length}</strong> posts, <strong>{projects.length}</strong> projects,
-              about <strong>{totalWords.toLocaleString()}</strong> words.
-            </p>
-            <p class="footer-intro">
-              Indie developer and university student, working on LLM applications,
-              local-first software, and personal agents. Pure static, a few KB of JS.
-            </p>
-            <p class="footer-shortcuts">
-              <kbd>Ctrl</kbd> <kbd>K</kbd> search &nbsp;·&nbsp; <kbd>Esc</kbd> close
-            </p>
-          </div>
-          <div class="footer-social">
-            <a href={`mailto:${contact.email}`}>Email</a>
-            <a href={contact.github}>GitHub</a>
-            <a href={contact.x}>X {contact.xHandle}</a>
-            <a href="/rss.xml">RSS</a>
-            <a href="/llms.txt">llms.txt</a>
-          </div>
-        </div>
-        <div class="footer-links">
+        <p class="footer-stats">
+          <strong>{posts.length}</strong> posts<span class="sep">·</span><strong>{projects.length}</strong> projects<span class="sep">·</span><strong>0</strong> servers<span class="sep">·</span><strong>0</strong> trackers
+        </p>
+        <nav class="footer-row">
           <a href="/start-here/">Start here</a>
           <a href="/subscribe/">Subscribe</a>
+          <a href="/speaking/">Speaking</a>
           <a href="/readme/">Readme</a>
           <a href="/now/">Now</a>
           <a href="/how-i-can-help/">How I can help</a>
+          <a href={`mailto:${contact.email}`}>Email</a>
+          <a href={contact.github}>GitHub</a>
+          <a href={contact.x}>X {contact.xHandle}</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+        <div class="footer-bottom">
+          <p class="copyright">© zhixing {year} — local-first, by default.</p>
+          <p class="footer-shortcuts"><kbd>Ctrl</kbd> <kbd>K</kbd> search · <kbd>Esc</kbd> close</p>
         </div>
-        <p class="copyright">© zhixing {year}</p>
       </footer>
     </div>
 

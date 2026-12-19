@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" fill="#e9f4fb"/>
+  <g stroke="#4f9fd0" stroke-width="7" stroke-linecap="round">
+    <path d="M120 34v58M120 148v58"/>
+    <path d="M46 77l50 29M144 134l50 29"/>
+    <path d="M46 163l50-29M144 106l50-29"/>
+    <path d="M120 34l-14 16M120 34l14 16"/>
+    <path d="M120 206l-14-16M120 206l14-16"/>
+  </g>
+  <text x="120" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#0b2233" text-anchor="middle">w1</text>
+  <text x="120" y="228" font-family="ui-monospace, Menlo, monospace" font-size="17" letter-spacing="4" fill="#4f9fd0" text-anchor="middle">W1NTER</text>
+</svg>

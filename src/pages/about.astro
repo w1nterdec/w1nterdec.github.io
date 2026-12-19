@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, experience } from '../data/site';
+import { contact, experience, footprints, principles } from '../data/site';
 ---
 
 <Base title="About — zhixing">
   <h1 class="page-title">About</h1>
   <div class="about-grid">
     <aside class="about-side">
-      <div class="avatar" aria-hidden="true">z</div>
+      <img class="avatar" src="/images/w1nter-mark.svg" alt="w1nter mark" width="120" height="120" />
       <p class="side-name">zhixing</p>
       <p class="side-role">indie developer<br />university student<br />w1nter</p>
       <div class="side-links">
@@ -15,6 +15,18 @@ import { contact, experience } from '../data/site';
         <a href={contact.x}>X {contact.xHandle}</a>
         <a href={`mailto:${contact.email}`}>Email</a>
         <a href="/rss.xml">RSS</a>
+      </div>
+      <div class="side-block">
+        <h3>Footprints</h3>
+        <ul class="footprints">
+          {footprints.map((city) => <li>{city}</li>)}
+        </ul>
+      </div>
+      <div class="side-block">
+        <h3>Local-first</h3>
+        <p class="side-principles">
+          {principles.map((pr) => pr.title).join('. ')}.
+        </p>
       </div>
     </aside>
     <div>
@@ -30,7 +42,6 @@ import { contact, experience } from '../data/site';
           if it can be restrained, it doesn't get bloated. This blog follows the same
           rule — pure static Astro, a few KB of JS, no tracking.
         </p>
-        <p>Footprints: Wuhan · Yanjiang · Luoyang · Hefei · Anyang</p>
       </div>
 
       <section>

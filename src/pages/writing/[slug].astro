@@ -42,12 +42,15 @@ const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.data.ti
 ---
 
 <Base title={`${post.data.title} — zhixing`} description={post.data.description} reader>
+  <div class="article-wrap">
   {toc.length > 1 && (
     <aside class="toc">
-      <div class="toc-title">CONTENTS</div>
-      {toc.map((h) => (
-        <a href={`#${h.slug}`} class={h.depth === 3 ? 'depth-3' : undefined}>{h.text}</a>
-      ))}
+      <div class="toc-inner">
+        <div class="toc-title">CONTENTS</div>
+        {toc.map((h) => (
+          <a href={`#${h.slug}`} class={h.depth === 3 ? 'depth-3' : undefined}>{h.text}</a>
+        ))}
+      </div>
     </aside>
   )}
   <article class="article">
@@ -98,4 +101,5 @@ const shareX = `https://x.com/intent/post?text=${encodeURIComponent(post.data.ti
     <SubscribeCard />
     <a class="back-link" href="/writing/">← All posts</a>
   </article>
+  </div>
 </Base>

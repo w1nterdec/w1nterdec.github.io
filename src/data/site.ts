@@ -12,6 +12,7 @@ export const projects = [
     url: 'https://github.com/w1nterdec/guimian',
     desc: 'A CBT-I sleep coach: local-first cognitive behavioral therapy for insomnia',
     status: 'Actively iterating',
+    statusKind: 'live',
     stack: 'Vanilla JS · Capacitor · Dexie (local storage)',
     detail:
       'A sleep coach I built for myself: sleep diary, sleep-restriction titration, ISI scale, and reminders. All data stays on the phone — no account, no server.',
@@ -21,6 +22,7 @@ export const projects = [
     url: 'https://github.com/w1nterdec/lumen',
     desc: 'An LLM chat app: personal AI backend and mobile client',
     status: 'Backend done, still polishing',
+    statusKind: 'wip',
     stack: 'FastAPI · React · Capacitor',
     detail:
       'A personal LLM chat app: a self-hosted backend that unifies model access, with a mobile client for everyday use. An exploration of keeping AI capability on infrastructure I control.',
@@ -31,6 +33,7 @@ export const projects = [
     url: 'https://github.com/w1nterdec',
     desc: 'Offline-first healthy habit building, gentle gamified check-ins',
     status: 'In development',
+    statusKind: 'wip',
     stack: 'Offline-first · No account · No network requests',
     detail:
       'Healthy habits as a gentle game: one visible living thing that grows, instead of punitive check-ins. Fully offline; data never leaves the device.',
@@ -41,6 +44,7 @@ export const projects = [
     url: 'https://github.com/w1nterdec',
     desc: 'Purely local food database + multimodal AI recognition for nutrition analysis (in progress)',
     status: 'In progress',
+    statusKind: 'planned',
     stack: 'Flutter · Local food database · Multimodal recognition',
     detail:
       'A fork of the open-source tracker: a purely local food database, where multimodal AI only identifies dishes and never reports nutrition numbers — all nutrition math happens locally.',
@@ -63,28 +67,34 @@ export const talks: { title: string; event: string; date: string; url?: string; 
 // Experience timeline on /about/ (real project work only; no invented employers)
 export const experience = [
   {
-    when: '2026 —',
+    when: '2026-12',
     title: 'guimian — CBT-I sleep coach',
     url: 'https://github.com/w1nterdec/guimian',
     desc: 'Local-first insomnia therapy app: sleep diary, restriction titration, ISI scale, reminders. Data never leaves the phone.',
   },
   {
-    when: '2026 —',
+    when: '2026-12',
     title: 'Lumen — personal LLM chat app',
     url: 'https://github.com/w1nterdec/lumen',
     desc: 'Self-hosted backend unifying model access, with a mobile client. Keeping AI capability on infrastructure I control.',
   },
   {
-    when: '2026 —',
+    when: '2026-12',
     title: 'FortressLife — offline-first habit builder',
     url: 'https://github.com/w1nterdec',
     desc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline, no account.',
   },
   {
-    when: '2026 —',
+    when: '2026-12',
     title: 'OpenNutriTracker fork',
     url: 'https://github.com/w1nterdec',
     desc: 'Purely local food database; multimodal AI identifies dishes but never reports nutrition numbers.',
+  },
+  {
+    when: '2026-12',
+    title: 'This blog — w1nterdec.github.io',
+    url: 'https://w1nterdec.github.io',
+    desc: 'Rebuilt as pure static hosting on GitHub Pages: no server, no trackers, a few KB of JS.',
   },
   {
     when: 'Ongoing',
@@ -119,3 +129,14 @@ export const now = {
     { title: 'Studying systematically', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
   ],
 };
+
+// Local-first principles (home page + about sidebar; single source)
+export const principles = [
+  { title: 'Data stays on the device', desc: 'Sleep diaries, food logs, habits — none of it needs a server.' },
+  { title: 'Offline is the default', desc: 'If it only works with a network, it is not finished.' },
+  { title: 'Zero tracking', desc: 'No analytics, no accounts, no ads. This site included.' },
+  { title: 'Pure static, near-zero upkeep', desc: 'Astro + GitHub Pages. Nothing to patch, nothing to pay for.' },
+];
+
+// Footprints (from the old blog's about page)
+export const footprints = ['Wuhan', 'Yanjiang', 'Luoyang', 'Hefei', 'Anyang'];
