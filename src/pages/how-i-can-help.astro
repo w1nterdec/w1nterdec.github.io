@@ -1,24 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { contact } from '../data/site';
+import Redirect from '../components/Redirect.astro';
 ---
-
-<Base title="How I can help — zhixing" description="How zhixing can help: LLM applications, local-first software, and agent workflows — small, restrained tools built hands-on and in the open.">
-  <h1 class="page-title">How I can help</h1>
-  <div class="article-body">
-    <p>I'm an indie developer and university student. Here is where I can genuinely help — modest scope, honest commitments.</p>
-    <h2>LLM application development</h2>
-    <p>Bringing models into real products: chat apps, structured outputs, model evaluation and selection, cost/latency trade-offs. I built Lumen, a personal LLM backend with a mobile client.</p>
-    <h2>Local-first software</h2>
-    <p>Offline-capable tools where data never leaves the device: local storage, encryption, zero accounts. guimian and FortressLife are built this way.</p>
-    <h2>Personal agent workflows</h2>
-    <p>Exchanging notes on agents that actually run schedules, daily life, and development work: tool integration, permission boundaries, automated checks and reminders.</p>
-    <h2>Contact</h2>
-    <p>
-      If you have a concrete idea or question, send the background and goal by
-      email. As a student my time is limited, so let's agree on scope before
-      starting.
-    </p>
-    <p><a class="btn primary" href={`mailto:${contact.email}`}>Email me</a></p>
-  </div>
-</Base>
+<Redirect to="/#notes" />

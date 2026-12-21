@@ -1,53 +1,24 @@
 ---
-import { getCollection } from 'astro:content';
 import '../styles/global.css';
-import { contact, projects, identity } from '../data/site';
+import { identity } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
-  reader?: boolean; // show the Aa reading-font toggle (article pages)
   ogType?: 'website' | 'article' | 'profile';
-  jsonLd?: Record<string, unknown>; // schema.org structured data for this page
+  jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
 const {
   title,
   description = identity.description,
-  reader = false,
   ogType = 'website',
   jsonLd,
   noindex = false,
 } = Astro.props;
 
-const path = Astro.url.pathname;
-const canonical = new URL(path, identity.url).href;
-// Escape `<` so post titles can never break out of the JSON-LD script tag.
+const canonical = new URL(Astro.url.pathname, identity.url).href;
 const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
-const nav = [
-  { href: '/writing/', label: 'Writing' },
-  { href: '/themes/', label: 'Themes' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/about/', label: 'About' },
-  { href: '/rss.xml', label: 'RSS' },
-];
-const isCurrent = (href: string) =>
-  href !== '/rss.xml' && (path === href || path.startsWith(href));
-const moreLinks = [
-  { href: '/start-here/', label: 'Start here' },
-  { href: '/tag/', label: 'Tags' },
-  { href: '/subscribe/', label: 'Subscribe' },
-  { href: '/speaking/', label: 'Speaking' },
-  { href: '/readme/', label: 'Readme' },
-  { href: '/now/', label: 'Now' },
-  { href: '/how-i-can-help/', label: 'How I can help' },
-];
-
-const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const year = new Date().getFullYear();
-
 ---
 
 <!doctype html>
@@ -60,7 +31,7 @@ const year = new Date().getFullYear();
     <meta name="author" content={identity.name} />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" id="theme-color" content="#a5d6f2" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={identity.name} />
     <meta property="og:title" content={title} />
@@ -81,95 +52,11 @@ const year = new Date().getFullYear();
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="zhixing" href="/rss.xml" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23a5d6f2'/%3E%3Ctext x='50' y='.82em' font-size='78' font-family='Georgia,serif' font-weight='bold' fill='%230b2233' text-anchor='middle'%3Ew%3C/text%3E%3C/svg%3E" />
-    <script is:inline>
-      // Apply saved theme/font before first paint; fall back to OS preference.
-      try {
-        var t = localStorage.getItem('theme');
-        if (['light', 'paper', 'dark'].indexOf(t) === -1) t = null;
-        if (!t && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-        if (t && t !== 'light') document.documentElement.dataset.theme = t;
-        var tc = document.getElementById('theme-color');
-        if (tc) tc.content = t === 'dark' ? '#22262b' : t === 'paper' ? '#f7f3e8' : '#a5d6f2';
-        var f = localStorage.getItem('font');
-        if (['sans', 'mono'].indexOf(f) !== -1) document.documentElement.dataset.font = f;
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {reader && <div class="read-progress" id="read-progress" aria-hidden="true"></div>}
-    <div class="wrap">
-      <header class="topbar">
-        <a class="site-name" href="/">zhixing</a>
-        <nav aria-label="Primary">
-          {nav.map((item) => (
-            <a href={item.href} class={isCurrent(item.href) ? 'current' : undefined} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
-          ))}
-        </nav>
-        <div class="topbar-tools">
-          {reader && (
-            <button class="tool-btn" id="font-toggle" type="button" title="Reading font" aria-label="Toggle reading font">
-              Aa <span id="font-name">Serif</span>
-            </button>
-          )}
-          <button class="tool-btn" id="theme-toggle" type="button" title="Theme: light / paper / dark" aria-label="Toggle theme">
-            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="M12 3a9 9 0 0 1 0 18z"></path>
-            </svg>
-          </button>
-          <button class="tool-btn" id="search-open" type="button" aria-label="Search" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-overlay">
-            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
-            <span class="kbd-hint">Ctrl K</span>
-          </button>
-        </div>
-      </header>
-      <main id="main" tabindex="-1">
-        <slot />
-      </main>
-      <footer>
-        <p class="footer-stats">
-          <strong>{posts.length}</strong> {posts.length === 1 ? 'post' : 'posts'}<span class="sep">·</span><strong>{projects.length}</strong> {projects.length === 1 ? 'project' : 'projects'}<span class="sep">·</span><strong>0</strong> servers<span class="sep">·</span><strong>0</strong> trackers
-        </p>
-        <nav class="footer-row" aria-label="More pages">
-          {moreLinks.map((item) => (
-            <a href={item.href} class={path === item.href ? 'current' : undefined} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
-          ))}
-        </nav>
-        <nav class="footer-row" aria-label="Contact">
-          <a href={`mailto:${contact.email}`}>Email</a>
-          <a href={contact.github}>GitHub</a>
-          <a href="/rss.xml">RSS</a>
-          <a href="/llms.txt">llms.txt</a>
-        </nav>
-        <div class="footer-bottom">
-          <p class="copyright">© zhixing {year} — local-first, by default.</p>
-          <p class="footer-shortcuts"><kbd>Ctrl</kbd> <kbd>K</kbd> search · <kbd>Esc</kbd> close</p>
-        </div>
-      </footer>
-    </div>
-
-    <div class="search-overlay" id="search-overlay" hidden>
-      <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
-        <div class="search-head">
-          <input class="search-input" id="search-input" type="text" placeholder="Search posts, projects, pages…" autocomplete="off" spellcheck="false" aria-label="Search posts, projects, and pages" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
-          <button class="search-close" id="search-close" type="button" aria-label="Close search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"></path></svg>
-          </button>
-        </div>
-        <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
-        <div class="search-empty" id="search-empty" aria-hidden="true" hidden>No results. Try another keyword.</div>
-        <div class="visually-hidden" id="search-status" role="status" aria-live="polite"></div>
-        <div class="search-foot">
-          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-          <span><kbd>Enter</kbd> open</span>
-          <span><kbd>Esc</kbd> close</span>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      import '../scripts/site.js';
-    </script>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
   </body>
 </html>

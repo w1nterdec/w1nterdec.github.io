@@ -1,19 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { projects, contact } from '../data/site';
+import Redirect from '../components/Redirect.astro';
 ---
-
-<Base title="Projects — zhixing" description="Projects by zhixing: guimian, Lumen, FortressLife and more — small local-first tools for sleep, habits, and a personal agent on your own devices.">
-  <h1 class="page-title">Projects</h1>
-  <p class="page-lead">Small tools built in my spare time — mostly open source and local-first. Code lives on <a href={contact.github}>GitHub</a>.</p>
-  <ul class="items">
-    {projects.map((p) => (
-      <li>
-        <span class={`status-dot ${p.statusKind}`} aria-hidden="true"></span><a class="item-title" href={p.url}>{p.name}</a>
-        <span class="item-date">{p.status}</span>
-        <div class="item-desc">{p.detail}</div>
-        <div class="item-tags">{p.stack}{p.url === contact.github && ' · no public repo yet'}</div>
-      </li>
-    ))}
-  </ul>
-</Base>
+<Redirect to="/#notes" />

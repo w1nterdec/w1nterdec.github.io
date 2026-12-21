@@ -1,44 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
+import Redirect from '../../components/Redirect.astro';
 import { themes } from '../../data/site';
-
-export async function getStaticPaths() {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
-  return themes.map((theme) => ({
-    params: { slug: theme.slug },
-    props: { theme, posts: posts.filter((p) => p.data.themes.includes(theme.slug)) },
-  }));
+export function getStaticPaths() {
+  return themes.map((t) => ({ params: { slug: t.slug } }));
 }
-
-const { theme, posts } = Astro.props;
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-
-<Base title={`${theme.name} — zhixing`} description={`${theme.desc} Posts by zhixing on ${theme.name.toLowerCase()}, part of building toward a local-first personal agent.`}>
-  <h1 class="page-title">{theme.name}</h1>
-  <p class="page-lead">
-    {theme.desc.replace(/\.$/, '')}. {posts.length === 0 ? 'No posts yet.' : `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}.`}
-    {' '}<a href="/themes/">All themes</a>
-  </p>
-  {posts.length === 0 ? (
-    <p class="item-desc">
-      Nothing here yet — this thread is part of where the blog is heading, not
-      where it has been. In the meantime, browse <a href="/writing/">all posts</a>,
-      see the <a href="/projects/">projects</a> behind it, or
-      <a href="/subscribe/">subscribe</a> to catch the first post.
-    </p>
-  ) : (
-    <ul class="items">
-      {posts.map((post) => (
-        <li>
-          <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-          <span class="item-date">{fmt(post.data.date)}</span>
-          {post.data.description && <div class="item-desc">{post.data.description}</div>}
-        </li>
-      ))}
-    </ul>
-  )}
-</Base>
+<Redirect to="/#notes" />

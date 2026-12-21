@@ -36,6 +36,16 @@ export const projects = [
       'Healthy habits as a gentle game: one visible living thing that grows (v4.0 forest UI, one tree per zone), instead of punitive check-ins. Built with Kotlin and Compose behind a zero-network gateway — no INTERNET permission, no account, data never leaves the device.',
   },
   {
+    name: 'skills',
+    url: 'https://github.com/w1nterdec/skills',
+    desc: 'Reusable agent skills: closed-loop iteration, verification, and delivery discipline.',
+    status: 'Published · MIT',
+    statusKind: 'live',
+    stack: 'Agent Skills · Markdown',
+    detail:
+      'A small public library of agent skills distilled from my own workflow — closed-loop iteration, service verification, copyable-link delivery — installable with one command.',
+  },
+  {
     name: 'OpenNutriTracker fork',
     // TODO: link to the fork once it exists
     url: 'https://github.com/w1nterdec',

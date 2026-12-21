@@ -1,24 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { now } from '../data/site';
+import Redirect from '../components/Redirect.astro';
 ---
-
-<Base title="Now — zhixing" description="What zhixing is doing now: iterating on guimian, a local food database, this blog, and systematic study of LLM and deep-learning fundamentals.">
-  <h1 class="page-title">Now</h1>
-  <p class="page-lead">What I am doing now · updated {now.updated}</p>
-  <ul class="items">
-    {now.items.map((i) => (
-      <li>
-        <a class="item-title" href={i.url}>{i.title}</a>
-        <div class="item-desc">{i.desc}</div>
-      </li>
-    ))}
-  </ul>
-  <div class="article-body">
-    <p>
-      Next steps if you are new here: <a href="/start-here/">start here</a> for the
-      guided tour, <a href="/projects/">projects</a> for the work itself, or
-      <a href="/subscribe/">subscribe via RSS</a> to follow along.
-    </p>
-  </div>
-</Base>
+<Redirect to="/#bio" />

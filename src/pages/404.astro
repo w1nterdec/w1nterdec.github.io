@@ -1,34 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-
-const posts = (await getCollection('writing', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-
-<Base title="404 — zhixing" description="This page does not exist on zhixing's blog — it may have moved, or never did. Search, or head back to the homepage." noindex>
-  <h1 class="page-title">404</h1>
-  <div class="article-body">
-    <p>
-      This page does not exist — it may have moved, or never did.
-      <button class="search-cta" type="button" data-search-open>Search posts, projects, and pages</button>
-      (or press <kbd>Ctrl</kbd> <kbd>K</kbd>), or head <a href="/">back to the homepage</a>.
-    </p>
-    <p>
-      Looking for something specific? Try <a href="/writing/">all posts</a>,
-      <a href="/projects/">projects</a>, or <a href="/start-here/">start here</a>.
-    </p>
-    <h2>Latest posts</h2>
+<Base title="404 — zhixing" description="This page does not exist on zhixing's blog." noindex>
+  <div class="simple">
+    <h1>404</h1>
+    <p>This page does not exist — it may have moved, or never did. Head <a href="/">back to the homepage</a>.</p>
   </div>
-  <ul class="items">
-    {posts.map((post) => (
-      <li>
-        <a class="item-title" href={`/writing/${post.id}/`}>{post.data.title}</a>
-        <span class="item-date">{fmt(post.data.date)}</span>
-        {post.data.description && <div class="item-desc">{post.data.description}</div>}
-      </li>
-    ))}
-  </ul>
 </Base>

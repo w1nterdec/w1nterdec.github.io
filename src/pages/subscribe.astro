@@ -1,22 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { contact } from '../data/site';
-import SubscribeCard from '../components/SubscribeCard.astro';
+import Redirect from '../components/Redirect.astro';
 ---
-
-<Base title="Subscribe — zhixing" description="Subscribe to zhixing's blog via RSS — no newsletter, no tracking, just new posts on local-first software and personal agents in your reader.">
-  <h1 class="page-title">Subscribe</h1>
-  <div class="article-body">
-    <p>This blog has no email newsletter and does not track readers. Updates go out over RSS only:</p>
-    <ul>
-      <li>RSS feed: <a href="/rss.xml">https://w1nterdec.github.io/rss.xml</a></li>
-    </ul>
-    <p>
-      Paste that into any RSS reader (Feedly, Inoreader, NetNewsWire, and so on).
-      To talk directly, email me at
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>;
-      code updates are on <a href={contact.github}>GitHub</a>.
-    </p>
-  </div>
-  <SubscribeCard hideTitle />
-</Base>
+<Redirect to="/rss.xml" />

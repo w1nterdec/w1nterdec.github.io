@@ -1,19 +1,12 @@
 import { getCollection } from 'astro:content';
-import { themes } from '../data/site';
 
 export async function GET() {
   const site = 'https://w1nterdec.github.io';
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
-  const paths = [
-    '/', '/writing/', '/themes/', '/projects/', '/speaking/', '/about/',
-    '/start-here/', '/subscribe/', '/readme/', '/how-i-can-help/', '/now/', '/tag/',
-    ...themes.map((t) => `/themes/${t.slug}/`),
-    ...tags.map((t) => `/tag/${encodeURIComponent(t)}/`),
-    ...posts.map((p) => `/writing/${p.id}/`),
-  ];
+  // Single-page index (leerob-style): only home + posts are canonical.
+  const paths = ['/', ...posts.map((p) => `/writing/${p.id}/`)];
   const lastmod = new Map(
     posts.map((p) => [
       `/writing/${p.id}/`,

@@ -1,68 +1,26 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SubscribeCard from '../../components/SubscribeCard.astro';
 import { contact, identity, personJsonLd } from '../../data/site';
+import { avatarDataUri } from '../../data/avatar';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  return posts.map((post, i) => {
-    // Rank by shared themes first (then recency); prev/next are excluded
-    // so "Keep reading" never duplicates the Older/Newer links below.
-    const related = posts
-      .filter(
-        (p) =>
-          p.id !== post.id &&
-          p.id !== posts[i - 1]?.id &&
-          p.id !== posts[i + 1]?.id,
-      )
-      .map((p) => ({
-        p,
-        shared: p.data.themes.filter((t) => post.data.themes.includes(t)).length,
-      }))
-      .filter(({ shared }) => shared > 0)
-      .sort((a, b) => b.shared - a.shared || b.p.data.date.valueOf() - a.p.data.date.valueOf())
-      .map(({ p }) => p);
-    return {
-      params: { slug: post.id },
-      props: {
-        post,
-        newer: posts[i - 1] ?? null,
-        older: posts[i + 1] ?? null,
-        related: related.slice(0, 3),
-      },
-    };
-  });
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-const { post, newer, older, related } = Astro.props;
-const { Content, headings } = await render(post);
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-// Latin words at ~220/min; CJK characters at ~400/min (whitespace
-// splitting alone would call a long Chinese post a 1-minute read).
-const bodyText = post.body ?? '';
-const cjk = (bodyText.match(/[\u3400-\u9fff\uf900-\ufaff]/g) ?? []).length;
-const words = bodyText.replace(/[\u3400-\u9fff\uf900-\ufaff]/g, ' ').split(/\s+/).filter(Boolean).length;
-const minutes = Math.max(1, Math.round(words / 220 + cjk / 400));
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const url = `https://w1nterdec.github.io/writing/${post.id}/`;
-const year = post.data.date.getFullYear();
-const bibtex = `@misc{zhixing${year}${post.id.replace(/-/g, '')},
-  author = {zhixing},
-  title  = {${post.data.title}},
-  year   = {${year}},
-  url    = {${url}}
-}`;
-const plainCite = `zhixing. "${post.data.title}." ${fmt(post.data.date)}. ${url}`;
-const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=${encodeURIComponent(url)}`;
 ---
 
 <Base
   title={`${post.data.title} — zhixing`}
   description={post.data.description}
-  reader
   ogType="article"
   jsonLd={{
     '@context': 'https://schema.org',
@@ -81,72 +39,20 @@ const shareMail = `mailto:?subject=${encodeURIComponent(post.data.title)}&body=$
     isPartOf: { '@type': 'WebSite', '@id': `${identity.url}/#website`, name: identity.name, url: `${identity.url}/` },
   }}
 >
-  <div class="article-wrap">
-  {toc.length > 1 && (
-    <nav class="toc" aria-label="Table of contents">
-      <div class="toc-inner">
-        <div class="toc-title">CONTENTS</div>
-        {toc.map((h) => (
-          <a href={`#${h.slug}`} class={h.depth === 3 ? 'depth-3' : undefined}>{h.text}</a>
-        ))}
-      </div>
-    </nav>
-  )}
   <article class="article">
     <h1>{post.data.title}</h1>
     <p class="article-meta">
-      <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
-      {' · '}{minutes} min read
-      {post.data.updated && fmt(post.data.updated) !== fmt(post.data.date) && (
-        <> · updated <time datetime={fmt(post.data.updated)}>{fmt(post.data.updated)}</time></>
-      )}
-      {post.data.tags.map((t) => <> · <a href={`/tag/${t}/`}>#{t}</a></>)}
+      <a href="/">
+        <img src={avatarDataUri} alt="" width="28" height="28" />
+        <span><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time> · zhixing</span>
+      </a>
     </p>
-    <div class="wave" aria-hidden="true"></div>
     <div class="article-body">
       <Content />
     </div>
-
-    <div class="article-end">
-      <div class="section-head"><h2>Cite this post</h2></div>
-      <div class="cite-box">{plainCite}{'\n\n'}{bibtex}</div>
-      <div class="share-row">
-        <a href={shareMail}>Share by email</a>
-        <button type="button" data-copy={url}>Copy link</button>
-        <button type="button" data-copy={bibtex}>Copy BibTeX</button>
-      </div>
-    </div>
-
-    {(related.length > 0 || older || newer) && (
-      <section>
-        <div class="section-head">
-          <h2>Keep reading</h2>
-          <a class="all" href="/writing/">All posts →</a>
-        </div>
-        {related.length > 0 && (
-          <ul class="items">
-            {related.map((p) => (
-              <li>
-                <a class="item-title" href={`/writing/${p.id}/`}>{p.data.title}</a>
-                {p.data.description && <div class="item-desc">{p.data.description}</div>}
-              </li>
-            ))}
-          </ul>
-        )}
-        <nav class="prev-next" aria-label="Post navigation">
-          {older && <a href={`/writing/${older.id}/`}>← Older: {older.data.title}</a>}
-          {newer && <a href={`/writing/${newer.id}/`}>Newer: {newer.data.title} →</a>}
-        </nav>
-      </section>
-    )}
-
-    <p class="article-crosslink">
-      More from zhixing: <a href="/projects/">projects</a> ·
-      <a href={contact.github}>code on GitHub</a> ·
-      <a href="/start-here/">start here</a> · <a href="/about/">about</a>
+    <p class="article-end">
+      <a href="/#blogs">← All posts</a> · <a href={contact.github}>GitHub</a> ·
+      <a href={`mailto:${contact.email}`}>Email</a> · <a href="/rss.xml">RSS</a>
     </p>
-    <SubscribeCard />
-    <a class="back-link" href="/writing/">← All posts</a>
   </article>
-  </div>
 </Base>
