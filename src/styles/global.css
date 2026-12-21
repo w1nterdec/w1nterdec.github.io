@@ -23,10 +23,8 @@ mark{background:linear-gradient(transparent 62%,#a5d6f2 62%);color:inherit;paddi
 .home{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:64px;max-width:1280px;margin:0 auto;padding:48px 48px 96px}
 .home-main{min-width:0}
 .home h1{font-size:40px;line-height:48px;margin:0 0 40px;letter-spacing:-.01em}
-.home-visual{position:sticky;top:48px;height:calc(100vh - 96px);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#dceef9 0%,#a5d6f2 55%,#7db8dd 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px}
-.home-visual .visual-art{width:min(72%,420px);aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.7)}
-.home-visual .visual-word{font-family:var(--serif);font-style:italic;font-size:28px;color:#0b2233}
-.home-visual .visual-sub{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#33566e;margin-top:-18px}
+.home-visual{position:sticky;top:48px;height:calc(100vh - 96px);border-radius:8px;overflow:hidden;background:#dceef9}
+.home-visual .visual-art{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
 .section{margin-top:56px}
 .bio-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:20px;font-family:var(--sans);font-size:14px}
 .bio-head .bio-label{font-weight:600}
@@ -91,8 +89,7 @@ details p,details li{font-size:16px;line-height:28px}
 .simple h1{font-size:36px;line-height:42px;margin:0 0 24px}
 @media(max-width:1100px){
   .home{grid-template-columns:minmax(0,600px);justify-content:center;padding:40px 24px 80px}
-  .home-visual{position:static;height:auto;order:-1;padding:32px}
-  .home-visual .visual-art{width:min(56%,300px)}
+  .home-visual{position:static;height:min(70vh,560px);order:-1}
 }
 @media(max-width:640px){
   body{font-size:16px;line-height:30px}

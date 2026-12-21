@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { projects, themes, contact, principles, experience, footprints, identity, personJsonLd } from '../data/site';
+import { homeVisual } from '../data/visual';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -189,18 +190,7 @@ const monthYear = (d: Date) =>
     </div>
 
     <aside class="home-visual" aria-hidden="true">
-      <svg class="visual-art" viewBox="0 0 360 360" focusable="false">
-        <defs><linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fafd"/><stop offset="1" stop-color="#cfe9f7"/></linearGradient></defs>
-        <rect width="360" height="360" fill="url(#hv)"/>
-        <circle cx="268" cy="76" r="32" fill="#ffffff"/>
-        <path d="M0 252 L92 148 L152 216 L228 118 L360 256 L360 360 L0 360 Z" fill="#8fc7e8"/>
-        <path d="M0 304 L112 216 L192 282 L272 204 L360 302 L360 360 L0 360 Z" fill="#5b97bd"/>
-        <path d="M228 118 L252 148 L228 161 L205 147 Z" fill="#ffffff"/>
-        <path d="M92 148 L111 172 L92 183 L74 171 Z" fill="#ffffff"/>
-        <g fill="#ffffff"><circle cx="48" cy="60" r="3.5"/><circle cx="118" cy="40" r="3"/><circle cx="178" cy="82" r="3.5"/><circle cx="316" cy="142" r="3"/><circle cx="66" cy="122" r="2.5"/><circle cx="150" cy="118" r="2.5"/></g>
-      </svg>
-      <div class="visual-word">w1nter</div>
-      <div class="visual-sub">local-first, by default</div>
+      <img class="visual-art" src={homeVisual} alt="" width="640" height="1058" />
     </aside>
   </div>
 
