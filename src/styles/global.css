@@ -47,11 +47,11 @@ mark{background:linear-gradient(transparent 64%,var(--marker) 64%);color:inherit
 .section-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
 .section-head h2{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0}
 .section-head h2::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ice);margin-right:10px;vertical-align:2px}
-.bio-toggle{display:flex;gap:16px;font-family:var(--sans);font-size:13px}
-.bio-toggle button{appearance:none;background:none;border:0;padding:6px 0;font:inherit;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent}
-.bio-toggle button[aria-pressed="true"]{color:var(--ink);border-bottom:2px solid var(--ice-deep)}
-.bio-toggle button:hover{color:var(--ink)}
-#bio-long h3{font-size:17px;margin:32px 0 8px}
+.profile-toggle{display:flex;gap:16px;font-family:var(--sans);font-size:13px}
+.profile-toggle button{appearance:none;background:none;border:0;padding:6px 0;font:inherit;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent}
+.profile-toggle button[aria-pressed="true"]{color:var(--ink);border-bottom:2px solid var(--ice-deep)}
+.profile-toggle button:hover{color:var(--ink)}
+#profile-long h3{font-size:17px;margin:32px 0 8px}
 details{border-top:1px solid var(--line);padding:11px 0;margin-top:8px}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-family:var(--sans);font-size:14px}
@@ -143,4 +143,4 @@ details li{margin-bottom:6px}
   .article h1{font-size:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a{transition:none}}
-@media print{.home-visual,.bio-toggle{display:none}.home{grid-template-columns:1fr;padding:0}#bio-default{display:none}#bio-long{display:block!important}}
+@media print{.home-visual,.profile-toggle{display:none}.home{grid-template-columns:1fr;padding:0}#profile-short{display:none}#profile-long{display:block!important}}

@@ -23,10 +23,10 @@ On **December 14, 2026**, I closed that site and archived it. The files and cert
 
 On **December 19, 2026**, the blog came back as pure static files on GitHub Pages: Astro builds the site, GitHub Actions deploys it, and a `git push` is the entire publishing flow. No server, no database, no certificate renewals, no monthly bill. The old posts that mattered were migrated; the theme demo content was left behind in the archive where it belongs.
 
-For the design, I borrowed the restraint of [Eugene Yan's site](https://eugeneyan.com/) — a single column, serif body text, marker highlights — since recoloured to a w1nter ice blue, because the identity layer should be mine, not borrowed, sections that are just lists with honest one-line descriptions. The best personal sites in the AI world are almost all this plain, and that plainness is the point: the credibility is in the content density, not the decoration. I also switched the whole site to English, since most of what I read and build on is in English anyway.
+For the design, I started from other people's restraint — a single column, serif body text, dated rows — then rebuilt it as my own academic-CV index: identity block, education, selected projects, writing, recoloured to a w1nter ice blue, because the identity layer should be mine, not borrowed. The best personal sites in the AI world are almost all this plain, and that plainness is the point: the credibility is in the content density, not the decoration. I also switched the whole site to English, since most of what I read and build on is in English anyway.
 
 ## The rule now
 
-The blog follows the same rule as my other projects: if it can stay local, it doesn't go to the cloud; if it can be restrained, it doesn't get bloated. A few KB of JavaScript for search and themes, system fonts, no tracking, no account. Infrastructure I never have to think about, so the thinking can go into the posts.
+The blog follows the same rule as my other projects: if it can stay local, it doesn't go to the cloud; if it can be restrained, it doesn't get bloated. A few KB of JavaScript for one profile toggle, system fonts, no tracking, no account. Infrastructure I never have to think about, so the thinking can go into the posts.
 
 Third time is hopefully the quiet one.

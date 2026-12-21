@@ -5,7 +5,7 @@ export async function GET() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
-  // Single-page index (leerob-style): only home + posts are canonical.
+  // Single-page index: only home + posts are canonical.
   const paths = ['/', ...posts.map((p) => `/writing/${p.id}/`)];
   const lastmod = new Map(
     posts.map((p) => [

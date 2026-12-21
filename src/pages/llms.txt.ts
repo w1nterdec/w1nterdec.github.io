@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { contact, projects, themes, identity } from '../data/site';
+import { contact, projects, identity } from '../data/site';
 
 export async function GET() {
   const site = 'https://w1nterdec.github.io';
@@ -19,13 +19,11 @@ export async function GET() {
       (p) => `- [${p.data.title}](${site}/writing/${p.id}/)${p.data.description ? `: ${p.data.description}` : ''}`,
     ),
     '',
-    `## Projects (${projects.length})`,
+    '## Selected Projects (5)',
     '',
-    ...projects.map((p) => `- [${p.name}](${p.url}): ${p.desc}`),
-    '',
-    '## Themes',
-    '',
-    ...themes.map((t) => `- ${t.name}: ${t.desc}`),
+    ...projects
+      .filter((p) => ['Lumen', 'guimian', 'techrag-lab', 'FortressLife', 'skills'].includes(p.name))
+      .map((p) => `- [${p.name}](${p.url}): ${p.desc}`),
     '',
     '## Pages',
     '',

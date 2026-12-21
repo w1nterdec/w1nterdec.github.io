@@ -68,13 +68,13 @@ const nowLines = [
       <section class="section" id="bio">
         <div class="section-head">
           <h2>Profile</h2>
-          <div class="bio-toggle" role="group" aria-label="Profile length">
-            <button type="button" id="bio-default-btn" aria-pressed="true">Short</button>
-            <button type="button" id="bio-long-btn" aria-pressed="false">Long</button>
+          <div class="profile-toggle" role="group" aria-label="Profile length">
+            <button type="button" id="profile-short-btn" aria-pressed="true">Short</button>
+            <button type="button" id="profile-long-btn" aria-pressed="false">Long</button>
           </div>
         </div>
 
-        <div id="bio-default">
+        <div id="profile-short">
           <p>
             I'm a junior in Information and Computing Science in Wuhan. Most of
             what I build starts as a tool for myself — sleep, habits, and food
@@ -87,7 +87,7 @@ const nowLines = [
           </p>
         </div>
 
-        <div id="bio-long" hidden>
+        <div id="profile-long" hidden>
           <p>
             On GitHub since November 2024. The thread through everything below
             is simple: data stays on the device, offline is the default, and
@@ -202,10 +202,10 @@ const nowLines = [
 
   <script is:inline>
     (function () {
-      var def = document.getElementById('bio-default');
-      var long = document.getElementById('bio-long');
-      var bDef = document.getElementById('bio-default-btn');
-      var bLong = document.getElementById('bio-long-btn');
+      var def = document.getElementById('profile-short');
+      var long = document.getElementById('profile-long');
+      var bDef = document.getElementById('profile-short-btn');
+      var bLong = document.getElementById('profile-long-btn');
       function show(longMode) {
         def.hidden = longMode;
         long.hidden = !longMode;
@@ -214,7 +214,7 @@ const nowLines = [
       }
       bDef.addEventListener('click', function () { show(false); });
       bLong.addEventListener('click', function () { show(true); });
-      if (location.hash === '#bio-long') show(true);
+      if (location.hash === '#profile-long') show(true);
     })();
   </script>
 </Base>
