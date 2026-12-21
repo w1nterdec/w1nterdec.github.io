@@ -4,15 +4,15 @@ import Base from '../layouts/Base.astro';
 <Base title="About — zhixing">
   <article>
     <h2>About</h2>
-    <p>I'm zhixing, a junior studying Information and Computing Science in Wuhan, and an indie developer the rest of the time. I build small local-first tools — a CBT-I sleep coach, a personal agent, an offline habit builder — on one rule: if it can stay on the device, it doesn't go to the cloud.</p>
-    <p>This blog is where I write about that work: study notes, project write-ups, and questions I don't have answers to yet.</p>
+    <p>I'm zhixing, a junior studying Information and Computing Science in Wuhan, and an indie developer the rest of the time. I build small tools around problems I actually have — sleep, habits, and getting an agent to do useful work — and I study LLM and deep-learning fundamentals alongside them.</p>
+    <p>This blog is where I write about that work: study notes, project write-ups, and questions I don't have answers to yet. The questions I keep coming back to: how much of a personal agent can keep its records on my own server while renting inference through an API like OpenRouter, without giving up usefulness? Can a health or habit tool stay offline and still be something I open every day? And how do I learn the fundamentals deeply enough to build with models, not just call them?</p>
     <h3>Projects</h3>
     <ul>
-      <li><a href="https://github.com/w1nterdec/lumen">Lumen</a> — local-first personal agent.</li>
-      <li><a href="https://github.com/w1nterdec/guimian">guimian</a> — CBT-I sleep coach; data stays on the phone.</li>
-      <li><a href="https://github.com/w1nterdec/techrag-lab">techrag-lab</a> — PyTorch training and LoRA/QLoRA experiments.</li>
-      <li><a href="https://github.com/w1nterdec/FortressLife">FortressLife</a> — offline habit builder.</li>
-      <li><a href="https://github.com/w1nterdec/skills">skills</a> — reusable agent skills.</li>
+      <li><a href="/writing/guimian-sleep-coach/">guimian</a> — a CBT-I sleep coach that keeps the diary on the phone instead of behind an account and a cloud upload. I use it for my own diary; it is still being iterated on. Code: <a href="https://github.com/w1nterdec/guimian">github.com/w1nterdec/guimian</a>.</li>
+      <li><a href="/writing/an-agent-that-cannot-send-email/">Lumen</a> — a personal agent that should act on my schedule and tasks, not just push information at me. Backend and frontend are built; it is designed to be self-hosted but is not yet deployed, and model calls are designed to go out to OpenRouter, so it is not an offline or on-device app. Code: <a href="https://github.com/w1nterdec/lumen">github.com/w1nterdec/lumen</a>.</li>
+      <li><a href="https://github.com/w1nterdec/techrag-lab">techrag-lab</a> — calling model APIs is not the same as understanding them. An ongoing study repo: PyTorch training, Hugging Face model evaluation, and LoRA/QLoRA fine-tuning experiments.</li>
+      <li><a href="https://github.com/w1nterdec/FortressLife">FortressLife</a> — habit check-ins usually punish missed days and demand an account. An offline habit builder built around one visible living thing instead; its backend exists but is not connected to it — sync and deployment are still undecided. Where it sits among my projects: <a href="/writing/local-first-is-a-spectrum/">local-first is a spectrum</a>.</li>
+      <li><a href="/writing/criticism-becomes-constraint/">skills</a> — agent workflows I would otherwise re-teach every session, written down as reusable skills. Published as a small public catalog (<a href="https://github.com/w1nterdec/skills">github.com/w1nterdec/skills</a>); it grows when a workflow survives real use.</li>
     </ul>
     <h3>Contact</h3>
     <p><a href="https://github.com/w1nterdec">github.com/w1nterdec</a><br />

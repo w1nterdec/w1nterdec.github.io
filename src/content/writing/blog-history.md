@@ -1,37 +1,29 @@
 ---
-title: "Four lives of a small blog"
+title: "Five lives of a small blog"
 date: 2026-12-19
 updated: 2026-12-21
-description: "From an AstroPaper site on a VPS, to an archived folder, to zero-cost static hosting on GitHub Pages — and why restraint won."
+description: "A timeline of this blog: a VPS site, then four forms in three days on GitHub Pages, ending in the minimalist framework that is current now."
 genre: update
 domains: [tools]
 tags: ["blog", "devlog"]
 ---
 
-This blog has had four lives in about three months: a VPS site, a zero-cost static site, a single-page index, and the current article stream.
+This blog has had five forms in a few months. The timeline below is the short version; the hosting decision and the design decision turned out to be separate problems.
 
-## First life: a VPS and good intentions
+| Date | Form | Why it ended | What it left behind |
+| --- | --- | --- | --- |
+| Until 2026-12-14 | AstroPaper-based site on my own VPS, behind Nginx, on a custom domain, with a CMS experiment on top | Publishing meant patching a server, renewing certificates, and debugging deploy failures — maintenance had replaced writing | An archived, checksum-verified backup, and a small set of posts worth migrating; theme demo content was dropped |
+| 2026-12-19 | Relaunched on GitHub Pages (Astro + GitHub Actions), design replicated from eugeneyan.com, whole site in English | Two days later I wanted it simpler, closer to a resume | Zero-cost static hosting and a `git push` publishing flow; no server, database, or certificate to maintain |
+| 2026-12-21 | Single-page index replicated from leerob.com: profile, projects, and writing on one page | The replication felt rough, and a page about me was not a place to write | A clearer sense of what belonged on an About page instead of a single page |
+| 2026-12-21 | Personalized version of that page: minimalist academic-resume style | Still not the long-term blog I wanted — effort was going into presentation, not posts | The decision to keep identity and projects on the About page and strip the rest |
+| 2026-12-21 (current) | Minimalist framework modeled on Terence Tao's *What's new*: header and navigation, full-text article stream, sidebar with recent posts, archives, and categories | — | The current site. The framework is settled; what remains is writing |
 
-The first version was an AstroPaper-based site running on my own VPS, behind Nginx, with a custom domain and a deploy pipeline I was quietly proud of. It looked great. It also came with a server to patch, certificates to renew, a CMS experiment that added login flows and split repositories, and a growing list of small ways for publishing to break — including one memorable evening when a merged post failed to build over an image path.
+## What the moves cost
 
-None of that was the point. I wanted to write; I was maintaining infrastructure instead.
+The VPS version cost upkeep: every post went through infrastructure I had to keep alive, and at least one merged post failed to build over an image path. Archiving it on December 14 meant a few days with no blog at all, plus backup and domain cleanup that produced nothing readable.
 
-## The archive
+The GitHub Pages moves cost time instead of money. Four forms in three days (December 19–21) meant hours spent replicating and then un-replicating other people's sites, while the post count barely moved. The current site also carries a small maintenance tail from those moves: a set of stub redirects for old routes, plus one redirect for a renamed post slug, so earlier URLs land somewhere sensible instead of returning 404.
 
-On **December 14, 2026**, I closed that site and archived it. The files and certificates were backed up and checksum-verified, the domain was left to rest, and for a few days the blog simply did not exist. That pause was useful. It separated two questions I had been tangling together: *do I want a blog?* (yes) and *do I want to run a server for it?* (no).
+## What is still unresolved
 
-## Second life: zero-cost static
-
-On **December 19, 2026**, the blog came back as pure static files on GitHub Pages: Astro builds the site, GitHub Actions deploys it, and a `git push` is the entire publishing flow. No server, no database, no certificate renewals, no monthly bill. The old posts that mattered were migrated; the theme demo content was left behind in the archive where it belongs.
-
-The design kept changing after that. Each version taught the same lesson from a different angle.
-
-## Third life: one page
-
-On **December 21, 2026**, the site became a single-page index: profile, education, selected projects, writing, skills, and now on one page, with the old routes kept as redirects to its sections. It looked tidy. It was also a page about me, when what I actually wanted was a place to write.
-
-## Fourth life: an article stream
-
-Later the same day, the design was stripped back to a framework: a header, a navigation line, articles in full on the homepage, and a sidebar with recent posts, archives, and categories. No illustration, no decoration. The identity and project list moved to the About page, where they belong.
-
-That is the current version: static files on GitHub Pages, and the work from here is writing.
+The framework question is closed; the content question is not. There is no posting schedule, and I do not yet know what rhythm study and project work will actually sustain — weekly notes, or a post only when something is finished enough to explain. The next few months of posts, not another redesign, will answer that.
