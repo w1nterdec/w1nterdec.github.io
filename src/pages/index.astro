@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { projects, themes, contact, principles, experience, footprints, identity, personJsonLd } from '../data/site';
+import { projects, themes, contact, principles, footprints, identity, personJsonLd } from '../data/site';
 import { homeVisual } from '../data/visual';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -9,6 +9,17 @@ const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
 );
 const monthYear = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const skills = [
+  { label: 'Languages', items: 'Python · TypeScript · Kotlin · JavaScript' },
+  { label: 'ML / AI', items: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG · model evaluation' },
+  { label: 'Building', items: 'FastAPI · React · Astro · Capacitor · Flutter · Jetpack Compose' },
+  { label: 'Tools', items: 'Linux · Docker · Git / GitHub · local-first storage (Dexie, SQLite)' },
+];
+const nowLines = [
+  { when: 'Dec 2026', text: 'Iterating guimian, the CBT-I sleep coach; reminders and scales under repair.' },
+  { when: 'Dec 2026', text: 'Designing a purely local nutrition tool — AI names the dish, numbers stay local.' },
+  { when: 'Ongoing', text: 'Studying LLM and deep-learning fundamentals, systematically and in the open.' },
+];
 ---
 
 <Base
@@ -32,104 +43,68 @@ const monthYear = (d: Date) =>
 >
   <div class="home">
     <div class="home-main">
-      <h1>@w1nterdec</h1>
+      <header class="identity">
+        <p class="kicker"><span class="ice-dot" aria-hidden="true"></span>Wuhan, China — w1nter, by temperament</p>
+        <h1>zhixing <span class="handle">@w1nterdec</span></h1>
+        <p class="lede">
+          Junior in Information and Computing Science; indie developer
+          <mark>building toward a local-first personal agent</mark> — one that
+          runs my schedule, daily life, and entertainment, not just pushes
+          information.
+        </p>
+        <p class="contact-row">
+          <a href={contact.github}>GitHub</a><span aria-hidden="true">·</span>
+          <a href={`mailto:${contact.email}`}>Email</a><span aria-hidden="true">·</span>
+          <a href="/rss.xml">RSS</a><span aria-hidden="true">·</span>
+          <a href="/llms.txt">llms.txt</a>
+        </p>
+        <p class="stats-line">{posts.length} posts · {projects.length} projects · 0 servers · 0 trackers</p>
+      </header>
 
-      <section class="section" id="bio" style="margin-top:0">
-        <div class="bio-head">
-          <span class="bio-label">Bio</span>
-          <div class="bio-toggle" role="group" aria-label="Bio length">
-            <button type="button" id="bio-default-btn" aria-pressed="true">Default</button>
+      <section class="section" id="bio">
+        <div class="section-head">
+          <h2>Profile</h2>
+          <div class="bio-toggle" role="group" aria-label="Profile length">
+            <button type="button" id="bio-default-btn" aria-pressed="true">Short</button>
             <button type="button" id="bio-long-btn" aria-pressed="false">Long</button>
           </div>
         </div>
 
         <div id="bio-default">
           <p>
-            I'm <mark>building toward a local-first personal agent</mark> — one
-            that runs my schedule, daily life, and entertainment, not just
-            pushes information. I'm zhixing, a junior studying Information and
-            Computing Science in Wuhan, and an indie developer the rest of the
-            time, starting from small tools for sleep, habits, and writing.
-          </p>
-          <p>
-            One rule runs through all of it: if it can stay on the device, it
-            doesn't go to the cloud. Like winter, I prefer things quiet, spare,
-            and built to last the cold. Code lives on
-            <a href={contact.github}>GitHub</a>; you can also reach me by
-            <a href={`mailto:${contact.email}`}>email</a> or follow along via
-            <a href="/rss.xml">RSS</a>.
+            Most of what I build starts as a tool for myself — a CBT-I sleep
+            coach, an offline habit builder, a personal agent — under one rule:
+            if it can stay on the device, it doesn't go to the cloud. Like
+            winter, I prefer things quiet, spare, and built to last the cold.
           </p>
         </div>
 
         <div id="bio-long" hidden>
+          <p class="motto"><em>Attention is all you need.</em></p>
           <p>
-            Hi, I'm <strong>zhixing</strong> (w1nter) — a junior studying
-            Information and Computing Science in Wuhan, and an indie developer
-            the rest of the time. On GitHub since 2024-11.
+            I'm zhixing (w1nter), a junior studying Information and Computing
+            Science in Wuhan, and an indie developer the rest of the time. On
+            GitHub since November 2024. Most of what I build starts as a tool
+            for myself: guimian keeps my sleep diary on my phone; Lumen is a
+            local-first personal agent; FortressLife is an offline habit
+            builder with no account and no network permission; techrag-lab is
+            where I study fine-tuning, RAG, and evaluation hands-on. The
+            thread through all of it is local-first: data stays on the device,
+            offline is the default, and software should be small enough to
+            understand.
           </p>
-          <p><em>Attention Is All You Need.</em></p>
-          <p>
-            Most of what I build starts as a tool for myself: guimian, a CBT-I
-            sleep coach that keeps my sleep diary on my phone; Lumen, a
-            local-first personal agent; FortressLife, an offline habit builder
-            with no account and no network permission; and techrag-lab, where I
-            study LLM fine-tuning, RAG, and evaluation hands-on. The thread
-            through all of it is local-first: data stays on the device, offline
-            is the default, and software should be small enough to understand.
-          </p>
-          <div class="bio-visuals">
-            <button type="button" data-lightbox aria-label="Enlarge winter visual">
-              <svg viewBox="0 0 360 360" role="img" aria-label="Abstract ice-blue winter ridges">
-                <defs><linearGradient id="bv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f3fa"/><stop offset="1" stop-color="#a5d6f2"/></linearGradient></defs>
-                <rect width="360" height="360" fill="url(#bv1)"/>
-                <circle cx="272" cy="78" r="30" fill="#ffffff" opacity="0.85"/>
-                <path d="M0 250 L90 150 L150 215 L225 120 L360 255 L360 360 L0 360 Z" fill="#7db8dd"/>
-                <path d="M0 300 L110 215 L190 280 L270 205 L360 300 L360 360 L0 360 Z" fill="#4a86ad"/>
-                <path d="M225 120 L248 148 L225 160 L203 147 Z" fill="#ffffff"/>
-                <path d="M90 150 L108 172 L90 182 L73 171 Z" fill="#ffffff"/>
-                <g fill="#ffffff"><circle cx="52" cy="64" r="3"/><circle cx="120" cy="42" r="2.5"/><circle cx="180" cy="80" r="3"/><circle cx="310" cy="140" r="2.5"/><circle cx="70" cy="120" r="2"/></g>
-                <text x="28" y="332" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#ffffff">w1nter</text>
-              </svg>
-            </button>
-            <button type="button" data-lightbox aria-label="Enlarge local-first visual">
-              <svg viewBox="0 0 360 360" role="img" aria-label="Abstract local-first device loop">
-                <rect width="360" height="360" fill="#0b2233"/>
-                <circle cx="180" cy="168" r="96" fill="none" stroke="#a5d6f2" stroke-width="2" stroke-dasharray="6 8"/>
-                <circle cx="180" cy="72" r="10" fill="#a5d6f2"/>
-                <circle cx="276" cy="168" r="10" fill="#7db8dd"/>
-                <circle cx="180" cy="264" r="10" fill="#a5d6f2"/>
-                <circle cx="84" cy="168" r="10" fill="#7db8dd"/>
-                <rect x="146" y="118" width="68" height="104" rx="10" fill="none" stroke="#ffffff" stroke-width="3"/>
-                <line x1="166" y1="204" x2="194" y2="204" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                <text x="180" y="326" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#dceef9">local-first</text>
-              </svg>
-            </button>
-            <p class="visual-note">Wuhan, China. Footprints: {footprints.join(' · ')}.</p>
-          </div>
-          <h2>Where this is going</h2>
+          <h3>Where this is going</h3>
           <p>
             The direction is a local-first personal agent that actually runs
             things — schedule, daily life, entertainment — instead of only
-            pushing information, with Lumen as its starting point. Around it, a
-            small ecosystem is taking shape: guimian for sleep, FortressLife
+            pushing information, with Lumen as its starting point. Around it,
+            a small ecosystem is taking shape: guimian for sleep, FortressLife
             for habits, a local nutrition tool next, and this blog for writing
             — pieces of a personal data loop that stays on my own devices. On
-            the engineering side, I'm moving from fine-tuning, RAG, and
-            evaluation experiments toward agents that ship, with decisions
-            backed by evidence. Slowly, and in the open.
+            the engineering side, I'm moving from experiments toward agents
+            that ship, with decisions backed by evidence. Slowly, and in the
+            open.
           </p>
-          <h2>Experience</h2>
-          <ul class="timeline">
-            {experience.map((e) => (
-              <li>
-                <span class="when">{e.when}</span>
-                <div class="what">
-                  {e.url ? <a href={e.url}>{e.title}</a> : <span>{e.title}</span>}
-                  <div class="item-desc">{e.desc}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
           <details>
             <summary>Local-first, by default</summary>
             <ul>
@@ -142,55 +117,103 @@ const monthYear = (d: Date) =>
               Pure static Astro on GitHub Pages: no server, no trackers, a few
               KB of JS. It is on its third life — the story is in
               <a href="/writing/blog-history/">Three lives of a small blog</a>.
+              Footprints so far: {footprints.join(' · ')}.
             </p>
           </details>
         </div>
       </section>
 
+      <section class="section" id="education">
+        <div class="section-head"><h2>Education</h2></div>
+        <ul class="rows">
+          <li>
+            <span class="row-when">Present</span>
+            <div class="row-what">
+              Undergraduate, Information and Computing Science — junior year, Wuhan
+              <div class="row-desc">
+                Focus: LLM engineering (fine-tuning, RAG, evaluation), Python,
+                and software-engineering fundamentals.
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="row-when">Interests</span>
+            <div class="row-what">
+              {themes.map((t, i) => (
+                <>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}{t.name}</>
+              ))}
+            </div>
+          </li>
+        </ul>
+      </section>
+
       <section class="section" id="notes">
-        <h2>Notes</h2>
-        <ul class="notes">
+        <div class="section-head"><h2>Selected Projects</h2></div>
+        <ul class="projects">
           {projects.map((p) => (
             <li>
-              <a href={p.url}>{p.name}</a>
-              <span class="note-desc">{p.desc}</span>
-            </li>
-          ))}
-          {themes.map((t) => (
-            <li>
-              <a href="#blogs">{t.name}</a>
-              <span class="note-desc">{t.desc}</span>
+              <div class="project-head">
+                <a class="project-name" href={p.url}>{p.name}</a>
+                <span class="project-status">{p.status}</span>
+              </div>
+              <p class="project-desc">{p.desc}</p>
+              <p class="project-stack">{p.stack}</p>
             </li>
           ))}
         </ul>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-head"><h2>Skills</h2></div>
+        <dl class="skills">
+          {skills.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section class="section" id="blogs">
-        <h2>Blogs</h2>
-        <ul class="blogs">
+        <div class="section-head"><h2>Writing</h2></div>
+        <ul class="rows writing-rows">
           {posts.map((post) => (
             <li>
-              <a href={`/writing/${post.id}/`}>
-                <span class="blog-title">{post.data.title}</span>
-                <span class="blog-date">
-                  <time datetime={post.data.date.toISOString().slice(0, 10)}>{monthYear(post.data.date)}</time>
-                </span>
-              </a>
+              <span class="row-when">
+                <time datetime={post.data.date.toISOString().slice(0, 10)}>{monthYear(post.data.date)}</time>
+              </span>
+              <div class="row-what">
+                <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <p class="home-foot">
-        <a href={contact.github}>GitHub</a>
-        <a href={`mailto:${contact.email}`}>Email</a>
-        <a href="/rss.xml">RSS</a>
-        <a href="/llms.txt">llms.txt</a>
-      </p>
+      <section class="section" id="now">
+        <div class="section-head"><h2>Now</h2></div>
+        <ul class="rows">
+          {nowLines.map((n) => (
+            <li>
+              <span class="row-when">{n.when}</span>
+              <div class="row-what">{n.text}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer class="home-foot">
+        <span>© 2026 zhixing</span>
+        <span aria-hidden="true">·</span><span>Built with Astro, hosted on GitHub Pages — no server, no trackers</span>
+      </footer>
     </div>
 
-    <aside class="home-visual" aria-hidden="true">
-      <img class="visual-art" src={homeVisual} alt="" width="640" height="1058" />
+    <aside class="home-visual">
+      <figure>
+        <img class="visual-art" src={homeVisual} alt="Hand-drawn winter cityscape in ice blue — rooftops, a river, and lit windows at dusk" width="640" height="1058" />
+        <figcaption>Winter, kept spare. The season this site is named for.</figcaption>
+      </figure>
     </aside>
   </div>
 
@@ -209,23 +232,6 @@ const monthYear = (d: Date) =>
       bDef.addEventListener('click', function () { show(false); });
       bLong.addEventListener('click', function () { show(true); });
       if (location.hash === '#bio-long') show(true);
-      document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var art = btn.querySelector('svg');
-          var box = document.createElement('button');
-          box.className = 'lightbox';
-          box.setAttribute('aria-label', 'Close enlarged visual');
-          var big = art.cloneNode(true);
-          big.removeAttribute('id');
-          box.appendChild(big);
-          box.addEventListener('click', function () { box.remove(); });
-          document.addEventListener('keydown', function esc(e) {
-            if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); }
-          });
-          document.body.appendChild(box);
-          box.focus();
-        });
-      });
     })();
   </script>
 </Base>
