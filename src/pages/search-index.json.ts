@@ -1,22 +1,12 @@
-import { getCollection } from 'astro:content';
+import { getPosts } from '../lib/posts';
 
-// Tombstone endpoint: there is no search UI anymore. This returns the
-// current canonical map (home + published posts) so the URL keeps
-// answering truthfully instead of describing deleted pages.
+// No search UI; this keeps the URL answering with the current canonical map.
 export async function GET() {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = await getPosts();
   const index = [
-    { t: 'zhixing', d: 'Profile, education, selected projects, writing, skills, and now.', u: '/', k: 'page' },
-    ...posts.map((p) => ({
-      t: p.data.title,
-      d: p.data.description ?? '',
-      u: `/writing/${p.id}/`,
-      k: 'post',
-    })),
+    { t: 'zhixing', d: 'Notes on local-first software and personal agents.', u: '/', k: 'page' },
+    { t: 'About', d: 'Identity, projects, contact.', u: '/about/', k: 'page' },
+    ...posts.map((p) => ({ t: p.data.title, d: p.data.description, u: `/writing/${p.id}/`, k: 'post' })),
   ];
-  return new Response(JSON.stringify(index), {
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return new Response(JSON.stringify(index), { headers: { 'Content-Type': 'application/json' } });
 }

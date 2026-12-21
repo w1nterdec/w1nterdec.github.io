@@ -3,9 +3,9 @@ title: "I built myself a sleep coach"
 date: 2026-12-18
 updated: 2026-12-21
 description: "Why I built guimian, a local-first CBT-I sleep coach that keeps the sleep diary on the phone — and the trade-offs behind building it that way."
+genre: expository
+domains: [sleep, local-first]
 tags: ["guimian", "CBT-I"]
-themes: ["local-first", "devlog"]
-featured: true
 ---
 
 What people with insomnia fear most is not being unable to sleep — it is lying in bed counting the hours. Most sleep apps on the market demand an account and upload your data to the cloud, yet a sleep diary is about as personal as data gets.

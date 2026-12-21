@@ -7,12 +7,10 @@ const writing = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    // Required: feeds meta description, RSS, and the canonical map.
     description: z.string().min(1),
+    genre: z.enum(['expository', 'paper', 'update', 'question', 'talk']).default('expository'),
+    domains: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
-    // theme slug; legacy field, slugs listed in src/data/site.ts
-    themes: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

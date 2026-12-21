@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostMeta from '../../../components/PostMeta.astro';
+import { getPosts, archiveLabel } from '../../../lib/posts';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const keys = [...new Set(posts.map((p) => `${p.data.date.getUTCFullYear()}-${String(p.data.date.getUTCMonth() + 1).padStart(2, '0')}`))];
+  return keys.map((key) => {
+    const [year, month] = key.split('-');
+    return {
+      params: { year, month },
+      props: { key, posts: posts.filter((p) => p.data.date.getUTCFullYear() === Number(year) && p.data.date.getUTCMonth() + 1 === Number(month)) },
+    };
+  });
+}
+const { key, posts } = Astro.props;
+const rendered = await Promise.all(posts.map(async (post) => ({ post, Content: (await render(post)).Content })));
+---
+<Base title={`${archiveLabel(key)} — zhixing`}>
+  <article><h2>Archive for {archiveLabel(key)}</h2></article>
+  {rendered.map(({ post, Content }) => (
+    <article>
+      <h2><a href={`/writing/${post.id}/`}>{post.data.title}</a></h2>
+      <PostMeta post={post} />
+      <Content />
+    </article>
+  ))}
+</Base>

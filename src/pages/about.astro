@@ -1,4 +1,21 @@
 ---
-import Redirect from '../components/Redirect.astro';
+import Base from '../layouts/Base.astro';
 ---
-<Redirect to="/#profile" />
+<Base title="About — zhixing">
+  <article>
+    <h2>About</h2>
+    <p>I'm zhixing, a junior studying Information and Computing Science in Wuhan, and an indie developer the rest of the time. I build small local-first tools — a CBT-I sleep coach, a personal agent, an offline habit builder — on one rule: if it can stay on the device, it doesn't go to the cloud.</p>
+    <p>This blog is where I write about that work: study notes, project write-ups, and questions I don't have answers to yet.</p>
+    <h3>Projects</h3>
+    <ul>
+      <li><a href="https://github.com/w1nterdec/lumen">Lumen</a> — local-first personal agent.</li>
+      <li><a href="https://github.com/w1nterdec/guimian">guimian</a> — CBT-I sleep coach; data stays on the phone.</li>
+      <li><a href="https://github.com/w1nterdec/techrag-lab">techrag-lab</a> — PyTorch training and LoRA/QLoRA experiments.</li>
+      <li><a href="https://github.com/w1nterdec/FortressLife">FortressLife</a> — offline habit builder.</li>
+      <li><a href="https://github.com/w1nterdec/skills">skills</a> — reusable agent skills.</li>
+    </ul>
+    <h3>Contact</h3>
+    <p><a href="https://github.com/w1nterdec">github.com/w1nterdec</a><br />
+    <a href="mailto:zhixing0810cz@gmail.com">zhixing0810cz@gmail.com</a></p>
+  </article>
+</Base>

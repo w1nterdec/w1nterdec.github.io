@@ -1,0 +1,7 @@
+---
+import { categoriesOf, formatDate, type Post } from '../lib/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+const cats = categoriesOf(post);
+---
+<div class="meta">{formatDate(post.data.date)} in {cats.map((c, i) => <>{i > 0 && ', '}<a href={`/category/${c}/`}>{c}</a></>)}{post.data.tags.length > 0 && <> | Tags: {post.data.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tag/${t}/`}>{t}</a></>)}</>}</div>

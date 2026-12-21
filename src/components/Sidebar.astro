@@ -1,0 +1,18 @@
+---
+import { getPosts, categoryCounts, archiveCounts, archiveLabel, archivePath } from '../lib/posts';
+const posts = await getPosts();
+---
+<aside>
+  <h3>Recent posts</h3>
+  <ul>
+    {posts.slice(0, 10).map((p) => <li><a href={`/writing/${p.id}/`}>{p.data.title}</a></li>)}
+  </ul>
+  <h3>Archives</h3>
+  <ul>
+    {archiveCounts(posts).map(([key, n]) => <li><a href={archivePath(key)}>{archiveLabel(key)}</a> ({n})</li>)}
+  </ul>
+  <h3>Categories</h3>
+  <ul>
+    {categoryCounts(posts).map(([name, n]) => <li><a href={`/category/${name}/`}>{name}</a> ({n})</li>)}
+  </ul>
+</aside>

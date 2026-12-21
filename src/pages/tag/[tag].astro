@@ -1,10 +1,24 @@
 ---
-import Redirect from '../../components/Redirect.astro';
-import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import { getPosts } from '../../lib/posts';
+import { render } from 'astro:content';
+
 export async function getStaticPaths() {
-  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  const posts = await getPosts();
   const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({ params: { tag } }));
+  return tags.map((tag) => ({ params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) } }));
 }
+const { tag, posts } = Astro.props;
+const rendered = await Promise.all(posts.map(async (post) => ({ post, Content: (await render(post)).Content })));
 ---
-<Redirect to="/#writing" />
+<Base title={`${tag} — zhixing`}>
+  <article><h2>Archive for the '{tag}' Tag</h2></article>
+  {rendered.map(({ post, Content }) => (
+    <article>
+      <h2><a href={`/writing/${post.id}/`}>{post.data.title}</a></h2>
+      <PostMeta post={post} />
+      <Content />
+    </article>
+  ))}
+</Base>

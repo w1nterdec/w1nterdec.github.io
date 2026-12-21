@@ -31,8 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
     <description>${esc(identity.description)}</description>
     <language>en</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <image><url>${base}/og.svg</url><title>zhixing</title><link>${base}/</link></image>
-${items}
+  ${items}
   </channel>
 </rss>
 `;

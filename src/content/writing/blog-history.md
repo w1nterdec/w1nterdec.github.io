@@ -1,14 +1,14 @@
 ---
-title: "Three lives of a small blog"
+title: "Four lives of a small blog"
 date: 2026-12-19
 updated: 2026-12-21
 description: "From an AstroPaper site on a VPS, to an archived folder, to zero-cost static hosting on GitHub Pages — and why restraint won."
+genre: update
+domains: [tools]
 tags: ["blog", "devlog"]
-themes: ["devlog", "local-first"]
-featured: true
 ---
 
-This blog has had three lives in about three months: a VPS site, a zero-cost static site, and the current single-page index.
+This blog has had four lives in about three months: a VPS site, a zero-cost static site, a single-page index, and the current article stream.
 
 ## First life: a VPS and good intentions
 
@@ -24,10 +24,14 @@ On **December 14, 2026**, I closed that site and archived it. The files and cert
 
 On **December 19, 2026**, the blog came back as pure static files on GitHub Pages: Astro builds the site, GitHub Actions deploys it, and a `git push` is the entire publishing flow. No server, no database, no certificate renewals, no monthly bill. The old posts that mattered were migrated; the theme demo content was left behind in the archive where it belongs.
 
-The design was a single column with serif body text and dated rows, in English throughout.
+The design kept changing after that. Each version taught the same lesson from a different angle.
 
 ## Third life: one page
 
-On **December 21, 2026**, the site became a single-page index: profile, education, selected projects, writing, skills, and now on one page, with the old routes kept as redirects to its sections. A few KB of JavaScript run one profile toggle; fonts are system fonts; there is no tracking and no account.
+On **December 21, 2026**, the site became a single-page index: profile, education, selected projects, writing, skills, and now on one page, with the old routes kept as redirects to its sections. It looked tidy. It was also a page about me, when what I actually wanted was a place to write.
 
-The current version is one static page plus three posts, hosted on GitHub Pages.
+## Fourth life: an article stream
+
+Later the same day, the design was stripped back to a framework: a header, a navigation line, articles in full on the homepage, and a sidebar with recent posts, archives, and categories. No illustration, no decoration. The identity and project list moved to the About page, where they belong.
+
+That is the current version: static files on GitHub Pages, and the work from here is writing.

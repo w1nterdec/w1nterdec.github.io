@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import { getPosts, categoriesOf } from '../../lib/posts';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const cats = [...new Set(posts.flatMap(categoriesOf))];
+  return cats.map((category) => ({
+    params: { category },
+    props: { category, posts: posts.filter((p) => categoriesOf(p).includes(category)) },
+  }));
+}
+const { category, posts } = Astro.props;
+const rendered = await Promise.all(posts.map(async (post) => ({ post, Content: (await render(post)).Content })));
+---
+<Base title={`${category} — zhixing`}>
+  <article><h2>Archive for the '{category}' Category</h2></article>
+  {rendered.map(({ post, Content }) => (
+    <article>
+      <h2><a href={`/writing/${post.id}/`}>{post.data.title}</a></h2>
+      <PostMeta post={post} />
+      <Content />
+    </article>
+  ))}
+</Base>

@@ -3,14 +3,10 @@ title: "hello, w1nter: a place for words to land"
 date: 2026-10-18
 updated: 2026-12-21
 description: "The blog's first post: why this site exists, what will live here, and how it is published."
+genre: expository
+domains: [tools]
 tags: ["essays", "blog"]
-themes: ["devlog"]
-featured: true
 ---
-
-<img src="/images/hello-w1nter/cover-v2.svg" alt="hello, w1nter cover" width="1200" height="630" />
-
-*HELLO, WORLD / 001*
 
 **Write ideas down, and give words a place to stay.**
 
@@ -28,7 +24,7 @@ So this blog exists. It can hold study notes and project write-ups, and also she
 
 While shaping these pages, what I cared about most was simple: once you open a post, can you read it comfortably? Plain background, quiet colors, generous line height, and as little decoration as the page can get away with. The design budget goes to the words.
 
-This site is pure static files with a few KB of JavaScript — no account, no tracking, nothing to maintain.
+This site is pure static files — no account, no tracking, nothing to maintain.
 
 ## Writing, back to local
 

@@ -1,57 +1,30 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { contact, identity, personJsonLd } from '../../data/site';
+import PostMeta from '../../components/PostMeta.astro';
+import { getPosts } from '../../lib/posts';
+import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
+  }));
 }
-
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const url = `https://w1nterdec.github.io/writing/${post.id}/`;
 ---
-
-<Base
-  title={`${post.data.title} — zhixing`}
-  description={post.data.description}
-  ogType="article"
-  jsonLd={{
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${url}#blogposting`,
-    headline: post.data.title,
-    description: post.data.description,
-    url,
-    mainEntityOfPage: url,
-    image: identity.ogImage,
-    inLanguage: 'en',
-    datePublished: post.data.date.toISOString(),
-    dateModified: (post.data.updated ?? post.data.date).toISOString(),
-    author: personJsonLd,
-    keywords: post.data.tags.join(', '),
-    isPartOf: { '@type': 'WebSite', '@id': `${identity.url}/#website`, name: identity.name, url: `${identity.url}/` },
-  }}
->
-  <article class="article">
-    <h1>{post.data.title}</h1>
-    <p class="article-meta">
-      <a href="/">
-        <span class="meta-mark" aria-hidden="true">w</span>
-        <span><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time> · zhixing</span>
-      </a>
-    </p>
-    <div class="article-body">
-      <Content />
-    </div>
-    <p class="article-end">
-      <a href="/#writing">← All posts</a> · <a href={contact.github}>GitHub</a> ·
-      <a href={`mailto:${contact.email}`}>Email</a> · <a href="/rss.xml">RSS</a>
-    </p>
+<Base title={`${post.data.title} — zhixing`} description={post.data.description}>
+  <article>
+    <h2>{post.data.title}</h2>
+    <PostMeta post={post} />
+    <Content />
   </article>
+  {(newer || older) && (
+    <p class="prevnext">
+      {newer && <a href={`/writing/${newer.id}/`}>← {newer.data.title}</a>}
+      {newer && older && ' · '}
+      {older && <a href={`/writing/${older.id}/`}>{older.data.title} →</a>}
+    </p>
+  )}
 </Base>
