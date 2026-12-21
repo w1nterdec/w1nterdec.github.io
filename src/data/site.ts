@@ -1,4 +1,5 @@
-// Shared site data: projects, themes, contact (contact from the old blog's about page)
+// Shared site data: projects, now, identity, contact.
+// Theme slugs remain only so /themes/<slug>/ redirect stubs keep building.
 export const contact = {
   github: 'https://github.com/w1nterdec',
   email: 'zhixing0810cz@gmail.com',
@@ -7,8 +8,12 @@ export const contact = {
 export const projects = [
   {
     name: 'guimian',
+    selected: true,
+    order: 2,
     url: 'https://github.com/w1nterdec/guimian',
     desc: 'A CBT-I sleep coach: local-first cognitive behavioral therapy for insomnia.',
+    homeDesc: 'A self-built CBT-I sleep coach: sleep diary, sleep-window titration, and ISI tracking. Data lives in IndexedDB on the phone — no account, no server.',
+    homeStatus: '2026 · Active',
     status: 'Actively iterating',
     statusKind: 'live',
     stack: 'Vanilla JS · Capacitor · Dexie (local storage)',
@@ -17,18 +22,26 @@ export const projects = [
   },
   {
     name: 'Lumen',
+    selected: true,
+    order: 1,
     url: 'https://github.com/w1nterdec/lumen',
-    desc: 'A local-first personal agent: self-hosted AI backend and mobile client.',
-    status: 'Phase 4 done · Web v2.0',
+    desc: 'A self-hosted backend unifying model access — third-party models via API, personal data on own infrastructure.',
+    homeDesc: 'A self-hosted backend unifying model access — third-party models via API, personal data on own infrastructure. The long-term project everything else feeds into.',
+    homeStatus: 'Phase 4 · Web v2.0',
+    status: 'Phase 4 · Web v2.0',
     statusKind: 'wip',
-    stack: 'FastAPI · React · Capacitor',
+    stack: 'FastAPI · React · Capacitor — self-hosted backend',
     detail:
-      'A local-first personal agent: a self-hosted backend that unifies model access (Phase 4 complete, Web v2.0 shipped), with a mobile client for everyday use. Keeping AI capability on infrastructure I control.',
+      'A self-hosted backend unifying model access — third-party models via API, personal data on own infrastructure (Phase 4 · Web v2.0).'
   },
   {
     name: 'FortressLife',
+    selected: true,
+    order: 4,
     url: 'https://github.com/w1nterdec/FortressLife',
     desc: 'Offline-first healthy habit building, gentle gamified check-ins.',
+    homeDesc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline — no INTERNET permission, no account.',
+    homeStatus: '2026 · Active',
     status: 'v4.0 forest UI',
     statusKind: 'wip',
     stack: 'Kotlin · Jetpack Compose · Zero-network gateway',
@@ -37,8 +50,12 @@ export const projects = [
   },
   {
     name: 'skills',
+    selected: true,
+    order: 5,
     url: 'https://github.com/w1nterdec/skills',
     desc: 'Reusable agent skills: closed-loop iteration, verification, and delivery discipline.',
+    homeDesc: 'Reusable agent skills distilled from my own workflow: closed-loop iteration, verification, delivery discipline. Installable with one command.',
+    homeStatus: '2026 · Published, MIT',
     status: 'Published · MIT',
     statusKind: 'live',
     stack: 'Agent Skills · Markdown',
@@ -47,9 +64,13 @@ export const projects = [
   },
   {
     name: 'OpenNutriTracker fork',
+    selected: false,
+    order: 6,
     // TODO: link to the fork once it exists
     url: 'https://github.com/w1nterdec',
     desc: 'Purely local food database + multimodal AI recognition for nutrition analysis (in progress).',
+    homeDesc: '',
+    homeStatus: '',
     status: 'In progress',
     statusKind: 'planned',
     stack: 'Flutter · Local food database · Multimodal recognition',
@@ -58,8 +79,12 @@ export const projects = [
   },
   {
     name: 'techrag-lab',
+    selected: true,
+    order: 3,
     url: 'https://github.com/w1nterdec/techrag-lab',
     desc: 'Chinese technical-knowledge AI engineering: data, fine-tuning, RAG, evaluation.',
+    homeDesc: 'My lab for Chinese technical-knowledge AI: data, LoRA/QLoRA fine-tuning, RAG, and evaluation run as reproducible experiments, not demos.',
+    homeStatus: '2026 · Ongoing',
     status: 'Ongoing lab',
     statusKind: 'wip',
     stack: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG',
@@ -68,8 +93,12 @@ export const projects = [
   },
   {
     name: 'ai-master-decision',
+    selected: false,
+    order: 7,
     url: 'https://github.com/w1nterdec/ai-master-decision',
     desc: 'An evidence-based decision workbench for choosing AI master programs.',
+    homeDesc: '',
+    homeStatus: '',
     status: 'In progress',
     statusKind: 'planned',
     stack: 'Evidence tracking · Decision analysis',
@@ -78,107 +107,24 @@ export const projects = [
   },
 ];
 
-export const themes = [
-  { slug: 'llm', name: 'LLM applications', desc: 'Model evaluation, fine-tuning, and turning LLMs into usable products.' },
-  { slug: 'local-first', name: 'Local-first software', desc: 'Data stays on your own device; if it can be local, it does not go to the cloud.' },
-  { slug: 'agent', name: 'Personal agents', desc: 'Agents that actually run schedules, daily life, and real tasks.' },
-  { slug: 'devlog', name: 'Devlog', desc: 'Pitfalls, trade-offs, and lessons from building projects.' },
-];
+// Homepage and llms.txt share this ordering. OpenNutriTracker fork and
+// ai-master-decision are deliberately not Selected (selected: false above).
+export const selectedProjects = projects
+  .filter((p) => p.selected)
+  .sort((a, b) => a.order - b.order);
 
-export const themeName = (slug: string) =>
-  themes.find((t) => t.slug === slug)?.name ?? slug;
+export const themes = [{ slug: 'llm' }, { slug: 'local-first' }, { slug: 'agent' }, { slug: 'devlog' }];
 
-// Talks (none yet; structure reserved: { title, event, date, url?, desc? })
-export const talks: { title: string; event: string; date: string; url?: string; desc?: string }[] = [];
-
-// Experience timeline on /about/ (real project work only; no invented employers)
-export const experience = [
-  {
-    when: '2026-11',
-    title: 'ai-master-decision — evidence-based school choice',
-    url: 'https://github.com/w1nterdec/ai-master-decision',
-    desc: 'A decision workbench for AI master programs: sources, criteria, and trade-offs tracked as evidence.',
-  },
-  {
-    when: '2026-10',
-    title: 'techrag-lab — Chinese technical-knowledge AI',
-    url: 'https://github.com/w1nterdec/techrag-lab',
-    desc: 'Data engineering, LoRA/QLoRA fine-tuning, RAG, and evaluation for Chinese technical knowledge.',
-  },
-  {
-    when: '2026-12',
-    title: 'guimian — CBT-I sleep coach',
-    url: 'https://github.com/w1nterdec/guimian',
-    desc: 'Local-first insomnia therapy app: sleep diary, restriction titration, ISI scale, reminders. Data never leaves the phone.',
-  },
-  {
-    when: '2026-12',
-    title: 'Lumen — personal LLM chat app',
-    url: 'https://github.com/w1nterdec/lumen',
-    desc: 'Self-hosted backend unifying model access, with a mobile client. Keeping AI capability on infrastructure I control.',
-  },
-  {
-    when: '2026-12',
-    title: 'FortressLife — offline-first habit builder',
-    url: 'https://github.com/w1nterdec/FortressLife',
-    desc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline, no account.',
-  },
-  {
-    when: '2026-12',
-    title: 'OpenNutriTracker fork',
-    url: 'https://github.com/w1nterdec',
-    desc: 'Purely local food database; multimodal AI identifies dishes but never reports nutrition numbers.',
-  },
-  {
-    when: '2026-12',
-    title: 'This blog — w1nterdec.github.io',
-    url: 'https://w1nterdec.github.io',
-    desc: 'Rebuilt as pure static hosting on GitHub Pages: no server, no trackers, a few KB of JS.',
-  },
-  {
-    when: 'Ongoing',
-    title: 'Studying LLM & deep-learning fundamentals',
-    url: undefined as string | undefined,
-    desc: 'PyTorch training, model evaluation, LoRA/QLoRA fine-tuning, plus Python and software-engineering basics.',
-  },
-];
-
-// Static pages, also fed into the Ctrl+K search index
-export const pages = [
-  { title: 'Writing', url: '/writing/', desc: 'All posts, newest first' },
-  { title: 'Explore by theme', url: '/themes/', desc: 'LLM applications, local-first software, personal agents, devlog' },
-  { title: 'Projects', url: '/projects/', desc: 'Small tools built in my spare time' },
-  { title: 'Speaking', url: '/speaking/', desc: 'Talks and invitations' },
-  { title: 'About', url: '/about/', desc: 'Who I am and how to reach me' },
-  { title: 'Start here', url: '/start-here/', desc: 'New reader? Start with these' },
-  { title: 'Subscribe', url: '/subscribe/', desc: 'Follow via RSS' },
-  { title: 'Readme', url: '/readme/', desc: 'How to work and communicate with me' },
-  { title: 'Now', url: '/now/', desc: 'What I am doing now' },
-  { title: 'How I can help', url: '/how-i-can-help/', desc: 'LLM apps, local-first software, agent workflows' },
-  { title: 'Tags', url: '/tag/', desc: 'Browse posts by tag' },
-];
-
-// /now/ page (maintained by hand)
+// Now section: single source for the homepage. The heading month is
+// generated from `updated`; edit both together when refreshing.
 export const now = {
-  updated: '2026-12-19',
+  updated: '2026-12-21',
   items: [
-    { title: 'guimian', url: 'https://github.com/w1nterdec/guimian', desc: 'Iterating on the CBT-I sleep coach; fixing reminder and scale details.' },
-    { title: 'OpenNutriTracker fork', url: '/projects/', desc: 'Landing the purely local food database and multimodal recognition design.' },
-    { title: 'This blog', url: '/writing/blog-history/', desc: 'Migrated from the old site to pure static hosting: restrained and low-resource, with just a few KB of JS. Slowly filling it with writing.' },
-    { title: 'Studying systematically', url: '/themes/llm/', desc: 'LLM and deep-learning fundamentals, Python and software-engineering basics.' },
+    { when: '—', text: 'Iterating guimian, the CBT-I sleep coach; reminders and scales under repair.' },
+    { when: '—', text: 'Designing a purely local nutrition tool — AI names the dish, numbers stay local.' },
+    { when: 'Ongoing', text: 'Studying LLM and deep-learning fundamentals, systematically and in the open.' },
   ],
 };
-
-// Local-first principles (home page + about sidebar; single source)
-export const principles = [
-  { title: 'Data stays on the device', desc: 'Sleep diaries, food logs, habits — none of it needs a server.' },
-  { title: 'Offline is the default', desc: 'If it only works with a network, it is not finished.' },
-  { title: 'Zero tracking', desc: 'No analytics, no accounts, no ads. This site included.' },
-  { title: 'Pure static, near-zero upkeep', desc: 'Astro + GitHub Pages. Nothing to patch, nothing to pay for.' },
-];
-
-// Footprints (from the old blog's about page)
-export const footprints = ['Wuhan', 'Yanjiang', 'Luoyang', 'Hefei', 'Anyang'];
 
 // Site identity for SEO / sharing metadata (single source for Base.astro,
 // JSON-LD, llms.txt). No school name, no X account — by the owner's choice.
@@ -186,22 +132,22 @@ export const identity = {
   name: 'zhixing',
   alternateName: 'w1nter',
   url: 'https://w1nterdec.github.io',
-  vision: 'Building toward a local-first personal agent.',
+  vision: 'Junior in Information and Computing Science in Wuhan, building toward a personal agent.',
   description:
-    'zhixing — indie developer building toward a local-first personal agent. Writing and projects on LLM applications, local-first software, and agents.',
+    'zhixing — junior in Information and Computing Science in Wuhan, building toward a personal agent. Writing and projects on LLM applications, local-first software, and agents.',
   ogImage: 'https://w1nterdec.github.io/og.svg',
-  ogImageAlt: 'zhixing — building toward a local-first personal agent',
+  ogImageAlt: 'zhixing — junior in Information and Computing Science in Wuhan, building toward a personal agent',
 };
 
 // schema.org Person, reused by the homepage, About, and article JSON-LD.
 export const personJsonLd = {
   '@type': 'Person',
-  '@id': `${identity.url}/about/#person`,
+  '@id': 'https://w1nterdec.github.io/#person',
   name: identity.name,
   alternateName: identity.alternateName,
-  url: `${identity.url}/about/`,
+  url: `${identity.url}/#profile`,
   email: `mailto:${contact.email}`,
-  jobTitle: 'Indie developer',
+  jobTitle: 'Junior in Information and Computing Science',
   description: identity.description,
   knowsAbout: [
     'LLM applications',

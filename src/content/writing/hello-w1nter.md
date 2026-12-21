@@ -1,8 +1,8 @@
 ---
 title: "hello, w1nter: a place for words to land"
 date: 2026-10-18
-updated: 2026-12-19
-description: "The blog's first post: why this little site exists, what will live here, and the rule it runs on — restrained, local, and written slowly."
+updated: 2026-12-21
+description: "The blog's first post: why this site exists, what will live here, and how it is published."
 tags: ["essays", "blog"]
 themes: ["devlog"]
 featured: true
@@ -28,7 +28,7 @@ So this blog exists. It can hold study notes and project write-ups, and also she
 
 While shaping these pages, what I cared about most was simple: once you open a post, can you read it comfortably? Plain background, quiet colors, generous line height, and as little decoration as the page can get away with. The design budget goes to the words.
 
-The same rule runs through everything I build: if it can stay local, it doesn't go to the cloud; if it can be restrained, it doesn't get bloated. This site is pure static files with a few KB of JavaScript — no account, no tracking, nothing to maintain.
+This site is pure static files with a few KB of JavaScript — no account, no tracking, nothing to maintain.
 
 ## Writing, back to local
 
@@ -51,7 +51,7 @@ The pace of updates belongs to real study and real life: organize when there is 
 
 The features are enough to start writing. Next, I want to spend more time on the posts themselves.
 
-Thanks for reading this far. You are also welcome to reach me through the contact details on the [about page](/about/).
+Thanks for reading this far. You are also welcome to reach me through the contact details on the [profile section](/#profile).
 
 > May we all find our own rhythm in words.
 >

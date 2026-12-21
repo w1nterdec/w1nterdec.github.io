@@ -1,22 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-
-interface Props {
-  current?: string; // active tag slug, or 'all' on /writing/
-}
-const { current } = Astro.props;
-
-const posts = await getCollection('writing', ({ data }) => !data.draft);
-const counts = new Map<string, number>();
-for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+// Tombstone: no tag cloud in the single-page design. Kept as an
+// empty component because snapshot pushes cannot delete remote files.
 ---
-
-<nav class="tag-cloud" aria-label="Filter by tag">
-  <a href="/writing/" class={current === 'all' ? 'current' : undefined} aria-current={current === 'all' ? 'page' : undefined}>#all</a>
-  {tags.map(([tag, n]) => (
-    <a href={`/tag/${tag}/`} class={current === tag ? 'current' : undefined} aria-current={current === tag ? 'page' : undefined}>
-      #{tag} <span class="count">{n}</span>
-    </a>
-  ))}
-</nav>

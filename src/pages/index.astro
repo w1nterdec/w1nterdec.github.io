@@ -1,35 +1,25 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { projects, contact, principles, identity, personJsonLd } from '../data/site';
+import { selectedProjects, contact, identity, personJsonLd, now } from '../data/site';
 import { homeVisual } from '../data/visual';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const monthYear = (d: Date) =>
-  d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const selected = [
-  { name: 'Lumen', status: '2026 · Active', desc: 'A local-first personal agent: self-hosted backend unifying model access, mobile client for daily use. The long-term project everything else feeds into.', stack: 'FastAPI · React · Capacitor — self-hosted, no third-party account' },
-  { name: 'guimian', status: '2026 · Active', desc: 'A self-built CBT-I sleep coach: sleep diary, sleep-window titration, and ISI tracking. Data lives in IndexedDB on the phone — no account, no server.', stack: 'Vanilla JS · Capacitor · Dexie — on-device only' },
-  { name: 'techrag-lab', status: '2026 · Ongoing', desc: 'My lab for Chinese technical-knowledge AI: data, LoRA/QLoRA fine-tuning, RAG, and evaluation run as reproducible experiments, not demos.', stack: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG' },
-  { name: 'FortressLife', status: '2026 · Active', desc: 'Healthy habits as a gentle game: one visible living thing that grows. Fully offline — no INTERNET permission, no account.', stack: 'Kotlin · Jetpack Compose — zero-network by design' },
-  { name: 'skills', status: '2026 · Published, MIT', desc: 'Reusable agent skills distilled from my own workflow: closed-loop iteration, verification, delivery discipline. Installable with one command.', stack: 'Agent Skills · Markdown' },
-].map((sel) => ({ ...sel, url: projects.find((pr) => pr.name === sel.name)?.url ?? contact.github }));
+  d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const selected = selectedProjects;
 const skills = [
   { label: 'Languages', items: 'Python · TypeScript · Kotlin · JavaScript' },
-  { label: 'ML / AI (studying)', items: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG · model evaluation' },
-  { label: 'Tools I ship with', items: 'FastAPI · React · Astro · Capacitor · Linux · Docker · Git' },
+  { label: 'ML/AI', items: 'PyTorch · Hugging Face · LoRA/QLoRA · RAG · model evaluation' },
+  { label: 'Tools', items: 'FastAPI · React · Astro · Capacitor · Linux · Docker · Git' },
 ];
-const nowLines = [
-  { when: '—', text: 'Iterating guimian, the CBT-I sleep coach; reminders and scales under repair.' },
-  { when: '—', text: 'Designing a purely local nutrition tool — AI names the dish, numbers stay local.' },
-  { when: 'Ongoing', text: 'Studying LLM and deep-learning fundamentals, systematically and in the open.' },
-];
+const nowHeading = new Date(now.updated + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <Base
-  title="zhixing — building toward a local-first personal agent"
+  title="zhixing — junior in Information and Computing Science, building toward a personal agent"
   jsonLd={{
     '@context': 'https://schema.org',
     '@graph': [
@@ -50,11 +40,11 @@ const nowLines = [
   <div class="home">
     <div class="home-main">
       <header class="identity">
-        <p class="kicker"><span class="ice-dot" aria-hidden="true"></span>Wuhan, China — w1nter, by temperament</p>
+        <p class="kicker"><span class="ice-dot" aria-hidden="true"></span>Wuhan, China · zhixing, also w1nter</p>
         <h1>zhixing <span class="handle">@w1nterdec</span></h1>
         <p class="lede">
-          Junior in Information and Computing Science; indie developer
-          <mark>building toward a local-first personal agent</mark> — one that
+          Junior in Information and Computing Science,
+          <mark>building toward a personal agent</mark> — one that
           acts on my schedule and daily life, instead of only pushing
           information.
         </p>
@@ -65,7 +55,7 @@ const nowLines = [
         </p>
       </header>
 
-      <section class="section" id="bio">
+      <section class="section" id="profile">
         <div class="section-head">
           <h2>Profile</h2>
           <div class="profile-toggle" role="group" aria-label="Profile length">
@@ -78,7 +68,7 @@ const nowLines = [
           <p>
             I'm a junior in Information and Computing Science in Wuhan. Most of
             what I build starts as a tool for myself — sleep, habits, and food
-            as personal data — under one rule: if it can stay on the device, it
+            as personal data — under one rule: if it can stay local, it
             doesn't go to the cloud.
           </p>
           <p class="interests">
@@ -89,27 +79,23 @@ const nowLines = [
 
         <div id="profile-long" hidden>
           <p>
-            On GitHub since November 2024. The thread through everything below
-            is simple: data stays on the device, offline is the default, and
-            software should be small enough to understand. Like winter, I
-            prefer things quiet, spare, and built to last the cold.
+            On GitHub since November 2024. Like winter, I prefer things
+            quiet, spare, and built to last the cold. I study Information and Computing
+            Science in Wuhan and build tools for my own sleep, habits, food,
+            and study. Personal data stays on my devices or my own
+            infrastructure; models are reached through APIs.
           </p>
           <h3>Where this is going</h3>
           <p>
-            The direction is a local-first personal agent that actually runs
-            things — schedule, daily life, entertainment — instead of only
-            pushing information, with Lumen as its starting point. Around it,
-            the pieces are starting to connect — sleep, habits, a local
-            nutrition tool next, and this blog for writing. Next milestone:
-            Lumen running my actual schedule, not a demo of it. Slowly, and
-            in the open.
+            The direction is a personal agent that actually runs things —
+            schedule, daily life, entertainment — instead of only pushing
+            information. Lumen is the starting point: a self-hosted backend
+            unifying model access, third-party models via API, personal data
+            on own infrastructure. Around it sit guimian for sleep,
+            FortressLife for habits, a local nutrition tool next, and this
+            blog for writing. Next milestone: Lumen running my actual
+            schedule, not a demo of it.
           </p>
-          <details>
-            <summary>Local-first, by default</summary>
-            <ul>
-              {principles.map((pr) => <li><strong>{pr.title}.</strong> {pr.desc}</li>)}
-            </ul>
-          </details>
         </div>
       </section>
 
@@ -131,14 +117,15 @@ const nowLines = [
 
       <section class="section" id="projects">
         <div class="section-head"><h2>Selected Projects</h2></div>
+        <p class="section-note">One direction, five angles: a personal agent, and the sleep, study, habit, and workflow pieces around it.</p>
         <ul class="projects">
           {selected.map((p) => (
             <li>
               <div class="project-head">
                 <a class="project-name" href={p.url}>{p.name}</a>
-                <span class="project-status">{p.status}</span>
+                <span class="project-status">{p.homeStatus}</span>
               </div>
-              <p class="project-desc">{p.desc}</p>
+              <p class="project-desc">{p.homeDesc}</p>
               <p class="project-stack">{p.stack}</p>
             </li>
           ))}
@@ -174,9 +161,9 @@ const nowLines = [
       </section>
 
       <section class="section" id="now">
-        <div class="section-head"><h2>Now — Dec 2026</h2></div>
+        <div class="section-head"><h2>Now — {nowHeading}</h2></div>
         <ul class="rows">
-          {nowLines.map((n) => (
+          {now.items.map((n) => (
             <li>
               <span class="row-when">{n.when}</span>
               <div class="row-what">{n.text}</div>
@@ -195,7 +182,7 @@ const nowLines = [
     <aside class="home-visual">
       <figure>
         <img class="visual-art" src={homeVisual} alt="Generated illustration of a winter cityscape in ice blue — rooftops, a river, and lit windows at dusk" width="640" height="1058" />
-        <figcaption>Rooftops, a river, lit windows — winter in the city this site is written from.</figcaption>
+        <figcaption>Winter in Wuhan.</figcaption>
       </figure>
     </aside>
   </div>

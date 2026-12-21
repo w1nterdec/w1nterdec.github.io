@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { identity } from '../data/site';
 
 // Hand-written RSS to avoid the @astrojs/rss dependency
 const esc = (s: string) =>
@@ -27,7 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     <title>zhixing</title>
     <link>${base}/</link>
     <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>zhixing — indie developer building toward a local-first personal agent. Writing on LLM applications, local-first software, and agents.</description>
+    <description>${esc(identity.description)}</description>
     <language>en</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <image><url>${base}/og.svg</url><title>zhixing</title><link>${base}/</link></image>

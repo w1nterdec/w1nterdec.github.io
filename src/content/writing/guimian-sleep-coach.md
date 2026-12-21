@@ -1,6 +1,7 @@
 ---
 title: "I built myself a sleep coach"
 date: 2026-12-18
+updated: 2026-12-21
 description: "Why I built guimian, a local-first CBT-I sleep coach that keeps the sleep diary on the phone — and the trade-offs behind building it that way."
 tags: ["guimian", "CBT-I"]
 themes: ["local-first", "devlog"]

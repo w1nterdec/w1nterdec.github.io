@@ -1,13 +1,14 @@
 ---
 title: "Three lives of a small blog"
 date: 2026-12-19
+updated: 2026-12-21
 description: "From an AstroPaper site on a VPS, to an archived folder, to zero-cost static hosting on GitHub Pages — and why restraint won."
 tags: ["blog", "devlog"]
 themes: ["devlog", "local-first"]
 featured: true
 ---
 
-This blog is on its third life, and it is barely three months old. Each version taught me the same lesson from a different angle: the less a site needs, the longer it lives.
+This blog has had three lives in about three months: a VPS site, a zero-cost static site, and the current single-page index.
 
 ## First life: a VPS and good intentions
 
@@ -23,10 +24,10 @@ On **December 14, 2026**, I closed that site and archived it. The files and cert
 
 On **December 19, 2026**, the blog came back as pure static files on GitHub Pages: Astro builds the site, GitHub Actions deploys it, and a `git push` is the entire publishing flow. No server, no database, no certificate renewals, no monthly bill. The old posts that mattered were migrated; the theme demo content was left behind in the archive where it belongs.
 
-For the design, I started from other people's restraint — a single column, serif body text, dated rows — then rebuilt it as my own academic-CV index: identity block, education, selected projects, writing, recoloured to a w1nter ice blue, because the identity layer should be mine, not borrowed. The best personal sites in the AI world are almost all this plain, and that plainness is the point: the credibility is in the content density, not the decoration. I also switched the whole site to English, since most of what I read and build on is in English anyway.
+The design was a single column with serif body text and dated rows, in English throughout.
 
-## The rule now
+## Third life: one page
 
-The blog follows the same rule as my other projects: if it can stay local, it doesn't go to the cloud; if it can be restrained, it doesn't get bloated. A few KB of JavaScript for one profile toggle, system fonts, no tracking, no account. Infrastructure I never have to think about, so the thinking can go into the posts.
+On **December 21, 2026**, the site became a single-page index: profile, education, selected projects, writing, skills, and now on one page, with the old routes kept as redirects to its sections. A few KB of JavaScript run one profile toggle; fonts are system fonts; there is no tracking and no account.
 
-Third time is hopefully the quiet one.
+The current version is one static page plus three posts, hosted on GitHub Pages.
