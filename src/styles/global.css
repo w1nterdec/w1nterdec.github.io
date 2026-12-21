@@ -24,7 +24,7 @@ mark{background:linear-gradient(transparent 62%,#a5d6f2 62%);color:inherit;paddi
 .home-main{min-width:0}
 .home h1{font-size:40px;line-height:48px;margin:0 0 40px;letter-spacing:-.01em}
 .home-visual{position:sticky;top:48px;height:calc(100vh - 96px);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#dceef9 0%,#a5d6f2 55%,#7db8dd 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px}
-.home-visual img{width:min(72%,420px);aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.7)}
+.home-visual .visual-art{width:min(72%,420px);aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.7)}
 .home-visual .visual-word{font-family:var(--serif);font-style:italic;font-size:28px;color:#0b2233}
 .home-visual .visual-sub{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#33566e;margin-top:-18px}
 .section{margin-top:56px}
@@ -35,10 +35,10 @@ mark{background:linear-gradient(transparent 62%,#a5d6f2 62%);color:inherit;paddi
 .bio-toggle button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .bio-toggle button:hover{color:var(--ink)}
 [hidden]{display:none!important}
-.bio-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-.bio-photos button{appearance:none;border:0;background:none;padding:0;cursor:zoom-in}
-.bio-photos img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--ice-soft);border:1px solid var(--line)}
-.bio-photos .photo-note{grid-column:1/-1;font-family:var(--sans);font-size:13px;line-height:20px;color:var(--muted);margin:0}
+.bio-visuals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.bio-visuals button{appearance:none;border:0;background:none;padding:0;cursor:zoom-in}
+.bio-visuals svg{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:8px;border:1px solid var(--line)}
+.bio-visuals .visual-note{grid-column:1/-1;font-family:var(--sans);font-size:13px;line-height:20px;color:var(--muted);margin:0}
 details{border-top:1px solid var(--line);padding:12px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-family:var(--sans);font-size:15px}
@@ -62,13 +62,13 @@ details p,details li{font-size:16px;line-height:28px}
 .blog-date{font-family:var(--sans);font-size:14px;color:var(--muted);white-space:nowrap}
 .home-foot{margin-top:64px;font-family:var(--sans);font-size:14px;color:var(--muted);display:flex;gap:20px;flex-wrap:wrap}
 .lightbox{position:fixed;inset:0;background:rgba(10,20,28,.88);display:flex;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;border:0;padding:24px}
-.lightbox img{max-width:min(92vw,720px);max-height:92vh;border-radius:8px}
+.lightbox svg{width:min(92vw,720px);max-height:92vh;border-radius:8px}
 .article{max-width:600px;margin:0 auto;padding:96px 24px 120px;position:relative}
 .article h1{font-size:36px;line-height:42px;margin:0 0 24px;letter-spacing:-.01em}
 .article-meta{margin:0 0 40px}
 .article-meta a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--sans);font-size:14px;color:var(--muted)}
 .article-meta a:hover{color:var(--ink)}
-.article-meta img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.article-meta .meta-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#a5d6f2;color:#0b2233;font-family:var(--serif);font-weight:700;font-size:16px;line-height:1}
 .article-body h2{font-size:24px;line-height:32px;margin:56px 0 16px}
 .article-body h3{font-size:20px;line-height:28px;margin:40px 0 12px}
 .article-body ul,.article-body ol{padding-left:24px;margin:0 0 20px}
@@ -92,7 +92,7 @@ details p,details li{font-size:16px;line-height:28px}
 @media(max-width:1100px){
   .home{grid-template-columns:minmax(0,600px);justify-content:center;padding:40px 24px 80px}
   .home-visual{position:static;height:auto;order:-1;padding:32px}
-  .home-visual img{width:min(56%,300px)}
+  .home-visual .visual-art{width:min(56%,300px)}
 }
 @media(max-width:640px){
   body{font-size:16px;line-height:30px}
@@ -100,7 +100,7 @@ details p,details li{font-size:16px;line-height:28px}
   .notes{grid-template-columns:1fr}
   .article{padding-top:56px}
   .article h1{font-size:30px;line-height:38px}
-  .bio-photos{grid-template-columns:1fr}
+  .bio-visuals{grid-template-columns:1fr}
   .timeline li{grid-template-columns:72px 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

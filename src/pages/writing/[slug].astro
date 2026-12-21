@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { contact, identity, personJsonLd } from '../../data/site';
-import { avatarDataUri } from '../../data/avatar';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
@@ -43,7 +42,7 @@ const url = `https://w1nterdec.github.io/writing/${post.id}/`;
     <h1>{post.data.title}</h1>
     <p class="article-meta">
       <a href="/">
-        <img src={avatarDataUri} alt="" width="28" height="28" />
+        <span class="meta-mark" aria-hidden="true">w</span>
         <span><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmt(post.data.date)}</time> · zhixing</span>
       </a>
     </p>

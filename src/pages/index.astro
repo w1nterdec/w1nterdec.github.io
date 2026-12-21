@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { projects, themes, contact, principles, experience, footprints, identity, personJsonLd } from '../data/site';
-import { avatarDataUri } from '../data/avatar';
 
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -77,14 +76,34 @@ const monthYear = (d: Date) =>
             through all of it is local-first: data stays on the device, offline
             is the default, and software should be small enough to understand.
           </p>
-          <div class="bio-photos">
-            <button type="button" data-lightbox aria-label="Enlarge portrait of zhixing">
-              <img src={avatarDataUri} alt="Portrait of zhixing" width="360" height="360" />
+          <div class="bio-visuals">
+            <button type="button" data-lightbox aria-label="Enlarge winter visual">
+              <svg viewBox="0 0 360 360" role="img" aria-label="Abstract ice-blue winter ridges">
+                <defs><linearGradient id="bv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f3fa"/><stop offset="1" stop-color="#a5d6f2"/></linearGradient></defs>
+                <rect width="360" height="360" fill="url(#bv1)"/>
+                <circle cx="272" cy="78" r="30" fill="#ffffff" opacity="0.85"/>
+                <path d="M0 250 L90 150 L150 215 L225 120 L360 255 L360 360 L0 360 Z" fill="#7db8dd"/>
+                <path d="M0 300 L110 215 L190 280 L270 205 L360 300 L360 360 L0 360 Z" fill="#4a86ad"/>
+                <path d="M225 120 L248 148 L225 160 L203 147 Z" fill="#ffffff"/>
+                <path d="M90 150 L108 172 L90 182 L73 171 Z" fill="#ffffff"/>
+                <g fill="#ffffff"><circle cx="52" cy="64" r="3"/><circle cx="120" cy="42" r="2.5"/><circle cx="180" cy="80" r="3"/><circle cx="310" cy="140" r="2.5"/><circle cx="70" cy="120" r="2"/></g>
+                <text x="28" y="332" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#ffffff">w1nter</text>
+              </svg>
             </button>
-            <button type="button" data-lightbox aria-label="Enlarge portrait of zhixing">
-              <img src={avatarDataUri} alt="Portrait of zhixing" width="360" height="360" />
+            <button type="button" data-lightbox aria-label="Enlarge local-first visual">
+              <svg viewBox="0 0 360 360" role="img" aria-label="Abstract local-first device loop">
+                <rect width="360" height="360" fill="#0b2233"/>
+                <circle cx="180" cy="168" r="96" fill="none" stroke="#a5d6f2" stroke-width="2" stroke-dasharray="6 8"/>
+                <circle cx="180" cy="72" r="10" fill="#a5d6f2"/>
+                <circle cx="276" cy="168" r="10" fill="#7db8dd"/>
+                <circle cx="180" cy="264" r="10" fill="#a5d6f2"/>
+                <circle cx="84" cy="168" r="10" fill="#7db8dd"/>
+                <rect x="146" y="118" width="68" height="104" rx="10" fill="none" stroke="#ffffff" stroke-width="3"/>
+                <line x1="166" y1="204" x2="194" y2="204" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <text x="180" y="326" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#dceef9">local-first</text>
+              </svg>
             </button>
-            <p class="photo-note">Wuhan, China. Footprints: {footprints.join(' · ')}.</p>
+            <p class="visual-note">Wuhan, China. Footprints: {footprints.join(' · ')}.</p>
           </div>
           <h2>Where this is going</h2>
           <p>
@@ -170,7 +189,16 @@ const monthYear = (d: Date) =>
     </div>
 
     <aside class="home-visual" aria-hidden="true">
-      <img src={avatarDataUri} alt="" width="360" height="360" />
+      <svg class="visual-art" viewBox="0 0 360 360" focusable="false">
+        <defs><linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fafd"/><stop offset="1" stop-color="#cfe9f7"/></linearGradient></defs>
+        <rect width="360" height="360" fill="url(#hv)"/>
+        <circle cx="268" cy="76" r="32" fill="#ffffff"/>
+        <path d="M0 252 L92 148 L152 216 L228 118 L360 256 L360 360 L0 360 Z" fill="#8fc7e8"/>
+        <path d="M0 304 L112 216 L192 282 L272 204 L360 302 L360 360 L0 360 Z" fill="#5b97bd"/>
+        <path d="M228 118 L252 148 L228 161 L205 147 Z" fill="#ffffff"/>
+        <path d="M92 148 L111 172 L92 183 L74 171 Z" fill="#ffffff"/>
+        <g fill="#ffffff"><circle cx="48" cy="60" r="3.5"/><circle cx="118" cy="40" r="3"/><circle cx="178" cy="82" r="3.5"/><circle cx="316" cy="142" r="3"/><circle cx="66" cy="122" r="2.5"/><circle cx="150" cy="118" r="2.5"/></g>
+      </svg>
       <div class="visual-word">w1nter</div>
       <div class="visual-sub">local-first, by default</div>
     </aside>
@@ -193,13 +221,12 @@ const monthYear = (d: Date) =>
       if (location.hash === '#bio-long') show(true);
       document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var img = btn.querySelector('img');
+          var art = btn.querySelector('svg');
           var box = document.createElement('button');
           box.className = 'lightbox';
-          box.setAttribute('aria-label', 'Close enlarged photo');
-          var big = document.createElement('img');
-          big.src = img.src;
-          big.alt = img.alt;
+          box.setAttribute('aria-label', 'Close enlarged visual');
+          var big = art.cloneNode(true);
+          big.removeAttribute('id');
           box.appendChild(big);
           box.addEventListener('click', function () { box.remove(); });
           document.addEventListener('keydown', function esc(e) {
