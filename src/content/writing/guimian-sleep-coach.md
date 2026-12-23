@@ -84,19 +84,19 @@ Guimian sits in the middle of the [local-first spectrum](/writing/local-first-is
 
 ## What four layers of testing caught
 
-I put the current version through four layers of tests: the bundled unit tests for the pure logic, twenty thousand rounds of property-based fuzzing over the titration invariants, full-stack integration tests that seeded an older version's data and simulated the upgrade, and a security and accessibility pass. The foundation held. The tests also found three P1 bugs, and I want to describe them precisely, because their current status is: **located, fixes specified, not yet released.** The build in use today still contains them.
+I put the current version through four layers of tests: the bundled unit tests for the pure logic, twenty thousand rounds of property-based fuzzing over the titration invariants, full-stack integration tests that seeded an older version's data and simulated the upgrade, and a security and accessibility pass. The foundation held. The tests also found three P1 bugs, and I want to describe them precisely, because their status has since changed: **found in v3, fixed in v3.0.2.** They are worth describing precisely anyway, because each one passed casual use and only showed up under systematic testing.
 
 1. **Reminder IDs collide.** Morning-diary and bedtime reminders are scheduled seven days out, but their notification ID ranges overlap, so scheduling one silently overwrites another. Ask for fourteen reminders and roughly eight survive. A reminder system that quietly drops half its reminders is worse than none, because it teaches you to rely on a prompt that may not come.
 2. **The ISI snooze logic is inverted.** Postponing the questionnaire subtracts days instead of adding them, so snoozing makes it due sooner — and after two snoozes the card disappears entirely, leaving the questionnaire effectively unreachable through its main entry point. A self-report scale you can accidentally lock yourself out of is a small bug with a long shadow.
 3. **Titration disagrees with itself below the screening floor.** If the current window sits below a floor that screening later raised — say the window is at 330 and the floor becomes 360 — the clamping arithmetic can produce a jump larger than 15 minutes while the label and delta say something else: "hold" text attached to a window that quietly grows, or a "tighten" step that moves the wrong way. The invariant that should hold, always, is that the delta equals the actual change and never exceeds one 15-minute step. In this corner, it does not.
 
-The same testing also flagged import validation as an area that needs hardening. That work — import validation being hardened, then re-tested — is in progress alongside the fix release; I will describe the specifics once the hardened validation has shipped, rather than detailing them against a build that does not contain the fix yet.
+The same testing also flagged import validation as an area that needs hardening. That work — import validation being hardened, then re-tested — remains in progress; I will describe the specifics once the hardened validation has shipped, rather than detailing them against a build that does not contain the fix yet.
 
-Until the fix release lands, the honest usage notes are: do not rely on the reminders firing as scheduled, and do not snooze the ISI twice.
+The v3.0.2 fix release addresses all three. What it does not settle is whether reminders actually arrive on a physical phone under real battery and alarm restrictions — that remains unverified, as noted below.
 
 ## What is still unresolved
 
-Beyond the three P1s, three larger items remain open, and I would rather list them than let the feature list imply otherwise:
+Beyond those fixes, three larger items remain open, and I would rather list them than let the feature list imply otherwise:
 
 - **Real-device notifications are unverified.** Scheduling logic can be unit-tested; whether reminders actually arrive, on time, after a reboot, under exact-alarm restrictions and battery savers, on a physical phone, has not been confirmed end to end. For a tool whose adherence loop depends on a morning prompt, that is the difference between a feature and a hope.
 - **The platform layer is behind.** The Capacitor 7 upgrade and the move to targetSdk 35 are still pending. They are unglamorous, they touch edge-to-edge layout and permission behavior, and they are exactly the kind of work that gets deferred until it blocks something else.
@@ -104,4 +104,4 @@ Beyond the three P1s, three larger items remain open, and I would rather list th
 
 ## Why build it this way
 
-Guimian exists because the arithmetic at 3 a.m. deserved a better venue: a diary that stays on the phone, a titration rule small enough to audit, a model allowed to explain but not to decide, and tests rude enough to find the places where the app disagrees with itself. Some of those disagreements are still in the shipped build, named above, with fixes written and waiting. That, too, is part of building a tool you intend to trust with your worst nights: the honesty has to cover the bugs, not just the architecture.
+Guimian exists because the arithmetic at 3 a.m. deserved a better venue: a diary that stays on the phone, a titration rule small enough to audit, a model allowed to explain but not to decide, and tests rude enough to find the places where the app disagrees with itself. Some of those disagreements shipped before testing caught them; they are named above, and the fixes have since landed in v3.0.2. That, too, is part of building a tool you intend to trust with your worst nights: the honesty has to cover the bugs, not just the architecture.
